@@ -1,0 +1,53 @@
+name: SDK checks
+on:
+  push:
+    branches: [develop, main]
+  pull_request:
+    branches: [develop, main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: sdk-ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run verify-source
+      - run: npm run generate
+      - run: git diff --exit-code -- src/generated
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm run test:types
+      - run: npm run api-report
+      - run: git diff --exit-code -- etc/sdk.api.md
+      - run: npm run check:package
+      - run: npm audit --omit=dev
+  compatibility:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: arc-panel-oss/arcpanel
+          ref: develop
+          path: .panel
+          sparse-checkout: docs/api/v2
+      - name: Compare current API with the pinned client contract
+        run: >-
+          docker run --rm -v "$PWD:/data:ro" tufin/oasdiff:latest
+          breaking --fail-on ERR
+          /data/openapi/openapi.json /data/.panel/docs/api/v2/openapi.json

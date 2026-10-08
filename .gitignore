@@ -1,0 +1,8 @@
+node_modules/
+dist/
+coverage/
+temp/
+*.tgz
+test/e2e/.env.e2e
+test/e2e/panel-ca.pem
+test/e2e/.state.json

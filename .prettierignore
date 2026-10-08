@@ -1,0 +1,7 @@
+package-lock.json
+openapi/openapi.json
+src/generated/
+etc/sdk.api.md
+dist/
+temp/
+node_modules/

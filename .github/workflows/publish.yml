@@ -1,0 +1,40 @@
+name: Publish approved SDK release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    # Configure required PM/PL reviewers before enabling this environment.
+    environment: npm-release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify this tag belongs to the release branch
+        run: git merge-base --is-ancestor HEAD origin/main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          cache: npm
+      - run: npm install --global npm@11
+      - run: npm ci
+      - run: npm run verify-source -- --release
+      - run: npm run generate
+      - run: git diff --exit-code -- src/generated
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm run test:types
+      - run: npm run api-report
+      - run: git diff --exit-code -- etc/sdk.api.md
+      - run: npm run check:package
+      - run: npm audit --omit=dev
+      - run: npm publish --provenance --access public

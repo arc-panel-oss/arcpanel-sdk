@@ -1,0 +1,79 @@
+{
+  "name": "@arcpanel/sdk",
+  "version": "0.1.0",
+  "description": "Typed Node.js client for ArcPanel REST API v2",
+  "type": "module",
+  "sideEffects": false,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arc-panel-oss/arcpanel-sdk.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "arcpanel": {
+    "document": "f3fbf3ecdaaefd8a4eb929701aeb3409b028f35e",
+    "minPanelVersion": "2.0.0"
+  },
+  "scripts": {
+    "verify-source": "tsx scripts/verify-source.ts",
+    "sync-openapi": "tsx scripts/sync-openapi.ts",
+    "generate": "tsx scripts/generate.ts",
+    "test": "vitest run test/unit test/contract",
+    "test:unit": "vitest run test/unit",
+    "test:e2e": "vitest run test/e2e",
+    "test:types": "tsd",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "build": "tsup",
+    "api-report": "api-extractor run --local",
+    "check:package": "publint && attw --pack",
+    "changeset": "changeset"
+  },
+  "dependencies": {
+    "undici": "^7.30.0"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@changesets/cli": "^3.0.3",
+    "@microsoft/api-extractor": "^7.59.4",
+    "@stoplight/prism-core": "5.8.0",
+    "@stoplight/prism-http": "5.12.0",
+    "@stoplight/prism-http-server": "5.12.2",
+    "@types/node": "^26.6.4",
+    "eslint": "^9.39.5",
+    "msw": "^2.15.0",
+    "openapi-typescript": "^7.13.0",
+    "prettier": "^3.9.9",
+    "publint": "^0.3.25",
+    "tsd": "^0.33.0",
+    "tsup": "^8.5.1",
+    "tsx": "^4.23.15",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.71.1",
+    "vitest": "^5.0.3"
+  }
+}

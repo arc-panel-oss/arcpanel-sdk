@@ -13,13 +13,16 @@ type Simplify<T> = { [K in keyof T]: T[K] };
 /** Raw request bytes, including a Node.js readable stream. */
 export type BinaryBody = BodyInit | AsyncIterable<Uint8Array>;
 type ParametersOf<I extends OperationId> = SchemaOperations[I]['parameters'];
-type Part<
-  I extends OperationId,
-  K extends 'path' | 'query',
-> = ParametersOf<I>[K] extends infer P
-  ? P extends Record<string, unknown>
-    ? P
-    : object
+// Optional query objects are `{…} | undefined`: drop undefined and do not
+// distribute, or the union with `object` would erase every query field.
+type Part<I extends OperationId, K extends 'path' | 'query'> = [
+  NonNullable<ParametersOf<I>[K]>,
+] extends [infer P]
+  ? [P] extends [never]
+    ? object
+    : P extends Record<string, unknown>
+      ? P
+      : object
   : never;
 type Body<I extends OperationId> = SchemaOperations[I] extends {
   requestBody?: infer B;

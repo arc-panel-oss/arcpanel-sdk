@@ -1838,6 +1838,10 @@ export interface components {
         WebDomainAliasRequest: {
             alias: string;
         };
+        WebDomainLogMeta: {
+            type: "error" | "access";
+            lines: number;
+        };
         WebDomainSslRequest: {
             certificate?: string | null;
             key?: string | null;
@@ -1912,7 +1916,7 @@ export const groups: {
     readonly nodejsApps: readonly ["listNodeApps", "createNodeApp", "detectNodeApp", "getNodeApp", "updateNodeApp", "deleteNodeApp", "buildNodeApp", "getNodeAppEnv", "setNodeAppEnv", "installNodeApp", "getNodeAppLogs", "reloadNodeApp", "restartNodeApp", "startNodeApp", "stopNodeApp"];
     readonly ports: readonly ["listPorts", "givePorts", "requestPorts", "reservePort", "deletePorts", "setPortPublic", "setPortPublicOk", "reclaimPorts", "releasePort"];
     readonly sshKeys: readonly ["listSshKeys", "addSshKey", "deleteSshKey"];
-    readonly webDomains: readonly ["listWebDomains", "createWebDomain", "getWebDomain", "updateWebDomain", "deleteWebDomain", "addWebDomainAlias", "deleteWebDomainAlias", "requestWebDomainLetsEncrypt", "purgeWebDomainCache", "rebuildWebDomain", "setWebDomainSsl", "deleteWebDomainSsl", "suspendWebDomain", "unsuspendWebDomain"];
+    readonly webDomains: readonly ["listWebDomains", "createWebDomain", "getWebDomain", "updateWebDomain", "deleteWebDomain", "addWebDomainAlias", "deleteWebDomainAlias", "requestWebDomainLetsEncrypt", "getWebDomainLogs", "purgeWebDomainCache", "rebuildWebDomain", "setWebDomainSsl", "deleteWebDomainSsl", "suspendWebDomain", "unsuspendWebDomain"];
 };
 
 // Warning: (ae-forgotten-export) The symbol "PanelError" needs to be exported by the entry point index.d.ts
@@ -5029,6 +5033,18 @@ export const operations: {
         readonly kind: "json";
         readonly pathParams: readonly ["user", "domain"];
         readonly queryParams: readonly [];
+    };
+    readonly getWebDomainLogs: {
+        readonly method: "GET";
+        readonly path: "/users/{user}/web-domains/{domain}/logs";
+        readonly tag: "Web domains";
+        readonly namespace: "webDomains";
+        readonly mutating: false;
+        readonly async: false;
+        readonly dryRun: false;
+        readonly kind: "json";
+        readonly pathParams: readonly ["user", "domain"];
+        readonly queryParams: readonly ["type", "lines"];
     };
     readonly purgeWebDomainCache: {
         readonly method: "POST";
@@ -8163,6 +8179,23 @@ export interface paths {
         trace?: never;
     };
     // (undocumented)
+    "/users/{user}/web-domains/{domain}/logs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations$1["getWebDomainLogs"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    // (undocumented)
     "/users/{user}/web-domains/{domain}/purge-cache": {
         parameters: {
             query?: never;
@@ -8345,11 +8378,11 @@ export interface WaitOptions {
 // Warnings were encountered during analysis:
 //
 // dist/index.d.ts:62:9 - (ae-forgotten-export) The symbol "operations$1" needs to be exported by the entry point index.d.ts
-// dist/index.d.ts:19195:5 - (ae-forgotten-export) The symbol "Arguments" needs to be exported by the entry point index.d.ts
-// dist/index.d.ts:19195:5 - (ae-forgotten-export) The symbol "NormalOptions" needs to be exported by the entry point index.d.ts
-// dist/index.d.ts:19195:5 - (ae-forgotten-export) The symbol "CallResult" needs to be exported by the entry point index.d.ts
-// dist/index.d.ts:19276:5 - (ae-forgotten-export) The symbol "paginate" needs to be exported by the entry point index.d.ts
-// dist/index.d.ts:19277:5 - (ae-forgotten-export) The symbol "waitForTask" needs to be exported by the entry point index.d.ts
+// dist/index.d.ts:19274:5 - (ae-forgotten-export) The symbol "Arguments" needs to be exported by the entry point index.d.ts
+// dist/index.d.ts:19274:5 - (ae-forgotten-export) The symbol "NormalOptions" needs to be exported by the entry point index.d.ts
+// dist/index.d.ts:19274:5 - (ae-forgotten-export) The symbol "CallResult" needs to be exported by the entry point index.d.ts
+// dist/index.d.ts:19355:5 - (ae-forgotten-export) The symbol "paginate" needs to be exported by the entry point index.d.ts
+// dist/index.d.ts:19356:5 - (ae-forgotten-export) The symbol "waitForTask" needs to be exported by the entry point index.d.ts
 
 // (No @packageDocumentation comment for this package)
 

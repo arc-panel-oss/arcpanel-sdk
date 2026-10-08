@@ -3246,6 +3246,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/users/{user}/web-domains/{domain}/logs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read the last lines of a web domain log description: The error log by default, or the access log with `type=access`; the     newest line comes last (E37 spec §4.1).
+         */
+        get: operations["getWebDomainLogs"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/users/{user}/web-domains/{domain}/purge-cache": {
         parameters: {
             query?: never;
@@ -5655,6 +5673,12 @@ export interface components {
         WebDomainAliasRequest: {
             /** description: A host name such as www.example.com, or a wildcard such as *.example.com. */
             alias: string;
+        };
+        /** description: The log that was read and the number of lines asked for (E37 spec §4.1). */
+        WebDomainLogMeta: {
+            /** enum: \{string\} */
+            type: "error" | "access";
+            lines: number;
         };
         /** WebDomainSslRequest description: PUT /users/\{user\}/web-domains/\{domain\}/ssl: an uploaded certificate, or     forced HTTPS and HSTS alone for the certificate the domain has.
          */
@@ -15805,6 +15829,47 @@ export interface operations {
             429: components["responses"]["TooManyRequests"];
             500: components["responses"]["ServerError"];
             503: components["responses"]["Unavailable"];
+        };
+    };
+    getWebDomainLogs: {
+        parameters: {
+            query?: {
+                /** description: Which log to read. */
+                type?: "error" | "access";
+                /** description: Number of lines to return (1–1000). Defaults to 200. */
+                lines?: number;
+            };
+            header?: never;
+            path: {
+                user: string;
+                domain: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** description: The last lines of the log, the newest last (E37 spec §4.1). */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            lines: string[];
+                        };
+                        meta: components["schemas"]["WebDomainLogMeta"];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            422: components["responses"]["ValidationFailed"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
         };
     };
     purgeWebDomainCache: {

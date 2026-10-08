@@ -54,3 +54,19 @@ for await (const user of iterator) expectType<string>(user.username);
 expectAssignable<UploadSource>((start: number, end: number) =>
   createReadStream('synthetic-file', { start, end: end - 1 }),
 );
+// E37 §4.2: the logs of a web domain, typed query and lines
+expectType<Promise<Result<'getWebDomainLogs'>>>(
+  client.webDomains.getWebDomainLogs({
+    user: 'alice',
+    domain: 'example.test',
+    type: 'access',
+    lines: 50,
+  }),
+);
+expectError(
+  client.webDomains.getWebDomainLogs({
+    user: 'alice',
+    domain: 'example.test',
+    type: 'debug',
+  }),
+);

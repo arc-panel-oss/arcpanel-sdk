@@ -31,6 +31,16 @@ describe('OpenAPI generation', () => {
     });
     expect(operations.downloadBackup.kind).toBe('json-or-binary');
     expect(operations.listUsers.itemSchema).toBe('User');
+    expect(operations.getWebDomainLogs).toMatchObject({
+      method: 'GET',
+      path: '/users/{user}/web-domains/{domain}/logs',
+      namespace: 'webDomains',
+      mutating: false,
+      dryRun: false,
+      kind: 'json',
+      pathParams: ['user', 'domain'],
+      queryParams: ['type', 'lines'],
+    });
     execFileSync(process.execPath, ['--import', 'tsx', 'scripts/generate.ts']);
   });
 });

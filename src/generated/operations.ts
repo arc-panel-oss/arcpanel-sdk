@@ -3598,6 +3598,24 @@ export const operations = {
     ],
     "queryParams": []
   },
+  "getWebDomainLogs": {
+    "method": "GET",
+    "path": "/users/{user}/web-domains/{domain}/logs",
+    "tag": "Web domains",
+    "namespace": "webDomains",
+    "mutating": false,
+    "async": false,
+    "dryRun": false,
+    "kind": "json",
+    "pathParams": [
+      "user",
+      "domain"
+    ],
+    "queryParams": [
+      "type",
+      "lines"
+    ]
+  },
   "purgeWebDomainCache": {
     "method": "POST",
     "path": "/users/{user}/web-domains/{domain}/purge-cache",

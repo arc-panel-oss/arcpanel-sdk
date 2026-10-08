@@ -286,6 +286,7 @@ export const groups = {
     "addWebDomainAlias",
     "deleteWebDomainAlias",
     "requestWebDomainLetsEncrypt",
+    "getWebDomainLogs",
     "purgeWebDomainCache",
     "rebuildWebDomain",
     "setWebDomainSsl",

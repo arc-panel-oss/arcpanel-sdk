@@ -10,6 +10,7 @@ import {
 import { http, HttpResponse } from 'msw';
 import { setupServer } from 'msw/node';
 import * as sdk from '../../src/index.js';
+import pkg from '../../package.json' with { type: 'json' };
 
 const origin = 'https://panel.example.test:8083';
 const server = setupServer();
@@ -72,7 +73,7 @@ describe('HTTP client public boundary', () => {
             'Bearer test-id:synthetic-key',
           );
           expect(request.headers.get('User-Agent')).toContain(
-            'arcpanel-sdk/0.1.0',
+            `arcpanel-sdk/${pkg.version}`,
           );
           expect(request.headers.get('X-Request-Id')).toBe('caller-id');
           return HttpResponse.json({ data: { username: 'alice' } });

@@ -1,9 +1,12 @@
 # @arcpanel/sdk
 
-Typed Node.js client for ArcPanel REST API v2, with all 247 operations grouped
+Typed Node.js client for ArcPanel REST API v2, with all 255 operations grouped
 by the document's tags. Requires Node.js 22 or later and ArcPanel 2.0.0 or later.
-The current pre-release pin is panel commit
-`f3fbf3ecdaaefd8a4eb929701aeb3409b028f35e`; no npm release has been published yet.
+The API document is pinned to the panel's pre-release tag `v2.0.0-alpha.1`.
+
+```sh
+npm install @arcpanel/sdk
+```
 
 ```ts
 import { createClient, isNotExist } from '@arcpanel/sdk';
@@ -84,13 +87,15 @@ its own `chore(openapi)` change. CI compares the newer panel contract using
 ## Release
 
 Use Changesets on `develop` and review the release changes in a PR to `main`.
-Before the first 0.1.0 publish, pin a panel pre-release tag, create the `arcpanel`
-npm organisation/package, and configure npm trusted publishing for this
-repository's `publish.yml` workflow and `npm-release` environment. Configure
-that environment with required PM/PL reviewers. Every publish needs a new
-request from a PM or PL. A `vX.Y.Z` tag on `main` starts the workflow, which checks
-the tag, the pin and all package gates before publishing with provenance. No npm
-token is stored. SDK 0.x minor changes may change the public API; each changelog
+Releases publish through npm trusted publishing for this repository's
+`publish.yml` workflow and `npm-release` environment, which requires PM/PL
+reviewers. npm only accepts a trusted publisher for a package that already
+exists, so the first publish (0.3.0) used a short-lived `NPM_TOKEN` secret in
+that environment; after it, configure the trusted publisher, delete the token
+and the secret, and set the package to disallow tokens. Every publish needs a
+new request from a PM or PL. A `vX.Y.Z` tag on `main` starts the workflow,
+which checks the tag, the pin and all package gates before publishing with
+provenance. SDK 0.x minor changes may change the public API; each changelog
 entry must explain the migration and name the panel pin and minimum version.
 
 Rollback: stop the release workflow before approval if checks fail. After a

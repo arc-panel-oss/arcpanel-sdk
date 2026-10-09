@@ -1,7 +1,9 @@
 # Changelog
 
-## Unreleased — 0.3.0
+## 0.3.0 — 2026-10-09
 
+- First release on npm; 0.1.0 and 0.2.0 were never published, their changes
+  are part of this release.
 - Add the `secrets` namespace for the secret store of the panel (E38):
   `listSecrets`, `createSecret`, `getSecret`, `updateSecret`, `deleteSecret`,
   `rollbackSecret` and `putSecretValue`. No answer carries a secret value.
@@ -14,7 +16,7 @@
   take the name as listed (`/shop/db`); the SDK encodes it.
 - Minimum ArcPanel version: `2.0.0`. No hand-written code changes; nothing to migrate.
 
-## Unreleased — 0.2.0
+## 0.2.0 — not published
 
 - Add `webDomains.getWebDomainLogs` (`GET /users/{user}/web-domains/{domain}/logs`):
   the last lines of the error or access log of a web domain (E37 M0).
@@ -24,7 +26,7 @@
 - Panel document: commit `476a45cb8f637135d0207ecf4314f46ad9f79fa0` (no tag yet).
 - Minimum ArcPanel version: `2.0.0`. No hand-written code changes; nothing to migrate.
 
-## Unreleased — 0.1.0 preparation
+## 0.1.0 — not published
 
 - Add all 247 typed REST API v2 methods, generated operation metadata and error
   guards, authentication, custom CA support, request hooks, opt-in retries,

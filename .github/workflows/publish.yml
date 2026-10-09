@@ -37,4 +37,9 @@ jobs:
       - run: git diff --exit-code -- etc/sdk.api.md
       - run: npm run check:package
       - run: npm audit --omit=dev
+      # NPM_TOKEN is a short-lived token for the first publish only: npm
+      # trusted publishing needs the package to exist. Once the trusted
+      # publisher is set, the secret is deleted and npm falls back to OIDC.
       - run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

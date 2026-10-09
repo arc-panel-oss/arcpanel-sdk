@@ -272,6 +272,15 @@ export const groups = {
     "reclaimPorts",
     "releasePort"
   ],
+  "secrets": [
+    "listSecrets",
+    "createSecret",
+    "getSecret",
+    "updateSecret",
+    "deleteSecret",
+    "rollbackSecret",
+    "putSecretValue"
+  ],
   "sshKeys": [
     "listSshKeys",
     "addSshKey",

@@ -3253,6 +3253,115 @@ export const operations = {
       "proto"
     ]
   },
+  "listSecrets": {
+    "method": "GET",
+    "path": "/users/{user}/secrets",
+    "tag": "Secrets",
+    "namespace": "secrets",
+    "mutating": false,
+    "async": false,
+    "dryRun": false,
+    "kind": "json",
+    "pathParams": [
+      "user"
+    ],
+    "queryParams": [
+      "limit",
+      "offset"
+    ],
+    "itemSchema": "UserSecret"
+  },
+  "createSecret": {
+    "method": "POST",
+    "path": "/users/{user}/secrets",
+    "tag": "Secrets",
+    "namespace": "secrets",
+    "mutating": true,
+    "async": false,
+    "dryRun": true,
+    "kind": "json",
+    "pathParams": [
+      "user"
+    ],
+    "queryParams": []
+  },
+  "getSecret": {
+    "method": "GET",
+    "path": "/users/{user}/secrets/{name}",
+    "tag": "Secrets",
+    "namespace": "secrets",
+    "mutating": false,
+    "async": false,
+    "dryRun": false,
+    "kind": "json",
+    "pathParams": [
+      "user",
+      "name"
+    ],
+    "queryParams": []
+  },
+  "updateSecret": {
+    "method": "PATCH",
+    "path": "/users/{user}/secrets/{name}",
+    "tag": "Secrets",
+    "namespace": "secrets",
+    "mutating": true,
+    "async": false,
+    "dryRun": true,
+    "kind": "json",
+    "pathParams": [
+      "user",
+      "name"
+    ],
+    "queryParams": []
+  },
+  "deleteSecret": {
+    "method": "DELETE",
+    "path": "/users/{user}/secrets/{name}",
+    "tag": "Secrets",
+    "namespace": "secrets",
+    "mutating": true,
+    "async": false,
+    "dryRun": true,
+    "kind": "json",
+    "pathParams": [
+      "user",
+      "name"
+    ],
+    "queryParams": [
+      "force"
+    ]
+  },
+  "rollbackSecret": {
+    "method": "POST",
+    "path": "/users/{user}/secrets/{name}/rollback",
+    "tag": "Secrets",
+    "namespace": "secrets",
+    "mutating": true,
+    "async": false,
+    "dryRun": true,
+    "kind": "json",
+    "pathParams": [
+      "user",
+      "name"
+    ],
+    "queryParams": []
+  },
+  "putSecretValue": {
+    "method": "PUT",
+    "path": "/users/{user}/secrets/{name}/value",
+    "tag": "Secrets",
+    "namespace": "secrets",
+    "mutating": true,
+    "async": false,
+    "dryRun": true,
+    "kind": "json",
+    "pathParams": [
+      "user",
+      "name"
+    ],
+    "queryParams": []
+  },
   "createSnapshot": {
     "method": "POST",
     "path": "/users/{user}/snapshots",

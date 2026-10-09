@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased — 0.3.0
+
+- Add the `secrets` namespace for the secret store of the panel (E38):
+  `listSecrets`, `createSecret`, `getSecret`, `updateSecret`, `deleteSecret`,
+  `rollbackSecret` and `putSecretValue`. No answer carries a secret value.
+- The secret answers that restart apps carry `failed`, the running apps that did
+  not restart.
+- Panel document: tag `v2.0.0-alpha.1` (commit `f674d757a965ec8cadc589533ab89731b42ea5d4`),
+  the first pinned to a tag. It also fixes the patterns of the secret name and of
+  the Node.js app path and start file, which matched nothing in earlier documents.
+- Minimum ArcPanel version: `2.0.0`. No hand-written code changes; nothing to migrate.
+
 ## Unreleased — 0.2.0
 
 - Add `webDomains.getWebDomainLogs` (`GET /users/{user}/web-domains/{domain}/logs`):

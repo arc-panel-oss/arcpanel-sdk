@@ -346,6 +346,11 @@ export interface components {
             path?: string | null;
             name: string;
         };
+        CreateUserSecretRequest: {
+            name: string;
+            value: string;
+            description?: string | null;
+        };
         CronJob: {
             id: number;
             schedule: string;
@@ -1069,6 +1074,10 @@ export interface components {
             }[];
             findings: components["schemas"]["PortFinding"][];
         };
+        PutUserSecretValueRequest: {
+            value: string;
+            restart?: boolean;
+        };
         RegisterPortRequest: {
             user: string;
             port: number;
@@ -1105,6 +1114,10 @@ export interface components {
             type?: "web" | "dns" | "mail" | "db" | "cron";
             object?: string | null;
             path?: string;
+        };
+        RollbackUserSecretRequest: {
+            version: number;
+            restart?: boolean;
         };
         RunUpdatesRequest: {
             package?: "arcpanel" | "arcpanel-nginx" | "arcpanel-php" | null;
@@ -1723,6 +1736,9 @@ export interface components {
             shell?: string;
             php_cli?: string;
         };
+        UpdateUserSecretRequest: {
+            description: string | null;
+        };
         UpdateWebDomainRequest: {
             ip?: string;
             custom_document_root?: {
@@ -1784,6 +1800,20 @@ export interface components {
         };
         UserPasswordRequest: {
             password: string;
+        };
+        UserSecret: {
+            name: string;
+            description: string;
+            version: number;
+            fingerprint: string;
+            reference: string;
+            updated_at: string;
+            versions: unknown[];
+            used_by: {
+                type: string;
+                id: string;
+            }[];
+            used_by_count: number;
         };
         WebDomain: {
             domain: string;
@@ -1915,6 +1945,7 @@ export const groups: {
     readonly nodejs: readonly ["getNodeAccount", "setNodeEnabled", "listNodeReleases", "listNodeVersions", "installNodeVersion", "deleteNodeVersion", "setNodeDefaultVersion", "listNodePackages", "installNodePackage", "checkNodePackages", "updateNodePackages", "deleteNodePackage"];
     readonly nodejsApps: readonly ["listNodeApps", "createNodeApp", "detectNodeApp", "getNodeApp", "updateNodeApp", "deleteNodeApp", "buildNodeApp", "getNodeAppEnv", "setNodeAppEnv", "installNodeApp", "getNodeAppLogs", "reloadNodeApp", "restartNodeApp", "startNodeApp", "stopNodeApp"];
     readonly ports: readonly ["listPorts", "givePorts", "requestPorts", "reservePort", "deletePorts", "setPortPublic", "setPortPublicOk", "reclaimPorts", "releasePort"];
+    readonly secrets: readonly ["listSecrets", "createSecret", "getSecret", "updateSecret", "deleteSecret", "rollbackSecret", "putSecretValue"];
     readonly sshKeys: readonly ["listSshKeys", "addSshKey", "deleteSshKey"];
     readonly webDomains: readonly ["listWebDomains", "createWebDomain", "getWebDomain", "updateWebDomain", "deleteWebDomain", "addWebDomainAlias", "deleteWebDomainAlias", "requestWebDomainLetsEncrypt", "getWebDomainLogs", "purgeWebDomainCache", "rebuildWebDomain", "setWebDomainSsl", "deleteWebDomainSsl", "suspendWebDomain", "unsuspendWebDomain"];
 };
@@ -4763,6 +4794,91 @@ export const operations: {
         readonly kind: "json";
         readonly pathParams: readonly ["user", "range"];
         readonly queryParams: readonly ["proto"];
+    };
+    readonly listSecrets: {
+        readonly method: "GET";
+        readonly path: "/users/{user}/secrets";
+        readonly tag: "Secrets";
+        readonly namespace: "secrets";
+        readonly mutating: false;
+        readonly async: false;
+        readonly dryRun: false;
+        readonly kind: "json";
+        readonly pathParams: readonly ["user"];
+        readonly queryParams: readonly ["limit", "offset"];
+        readonly itemSchema: "UserSecret";
+    };
+    readonly createSecret: {
+        readonly method: "POST";
+        readonly path: "/users/{user}/secrets";
+        readonly tag: "Secrets";
+        readonly namespace: "secrets";
+        readonly mutating: true;
+        readonly async: false;
+        readonly dryRun: true;
+        readonly kind: "json";
+        readonly pathParams: readonly ["user"];
+        readonly queryParams: readonly [];
+    };
+    readonly getSecret: {
+        readonly method: "GET";
+        readonly path: "/users/{user}/secrets/{name}";
+        readonly tag: "Secrets";
+        readonly namespace: "secrets";
+        readonly mutating: false;
+        readonly async: false;
+        readonly dryRun: false;
+        readonly kind: "json";
+        readonly pathParams: readonly ["user", "name"];
+        readonly queryParams: readonly [];
+    };
+    readonly updateSecret: {
+        readonly method: "PATCH";
+        readonly path: "/users/{user}/secrets/{name}";
+        readonly tag: "Secrets";
+        readonly namespace: "secrets";
+        readonly mutating: true;
+        readonly async: false;
+        readonly dryRun: true;
+        readonly kind: "json";
+        readonly pathParams: readonly ["user", "name"];
+        readonly queryParams: readonly [];
+    };
+    readonly deleteSecret: {
+        readonly method: "DELETE";
+        readonly path: "/users/{user}/secrets/{name}";
+        readonly tag: "Secrets";
+        readonly namespace: "secrets";
+        readonly mutating: true;
+        readonly async: false;
+        readonly dryRun: true;
+        readonly kind: "json";
+        readonly pathParams: readonly ["user", "name"];
+        readonly queryParams: readonly ["force"];
+    };
+    readonly rollbackSecret: {
+        readonly method: "POST";
+        readonly path: "/users/{user}/secrets/{name}/rollback";
+        readonly tag: "Secrets";
+        readonly namespace: "secrets";
+        readonly mutating: true;
+        readonly async: false;
+        readonly dryRun: true;
+        readonly kind: "json";
+        readonly pathParams: readonly ["user", "name"];
+        readonly queryParams: readonly [];
+    };
+    readonly putSecretValue: {
+        readonly method: "PUT";
+        readonly path: "/users/{user}/secrets/{name}/value";
+        readonly tag: "Secrets";
+        readonly namespace: "secrets";
+        readonly mutating: true;
+        readonly async: false;
+        readonly dryRun: true;
+        readonly kind: "json";
+        readonly pathParams: readonly ["user", "name"];
+        readonly queryParams: readonly [];
     };
     readonly createSnapshot: {
         readonly method: "POST";
@@ -7907,6 +8023,74 @@ export interface paths {
         trace?: never;
     };
     // (undocumented)
+    "/users/{user}/secrets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations$1["listSecrets"];
+        put?: never;
+        post: operations$1["createSecret"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    // (undocumented)
+    "/users/{user}/secrets/{name}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations$1["getSecret"];
+        put?: never;
+        post?: never;
+        delete: operations$1["deleteSecret"];
+        options?: never;
+        head?: never;
+        patch: operations$1["updateSecret"];
+        trace?: never;
+    };
+    // (undocumented)
+    "/users/{user}/secrets/{name}/rollback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations$1["rollbackSecret"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    // (undocumented)
+    "/users/{user}/secrets/{name}/value": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations$1["putSecretValue"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    // (undocumented)
     "/users/{user}/snapshots": {
         parameters: {
             query?: never;
@@ -8378,11 +8562,11 @@ export interface WaitOptions {
 // Warnings were encountered during analysis:
 //
 // dist/index.d.ts:62:9 - (ae-forgotten-export) The symbol "operations$1" needs to be exported by the entry point index.d.ts
-// dist/index.d.ts:19274:5 - (ae-forgotten-export) The symbol "Arguments" needs to be exported by the entry point index.d.ts
-// dist/index.d.ts:19274:5 - (ae-forgotten-export) The symbol "NormalOptions" needs to be exported by the entry point index.d.ts
-// dist/index.d.ts:19274:5 - (ae-forgotten-export) The symbol "CallResult" needs to be exported by the entry point index.d.ts
-// dist/index.d.ts:19355:5 - (ae-forgotten-export) The symbol "paginate" needs to be exported by the entry point index.d.ts
-// dist/index.d.ts:19356:5 - (ae-forgotten-export) The symbol "waitForTask" needs to be exported by the entry point index.d.ts
+// dist/index.d.ts:19812:5 - (ae-forgotten-export) The symbol "Arguments" needs to be exported by the entry point index.d.ts
+// dist/index.d.ts:19812:5 - (ae-forgotten-export) The symbol "NormalOptions" needs to be exported by the entry point index.d.ts
+// dist/index.d.ts:19812:5 - (ae-forgotten-export) The symbol "CallResult" needs to be exported by the entry point index.d.ts
+// dist/index.d.ts:19893:5 - (ae-forgotten-export) The symbol "paginate" needs to be exported by the entry point index.d.ts
+// dist/index.d.ts:19894:5 - (ae-forgotten-export) The symbol "waitForTask" needs to be exported by the entry point index.d.ts
 
 // (No @packageDocumentation comment for this package)
 

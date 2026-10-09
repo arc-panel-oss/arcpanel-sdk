@@ -2951,6 +2951,83 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/users/{user}/secrets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List the secrets of a user description: Sorted by name; values are never listed.
+         */
+        get: operations["listSecrets"];
+        put?: never;
+        /** Create a secret description: The value is stored as version 1, encrypted with the user's key.     A name that exists answers 409 `E_EXISTS`, more secrets than the     server allows 422 `E_LIMIT`.
+         */
+        post: operations["createSecret"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/users/{user}/secrets/{name}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Show a secret description: Its kept versions and the apps that reference it; never the value.
+         */
+        get: operations["getSecret"];
+        put?: never;
+        post?: never;
+        /** Delete a secret description: A secret that an app references answers 409 `E_INUSE` with `used_by`,     unless `force=1`; such apps then fail to start until the reference is     removed or the secret is added again.
+         */
+        delete: operations["deleteSecret"];
+        options?: never;
+        head?: never;
+        /** Change the description of a secret */
+        patch: operations["updateSecret"];
+        trace?: never;
+    };
+    "/users/{user}/secrets/{name}/rollback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Roll a secret back to a kept version description: Copies the version into a new one, like putSecretValue.
+         */
+        post: operations["rollbackSecret"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/users/{user}/secrets/{name}/value": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Replace the value of a secret description: Stores the next version (the last five are kept) and answers the apps     that reference the secret. With `restart` the running ones are     restarted, so they read the new value; otherwise they keep the old     value until their next start. A value that one of those apps cannot     take (several lines, or quotes for a Docker app) answers 422     `E_INVALID` and changes nothing.
+         */
+        put: operations["putSecretValue"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/users/{user}/snapshots": {
         parameters: {
             query?: never;
@@ -3523,6 +3600,16 @@ export interface components {
             path?: string | null;
             /** description: Name of the new entry: no slash, not `.` or `..`. */
             name: string;
+        };
+        /** CreateUserSecretRequest description: POST /users/\{user\}/secrets: a new secret of the secret store (E38).
+         */
+        CreateUserSecretRequest: {
+            /** description: A path of one to five parts of letters, digits, `_`, `.` and `-`, for example `/shop/db_password`; at most 128 characters. */
+            name: string;
+            /** description: The value, 1 byte to 32 KiB; it is never returned. One final line break is dropped. */
+            value: string;
+            /** description: At most 255 characters, without quotes, `$`, backquote, backslash or `|`. */
+            description?: string | null;
         };
         /** CronJob */
         CronJob: {
@@ -4531,6 +4618,14 @@ export interface components {
             }[];
             findings: components["schemas"]["PortFinding"][];
         };
+        /** PutUserSecretValueRequest description: PUT /users/\{user\}/secrets/\{name\}/value: the next version of a secret (E38).
+         */
+        PutUserSecretValueRequest: {
+            /** description: The new value, 1 byte to 32 KiB; it is never returned. */
+            value: string;
+            /** description: Restart the running apps that reference the secret, so they read the new value. Default false. */
+            restart?: boolean;
+        };
         /** RegisterPortRequest */
         RegisterPortRequest: {
             user: string;
@@ -4588,6 +4683,14 @@ export interface components {
             type?: "web" | "dns" | "mail" | "db" | "cron";
             object?: string | null;
             path?: string;
+        };
+        /** RollbackUserSecretRequest description: POST /users/\{user\}/secrets/\{name\}/rollback: copy a kept version into a new one (E38).
+         */
+        RollbackUserSecretRequest: {
+            /** description: A kept version (see `versions` of getSecret). */
+            version: number;
+            /** description: Restart the running apps that reference the secret. Default false. */
+            restart?: boolean;
         };
         /** RunUpdatesRequest description: POST /system/updates (E34 batch 6 spec §5.4).
          */
@@ -5504,6 +5607,12 @@ export interface components {
             /** description: Administrators: a PHP version installed on the server, for the command line. */
             php_cli?: string;
         };
+        /** UpdateUserSecretRequest description: PATCH /users/\{user\}/secrets/\{name\}: the description of a secret (E38).
+         */
+        UpdateUserSecretRequest: {
+            /** description: At most 255 characters, without quotes, `$`, backquote, backslash or `|`; empty removes it. */
+            description: string | null;
+        };
         /** UpdateWebDomainRequest description: PATCH /users/\{user\}/web-domains/\{domain\}: the fields of the General tab     (IP address, document root) and of the Advanced tab; the fields left out     keep their value. Aliases have their own operations.
          */
         UpdateWebDomainRequest: {
@@ -5593,6 +5702,26 @@ export interface components {
         UserPasswordRequest: {
             /** description: At least 8 characters with a lower-case and an upper-case letter and a digit. */
             password: string;
+        };
+        /** UserSecret */
+        UserSecret: {
+            /** description: the path name, for example `/shop/db_password` */
+            name: string;
+            description: string;
+            /** description: the current version */
+            version: number;
+            /** description: 8 hex characters of a keyed hash of the value: equal values of one user have equal fingerprints */
+            fingerprint: string;
+            /** description: what an app environment writes to use the secret */
+            reference: string;
+            /** description: date and time of the current version, server time */
+            updated_at: string;
+            versions: unknown[];
+            used_by: {
+                type: string;
+                id: string;
+            }[];
+            used_by_count: number;
         };
         /** WebDomain */
         WebDomain: {
@@ -14878,6 +15007,329 @@ export interface operations {
                     "application/json": {
                         data: components["schemas"]["PortEntry"][];
                         meta: components["schemas"]["PortListMeta"];
+                    } | components["schemas"]["DryRun"];
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["ValidationFailed"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+            503: components["responses"]["Unavailable"];
+        };
+    };
+    listSecrets: {
+        parameters: {
+            query?: {
+                /** description: Page size, from 1 to 1000. Without it the list is complete. */
+                limit?: number;
+                /** description: Items to skip. Used when `limit` is set; 0 when omitted. */
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                user: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** description: Array of `UserSecret` */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["UserSecret"][];
+                        meta: components["schemas"]["ListMeta"];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            422: components["responses"]["ValidationFailed"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    createSecret: {
+        parameters: {
+            query?: {
+                /** description: Validate, authorize and plan the change, and answer with its steps instead of running them. */
+                dry_run?: boolean;
+            };
+            header?: never;
+            path: {
+                user: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateUserSecretRequest"];
+            };
+        };
+        responses: {
+            /** description: With `dry_run`: the planned steps; nothing ran. */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DryRun"];
+                };
+            };
+            /** description: `UserSecret` */
+            201: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    Location: components["headers"]["Location"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["UserSecret"];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["ValidationFailed"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+            503: components["responses"]["Unavailable"];
+        };
+    };
+    getSecret: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user: string;
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** description: `UserSecret` */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["UserSecret"];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    deleteSecret: {
+        parameters: {
+            query?: {
+                force?: boolean;
+                /** description: Validate, authorize and plan the change, and answer with its steps instead of running them. */
+                dry_run?: boolean;
+            };
+            header?: never;
+            path: {
+                user: string;
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** description: With `dry_run`: the planned steps; nothing ran. */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DryRun"];
+                };
+            };
+            /** description: No content. */
+            204: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["ValidationFailed"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+            503: components["responses"]["Unavailable"];
+        };
+    };
+    updateSecret: {
+        parameters: {
+            query?: {
+                /** description: Validate, authorize and plan the change, and answer with its steps instead of running them. */
+                dry_run?: boolean;
+            };
+            header?: never;
+            path: {
+                user: string;
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateUserSecretRequest"];
+            };
+        };
+        responses: {
+            /** description: `UserSecret`; with `dry_run`, the planned steps. */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["UserSecret"];
+                    } | components["schemas"]["DryRun"];
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["ValidationFailed"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+            503: components["responses"]["Unavailable"];
+        };
+    };
+    rollbackSecret: {
+        parameters: {
+            query?: {
+                /** description: Validate, authorize and plan the change, and answer with its steps instead of running them. */
+                dry_run?: boolean;
+            };
+            header?: never;
+            path: {
+                user: string;
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RollbackUserSecretRequest"];
+            };
+        };
+        responses: {
+            /** description: ; with `dry_run`, the planned steps. */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            secret: unknown[];
+                            /** description: the apps that reference the secret */
+                            apps: {
+                                type: string;
+                                id: string;
+                            }[];
+                            /** description: whether the running ones were restarted */
+                            restarted: boolean;
+                            /** description: running apps that did not restart; the value is changed anyway */
+                            failed: {
+                                type: string;
+                                id: string;
+                            }[];
+                        };
+                    } | components["schemas"]["DryRun"];
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["ValidationFailed"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+            503: components["responses"]["Unavailable"];
+        };
+    };
+    putSecretValue: {
+        parameters: {
+            query?: {
+                /** description: Validate, authorize and plan the change, and answer with its steps instead of running them. */
+                dry_run?: boolean;
+            };
+            header?: never;
+            path: {
+                user: string;
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PutUserSecretValueRequest"];
+            };
+        };
+        responses: {
+            /** description: ; with `dry_run`, the planned steps. */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            secret: unknown[];
+                            /** description: the apps that reference the secret */
+                            apps: {
+                                type: string;
+                                id: string;
+                            }[];
+                            /** description: whether the running ones were restarted */
+                            restarted: boolean;
+                            /** description: running apps that did not restart; the value is changed anyway */
+                            failed: {
+                                type: string;
+                                id: string;
+                            }[];
+                        };
                     } | components["schemas"]["DryRun"];
                 };
             };

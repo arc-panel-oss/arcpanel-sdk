@@ -94,6 +94,8 @@ export function example(
   if (schema.pattern === '^\\d+$' || /port/.test(name)) return '8080';
   if (schema.pattern?.includes('[0-7]')) return '0644';
   if (schema.pattern?.includes('[a-f0-9]')) return 'a'.repeat(64);
+  // Secret names are paths (E38): /shop/db_password
+  if (schema.pattern?.startsWith('^(\\/')) return '/shop/db_password';
   if (/password/.test(name)) return 'Synthetic123';
   if (schema.format === 'binary') return new Uint8Array([1, 2, 3]);
   if (/domain|hostname|nameserver/.test(name)) return 'example.test';

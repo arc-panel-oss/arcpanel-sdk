@@ -7,9 +7,11 @@
   `rollbackSecret` and `putSecretValue`. No answer carries a secret value.
 - The secret answers that restart apps carry `failed`, the running apps that did
   not restart.
-- Panel document: tag `v2.0.0-alpha.1` (commit `f674d757a965ec8cadc589533ab89731b42ea5d4`),
-  the first pinned to a tag. It also fixes the patterns of the secret name and of
-  the Node.js app path and start file, which matched nothing in earlier documents.
+- Panel document: tag `v2.0.0-alpha.1` (commit
+  `e795590a811207eac4e3a0fbad307677bc2d4694`), the first pinned to a tag. It
+  also fixes the patterns of the secret name and of the Node.js app path and
+  start file, which matched nothing in earlier documents. The secret operations
+  take the name as listed (`/shop/db`); the SDK encodes it.
 - Minimum ArcPanel version: `2.0.0`. No hand-written code changes; nothing to migrate.
 
 ## Unreleased — 0.2.0

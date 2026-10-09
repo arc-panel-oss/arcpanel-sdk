@@ -15117,6 +15117,7 @@ export interface operations {
             header?: never;
             path: {
                 user: string;
+                /** description: The secret name, with or without its leading slash: `/shop/db` (encoded as `%2Fshop%2Fdb`) or `shop/db`. */
                 name: string;
             };
             cookie?: never;
@@ -15153,6 +15154,7 @@ export interface operations {
             header?: never;
             path: {
                 user: string;
+                /** description: The secret name, with or without its leading slash: `/shop/db` (encoded as `%2Fshop%2Fdb`) or `shop/db`. */
                 name: string;
             };
             cookie?: never;
@@ -15198,6 +15200,7 @@ export interface operations {
             header?: never;
             path: {
                 user: string;
+                /** description: The secret name, with or without its leading slash: `/shop/db` (encoded as `%2Fshop%2Fdb`) or `shop/db`. */
                 name: string;
             };
             cookie?: never;
@@ -15240,6 +15243,7 @@ export interface operations {
             header?: never;
             path: {
                 user: string;
+                /** description: The secret name, with or without its leading slash: `/shop/db` (encoded as `%2Fshop%2Fdb`) or `shop/db`. */
                 name: string;
             };
             cookie?: never;
@@ -15296,6 +15300,7 @@ export interface operations {
             header?: never;
             path: {
                 user: string;
+                /** description: The secret name, with or without its leading slash: `/shop/db` (encoded as `%2Fshop%2Fdb`) or `shop/db`. */
                 name: string;
             };
             cookie?: never;

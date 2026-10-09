@@ -8562,11 +8562,11 @@ export interface WaitOptions {
 // Warnings were encountered during analysis:
 //
 // dist/index.d.ts:62:9 - (ae-forgotten-export) The symbol "operations$1" needs to be exported by the entry point index.d.ts
-// dist/index.d.ts:19812:5 - (ae-forgotten-export) The symbol "Arguments" needs to be exported by the entry point index.d.ts
-// dist/index.d.ts:19812:5 - (ae-forgotten-export) The symbol "NormalOptions" needs to be exported by the entry point index.d.ts
-// dist/index.d.ts:19812:5 - (ae-forgotten-export) The symbol "CallResult" needs to be exported by the entry point index.d.ts
-// dist/index.d.ts:19893:5 - (ae-forgotten-export) The symbol "paginate" needs to be exported by the entry point index.d.ts
-// dist/index.d.ts:19894:5 - (ae-forgotten-export) The symbol "waitForTask" needs to be exported by the entry point index.d.ts
+// dist/index.d.ts:19817:5 - (ae-forgotten-export) The symbol "Arguments" needs to be exported by the entry point index.d.ts
+// dist/index.d.ts:19817:5 - (ae-forgotten-export) The symbol "NormalOptions" needs to be exported by the entry point index.d.ts
+// dist/index.d.ts:19817:5 - (ae-forgotten-export) The symbol "CallResult" needs to be exported by the entry point index.d.ts
+// dist/index.d.ts:19898:5 - (ae-forgotten-export) The symbol "paginate" needs to be exported by the entry point index.d.ts
+// dist/index.d.ts:19899:5 - (ae-forgotten-export) The symbol "waitForTask" needs to be exported by the entry point index.d.ts
 
 // (No @packageDocumentation comment for this package)
 

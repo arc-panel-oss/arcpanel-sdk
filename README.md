@@ -1,8 +1,9 @@
 # @arcpanel/sdk
 
-Typed Node.js client for ArcPanel REST API v2, with all 255 operations grouped
+Typed Node.js client for ArcPanel REST API v2, with all 274 operations grouped
 by the document's tags. Requires Node.js 22 or later and ArcPanel 2.0.0 or later.
-The API document is pinned to the panel's pre-release tag `v2.0.0-alpha.1`.
+The API document is pinned to the panel's commit `9045173` of `develop` (E41);
+the PHP Manager operations need a panel that includes it.
 
 ```sh
 npm install @arcpanel/sdk

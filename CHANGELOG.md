@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.4.0 — 2026-10-12
+
+- Add the PHP Manager of the panel (E41) to the `server` namespace: versions
+  (`listPhpVersions`, `getPhpVersion`, `installPhpVersion`, `removePhpVersion`),
+  extensions (`listPhpExtensions`, `setPhpExtension`, `removePhpExtension`),
+  the `php.ini` of PHP-FPM and of the command line (`getPhpIni`,
+  `replacePhpIni`, `updatePhpIniValues`, `listPhpIniBackups`,
+  `restorePhpIniBackup`) and PHP-FPM profiles (`listPhpProfiles`,
+  `createPhpProfile`, `getPhpProfile`, `updatePhpProfile`, `deletePhpProfile`).
+- Add `webDomains.getWebDomainPhp` and `webDomains.setWebDomainPhp`: the PHP
+  version and PHP-FPM profile of a web domain, within its package.
+- Packages carry `php` (`versions`, `profiles`, `default_profile`).
+- Panel document: commit `904517373ffbe1c0b6290c7303900b2386bfdced` of `develop` (no tag yet), 274 operations;
+  the change is additive. The new operations need a panel with E41 (after
+  `v2.0.0-alpha.4`); against an older panel they answer `404`.
+- Minimum ArcPanel version: `2.0.0`. No hand-written code changes; nothing to migrate.
+
 ## 0.3.0 — 2026-10-09
 
 - First release on npm; 0.1.0 and 0.2.0 were never published, their changes

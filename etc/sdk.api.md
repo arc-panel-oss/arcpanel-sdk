@@ -962,6 +962,11 @@ export interface components {
                 cpus: string | null;
                 memory: string | null;
             };
+            php: {
+                versions: string;
+                profiles: string;
+                default_profile: string;
+            };
             created_at: string | null;
         };
         PanelPackage: {
@@ -972,11 +977,100 @@ export interface components {
             up_to_date: boolean;
             built_at: string | null;
         };
+        PhpExtension: {
+            name: string;
+            module: string;
+            package: string | null;
+            group: string;
+            required: boolean;
+            conflicts: string[];
+            note: string | null;
+            catalog: boolean;
+            installed: boolean;
+            available: boolean;
+            fpm: boolean;
+            cli: boolean;
+        };
+        PhpIni: {
+            version: string;
+            sapi: string;
+            file: string;
+            size: number;
+            modified_at: string | null;
+            values: {
+                [key: string]: {
+                    value: string;
+                    source: string;
+                    line: number | null;
+                    profile_overrides: number;
+                };
+            };
+            content?: string | null;
+            findings?: {
+                line: number;
+                level: string;
+                directive: string;
+                message: string;
+            }[];
+        };
+        PhpIniBackup: {
+            id: string;
+            created_at: string;
+            size: number;
+        };
+        PhpProfile: {
+            name: string;
+            description: string | null;
+            pm: string;
+            max_children: number;
+            start_servers: number | null;
+            min_spare: number | null;
+            max_spare: number | null;
+            max_requests: number;
+            idle_timeout: string | null;
+            request_terminate_timeout: string | null;
+            limits: {
+                memory_limit: string | null;
+                upload_max_filesize: string | null;
+                post_max_size: string | null;
+                max_execution_time: number | null;
+                max_input_vars: number | null;
+            };
+            builtin: boolean;
+            domains: number;
+            packages: string[];
+        };
+        PhpProfileRequest: {
+            name: string;
+            description?: string | null;
+            pm: "ondemand" | "dynamic" | "static";
+            max_children: number;
+            start_servers?: number | null;
+            min_spare?: number | null;
+            max_spare?: number | null;
+            max_requests: number;
+            idle_timeout?: string | null;
+            request_terminate_timeout?: string | null;
+            limits?: {
+                memory_limit?: string | null;
+                upload_max_filesize?: string | null;
+                post_max_size?: string | null;
+                max_execution_time?: number | null;
+                max_input_vars?: number | null;
+            } | null;
+        };
         PhpVersion: {
             version: string;
             installed: boolean;
             default: boolean;
             used_by: string[];
+            status?: string;
+            released?: string | null;
+            active_until?: string | null;
+            eol?: string | null;
+            installable?: boolean;
+            available?: boolean;
+            extensions?: number;
         };
         PlanStep: {
             label: string;
@@ -1086,6 +1180,9 @@ export interface components {
         RenameFileRequest: {
             path: string;
             name: string;
+        };
+        ReplacePhpIniRequest: {
+            content: string | null;
         };
         RequestMailLetsEncryptRequest: {
             key_algorithm?: "ecdsa-256" | "ecdsa-384" | "rsa";
@@ -1241,6 +1338,11 @@ export interface components {
         SetNodeEnabledRequest: {
             enabled: boolean;
         };
+        SetPhpExtensionRequest: {
+            installed?: "yes" | "on" | "1" | 1 | "true" | true;
+            fpm?: boolean;
+            cli?: boolean;
+        };
         SetPhpVersionsRequest: {
             versions: string[];
         };
@@ -1261,6 +1363,10 @@ export interface components {
             auto_update?: boolean;
             send_email?: boolean;
             send_log?: boolean;
+        };
+        SetWebDomainPhpRequest: {
+            version?: string;
+            profile?: string;
         };
         Snapshot: {
             id: string;
@@ -1484,6 +1590,11 @@ export interface components {
                 cpus?: string | null;
                 memory?: string | null;
             };
+            php?: {
+                versions?: string;
+                profiles?: string;
+                default_profile?: string;
+            };
         };
         StoreUserRequest: {
             username: string;
@@ -1656,6 +1767,16 @@ export interface components {
                 apps?: number | null;
                 cpus?: string | null;
                 memory?: string | null;
+            };
+            php?: {
+                versions?: string;
+                profiles?: string;
+                default_profile?: string;
+            };
+        };
+        UpdatePhpIniValuesRequest: {
+            values: {
+                [key: string]: string | boolean | string[];
             };
         };
         UpdateServerSettingsRequest: {
@@ -1872,6 +1993,30 @@ export interface components {
             type: "error" | "access";
             lines: number;
         };
+        WebDomainPhp: {
+            version: string | null;
+            backend_template: string;
+            profile: string;
+            profile_applied: boolean;
+            allowed: {
+                version: boolean;
+                profile: boolean;
+            };
+            package: string;
+            default_profile: string;
+            versions: {
+                version: string;
+                status: string;
+                eol: string | null;
+            }[];
+            profiles: string[];
+            effective: {
+                [key: string]: {
+                    value: string | null;
+                    source: string;
+                };
+            };
+        };
         WebDomainSslRequest: {
             certificate?: string | null;
             key?: string | null;
@@ -1931,7 +2076,7 @@ export const groups: {
     readonly packages: readonly ["listPackages", "createPackage", "getPackage", "updatePackage", "deletePackage", "copyPackage"];
     readonly search: readonly ["search"];
     readonly statistics: readonly ["listStats", "listUserStats"];
-    readonly server: readonly ["getDockerEngine", "installDockerEngine", "listFirewallBans", "createFirewallBan", "deleteFirewallBan", "listFirewallIpsets", "createFirewallIpset", "deleteFirewallIpset", "listFirewallRules", "createFirewallRule", "getFirewallRule", "updateFirewallRule", "deleteFirewallRule", "moveFirewallRule", "suspendFirewallRule", "unsuspendFirewallRule", "listGraphs", "getGraph", "listInterfaces", "listIps", "createIp", "refreshIps", "getIp", "updateIp", "deleteIp", "listSystemPackages", "installSystemPackage", "removeSystemPackage", "getPortRegistry", "adoptPortRule", "allocatePorts", "closePortRule", "setPortRange", "registerPort", "repairPorts", "addReservedPorts", "deleteReservedPorts", "restartServer", "listServices", "getServiceStatus", "restartService", "startService", "stopService", "getServerSettings", "setDatabaseHostPassword", "setPlugin", "setPhpVersions", "updateServerSettings", "listUpdates", "runUpdates", "setUpdateSettings"];
+    readonly server: readonly ["getDockerEngine", "installDockerEngine", "listFirewallBans", "createFirewallBan", "deleteFirewallBan", "listFirewallIpsets", "createFirewallIpset", "deleteFirewallIpset", "listFirewallRules", "createFirewallRule", "getFirewallRule", "updateFirewallRule", "deleteFirewallRule", "moveFirewallRule", "suspendFirewallRule", "unsuspendFirewallRule", "listGraphs", "getGraph", "listInterfaces", "listIps", "createIp", "refreshIps", "getIp", "updateIp", "deleteIp", "listSystemPackages", "installSystemPackage", "removeSystemPackage", "listPhpProfiles", "createPhpProfile", "getPhpProfile", "updatePhpProfile", "deletePhpProfile", "listPhpVersions", "getPhpVersion", "installPhpVersion", "removePhpVersion", "listPhpExtensions", "setPhpExtension", "removePhpExtension", "getPhpIni", "replacePhpIni", "updatePhpIniValues", "listPhpIniBackups", "restorePhpIniBackup", "getPortRegistry", "adoptPortRule", "allocatePorts", "closePortRule", "setPortRange", "registerPort", "repairPorts", "addReservedPorts", "deleteReservedPorts", "restartServer", "listServices", "getServiceStatus", "restartService", "startService", "stopService", "getServerSettings", "setDatabaseHostPassword", "setPlugin", "setPhpVersions", "updateServerSettings", "listUpdates", "runUpdates", "setUpdateSettings"];
     readonly tasks: readonly ["listSystemTasks", "getTask", "listUserTasks"];
     readonly users: readonly ["listUsers", "createUser", "getUser", "updateUser", "deleteUser", "changeUserPackage", "changeUserPassword", "suspendUser", "disableUserTwoFactor", "unsuspendUser"];
     readonly logs: readonly ["listUserAuthLogs", "clearUserAuthLogs", "listUserLogs", "clearUserLogs"];
@@ -1947,7 +2092,7 @@ export const groups: {
     readonly ports: readonly ["listPorts", "givePorts", "requestPorts", "reservePort", "deletePorts", "setPortPublic", "setPortPublicOk", "reclaimPorts", "releasePort"];
     readonly secrets: readonly ["listSecrets", "createSecret", "getSecret", "updateSecret", "deleteSecret", "rollbackSecret", "putSecretValue"];
     readonly sshKeys: readonly ["listSshKeys", "addSshKey", "deleteSshKey"];
-    readonly webDomains: readonly ["listWebDomains", "createWebDomain", "getWebDomain", "updateWebDomain", "deleteWebDomain", "addWebDomainAlias", "deleteWebDomainAlias", "requestWebDomainLetsEncrypt", "getWebDomainLogs", "purgeWebDomainCache", "rebuildWebDomain", "setWebDomainSsl", "deleteWebDomainSsl", "suspendWebDomain", "unsuspendWebDomain"];
+    readonly webDomains: readonly ["listWebDomains", "createWebDomain", "getWebDomain", "updateWebDomain", "deleteWebDomain", "addWebDomainAlias", "deleteWebDomainAlias", "requestWebDomainLetsEncrypt", "getWebDomainLogs", "getWebDomainPhp", "setWebDomainPhp", "purgeWebDomainCache", "rebuildWebDomain", "setWebDomainSsl", "deleteWebDomainSsl", "suspendWebDomain", "unsuspendWebDomain"];
 };
 
 // Warning: (ae-forgotten-export) The symbol "PanelError" needs to be exported by the entry point index.d.ts
@@ -2680,6 +2825,214 @@ export const operations: {
         readonly dryRun: true;
         readonly kind: "json";
         readonly pathParams: readonly ["slug"];
+        readonly queryParams: readonly [];
+    };
+    readonly listPhpProfiles: {
+        readonly method: "GET";
+        readonly path: "/system/php/profiles";
+        readonly tag: "Server";
+        readonly namespace: "server";
+        readonly mutating: false;
+        readonly async: false;
+        readonly dryRun: false;
+        readonly kind: "json";
+        readonly pathParams: readonly [];
+        readonly queryParams: readonly ["limit", "offset"];
+        readonly itemSchema: "PhpProfile";
+    };
+    readonly createPhpProfile: {
+        readonly method: "POST";
+        readonly path: "/system/php/profiles";
+        readonly tag: "Server";
+        readonly namespace: "server";
+        readonly mutating: true;
+        readonly async: false;
+        readonly dryRun: true;
+        readonly kind: "json";
+        readonly pathParams: readonly [];
+        readonly queryParams: readonly [];
+    };
+    readonly getPhpProfile: {
+        readonly method: "GET";
+        readonly path: "/system/php/profiles/{profile}";
+        readonly tag: "Server";
+        readonly namespace: "server";
+        readonly mutating: false;
+        readonly async: false;
+        readonly dryRun: false;
+        readonly kind: "json";
+        readonly pathParams: readonly ["profile"];
+        readonly queryParams: readonly [];
+    };
+    readonly updatePhpProfile: {
+        readonly method: "PUT";
+        readonly path: "/system/php/profiles/{profile}";
+        readonly tag: "Server";
+        readonly namespace: "server";
+        readonly mutating: true;
+        readonly async: false;
+        readonly dryRun: true;
+        readonly kind: "json";
+        readonly pathParams: readonly ["profile"];
+        readonly queryParams: readonly [];
+    };
+    readonly deletePhpProfile: {
+        readonly method: "DELETE";
+        readonly path: "/system/php/profiles/{profile}";
+        readonly tag: "Server";
+        readonly namespace: "server";
+        readonly mutating: true;
+        readonly async: false;
+        readonly dryRun: true;
+        readonly kind: "json";
+        readonly pathParams: readonly ["profile"];
+        readonly queryParams: readonly ["force"];
+    };
+    readonly listPhpVersions: {
+        readonly method: "GET";
+        readonly path: "/system/php/versions";
+        readonly tag: "Server";
+        readonly namespace: "server";
+        readonly mutating: false;
+        readonly async: false;
+        readonly dryRun: false;
+        readonly kind: "json";
+        readonly pathParams: readonly [];
+        readonly queryParams: readonly ["limit", "offset"];
+        readonly itemSchema: "PhpVersion";
+    };
+    readonly getPhpVersion: {
+        readonly method: "GET";
+        readonly path: "/system/php/versions/{php}";
+        readonly tag: "Server";
+        readonly namespace: "server";
+        readonly mutating: false;
+        readonly async: false;
+        readonly dryRun: false;
+        readonly kind: "json";
+        readonly pathParams: readonly ["php"];
+        readonly queryParams: readonly [];
+    };
+    readonly installPhpVersion: {
+        readonly method: "POST";
+        readonly path: "/system/php/versions/{php}";
+        readonly tag: "Server";
+        readonly namespace: "server";
+        readonly mutating: true;
+        readonly async: true;
+        readonly dryRun: true;
+        readonly kind: "json";
+        readonly pathParams: readonly ["php"];
+        readonly queryParams: readonly [];
+    };
+    readonly removePhpVersion: {
+        readonly method: "DELETE";
+        readonly path: "/system/php/versions/{php}";
+        readonly tag: "Server";
+        readonly namespace: "server";
+        readonly mutating: true;
+        readonly async: true;
+        readonly dryRun: true;
+        readonly kind: "json";
+        readonly pathParams: readonly ["php"];
+        readonly queryParams: readonly [];
+    };
+    readonly listPhpExtensions: {
+        readonly method: "GET";
+        readonly path: "/system/php/versions/{php}/extensions";
+        readonly tag: "Server";
+        readonly namespace: "server";
+        readonly mutating: false;
+        readonly async: false;
+        readonly dryRun: false;
+        readonly kind: "json";
+        readonly pathParams: readonly ["php"];
+        readonly queryParams: readonly ["limit", "offset"];
+        readonly itemSchema: "PhpExtension";
+    };
+    readonly setPhpExtension: {
+        readonly method: "PUT";
+        readonly path: "/system/php/versions/{php}/extensions/{name}";
+        readonly tag: "Server";
+        readonly namespace: "server";
+        readonly mutating: true;
+        readonly async: false;
+        readonly dryRun: true;
+        readonly kind: "json";
+        readonly pathParams: readonly ["php", "name"];
+        readonly queryParams: readonly [];
+    };
+    readonly removePhpExtension: {
+        readonly method: "DELETE";
+        readonly path: "/system/php/versions/{php}/extensions/{name}";
+        readonly tag: "Server";
+        readonly namespace: "server";
+        readonly mutating: true;
+        readonly async: true;
+        readonly dryRun: true;
+        readonly kind: "json";
+        readonly pathParams: readonly ["php", "name"];
+        readonly queryParams: readonly [];
+    };
+    readonly getPhpIni: {
+        readonly method: "GET";
+        readonly path: "/system/php/versions/{php}/ini/{sapi}";
+        readonly tag: "Server";
+        readonly namespace: "server";
+        readonly mutating: false;
+        readonly async: false;
+        readonly dryRun: false;
+        readonly kind: "json";
+        readonly pathParams: readonly ["php", "sapi"];
+        readonly queryParams: readonly ["raw"];
+    };
+    readonly replacePhpIni: {
+        readonly method: "PUT";
+        readonly path: "/system/php/versions/{php}/ini/{sapi}";
+        readonly tag: "Server";
+        readonly namespace: "server";
+        readonly mutating: true;
+        readonly async: false;
+        readonly dryRun: true;
+        readonly kind: "json";
+        readonly pathParams: readonly ["php", "sapi"];
+        readonly queryParams: readonly [];
+    };
+    readonly updatePhpIniValues: {
+        readonly method: "PATCH";
+        readonly path: "/system/php/versions/{php}/ini/{sapi}";
+        readonly tag: "Server";
+        readonly namespace: "server";
+        readonly mutating: true;
+        readonly async: false;
+        readonly dryRun: true;
+        readonly kind: "json";
+        readonly pathParams: readonly ["php", "sapi"];
+        readonly queryParams: readonly [];
+    };
+    readonly listPhpIniBackups: {
+        readonly method: "GET";
+        readonly path: "/system/php/versions/{php}/ini/{sapi}/backups";
+        readonly tag: "Server";
+        readonly namespace: "server";
+        readonly mutating: false;
+        readonly async: false;
+        readonly dryRun: false;
+        readonly kind: "json";
+        readonly pathParams: readonly ["php", "sapi"];
+        readonly queryParams: readonly ["limit", "offset"];
+        readonly itemSchema: "PhpIniBackup";
+    };
+    readonly restorePhpIniBackup: {
+        readonly method: "POST";
+        readonly path: "/system/php/versions/{php}/ini/{sapi}/backups/{backup}/restore";
+        readonly tag: "Server";
+        readonly namespace: "server";
+        readonly mutating: true;
+        readonly async: false;
+        readonly dryRun: true;
+        readonly kind: "json";
+        readonly pathParams: readonly ["php", "sapi", "backup"];
         readonly queryParams: readonly [];
     };
     readonly getPortRegistry: {
@@ -5162,6 +5515,30 @@ export const operations: {
         readonly pathParams: readonly ["user", "domain"];
         readonly queryParams: readonly ["type", "lines"];
     };
+    readonly getWebDomainPhp: {
+        readonly method: "GET";
+        readonly path: "/users/{user}/web-domains/{domain}/php";
+        readonly tag: "Web domains";
+        readonly namespace: "webDomains";
+        readonly mutating: false;
+        readonly async: false;
+        readonly dryRun: false;
+        readonly kind: "json";
+        readonly pathParams: readonly ["user", "domain"];
+        readonly queryParams: readonly [];
+    };
+    readonly setWebDomainPhp: {
+        readonly method: "PUT";
+        readonly path: "/users/{user}/web-domains/{domain}/php";
+        readonly tag: "Web domains";
+        readonly namespace: "webDomains";
+        readonly mutating: true;
+        readonly async: false;
+        readonly dryRun: true;
+        readonly kind: "json";
+        readonly pathParams: readonly ["user", "domain"];
+        readonly queryParams: readonly [];
+    };
     readonly purgeWebDomainCache: {
         readonly method: "POST";
         readonly path: "/users/{user}/web-domains/{domain}/purge-cache";
@@ -5790,6 +6167,159 @@ export interface paths {
         put?: never;
         post: operations$1["installSystemPackage"];
         delete: operations$1["removeSystemPackage"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    // (undocumented)
+    "/system/php/profiles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations$1["listPhpProfiles"];
+        put?: never;
+        post: operations$1["createPhpProfile"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    // (undocumented)
+    "/system/php/profiles/{profile}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations$1["getPhpProfile"];
+        put: operations$1["updatePhpProfile"];
+        post?: never;
+        delete: operations$1["deletePhpProfile"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    // (undocumented)
+    "/system/php/versions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations$1["listPhpVersions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    // (undocumented)
+    "/system/php/versions/{php}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations$1["getPhpVersion"];
+        put?: never;
+        post: operations$1["installPhpVersion"];
+        delete: operations$1["removePhpVersion"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    // (undocumented)
+    "/system/php/versions/{php}/extensions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations$1["listPhpExtensions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    // (undocumented)
+    "/system/php/versions/{php}/extensions/{name}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations$1["setPhpExtension"];
+        post?: never;
+        delete: operations$1["removePhpExtension"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    // (undocumented)
+    "/system/php/versions/{php}/ini/{sapi}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations$1["getPhpIni"];
+        put: operations$1["replacePhpIni"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations$1["updatePhpIniValues"];
+        trace?: never;
+    };
+    // (undocumented)
+    "/system/php/versions/{php}/ini/{sapi}/backups": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations$1["listPhpIniBackups"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    // (undocumented)
+    "/system/php/versions/{php}/ini/{sapi}/backups/{backup}/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations$1["restorePhpIniBackup"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -8380,6 +8910,23 @@ export interface paths {
         trace?: never;
     };
     // (undocumented)
+    "/users/{user}/web-domains/{domain}/php": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations$1["getWebDomainPhp"];
+        put: operations$1["setWebDomainPhp"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    // (undocumented)
     "/users/{user}/web-domains/{domain}/purge-cache": {
         parameters: {
             query?: never;
@@ -8562,11 +9109,11 @@ export interface WaitOptions {
 // Warnings were encountered during analysis:
 //
 // dist/index.d.ts:62:9 - (ae-forgotten-export) The symbol "operations$1" needs to be exported by the entry point index.d.ts
-// dist/index.d.ts:19817:5 - (ae-forgotten-export) The symbol "Arguments" needs to be exported by the entry point index.d.ts
-// dist/index.d.ts:19817:5 - (ae-forgotten-export) The symbol "NormalOptions" needs to be exported by the entry point index.d.ts
-// dist/index.d.ts:19817:5 - (ae-forgotten-export) The symbol "CallResult" needs to be exported by the entry point index.d.ts
-// dist/index.d.ts:19898:5 - (ae-forgotten-export) The symbol "paginate" needs to be exported by the entry point index.d.ts
-// dist/index.d.ts:19899:5 - (ae-forgotten-export) The symbol "waitForTask" needs to be exported by the entry point index.d.ts
+// dist/index.d.ts:21246:5 - (ae-forgotten-export) The symbol "Arguments" needs to be exported by the entry point index.d.ts
+// dist/index.d.ts:21246:5 - (ae-forgotten-export) The symbol "NormalOptions" needs to be exported by the entry point index.d.ts
+// dist/index.d.ts:21246:5 - (ae-forgotten-export) The symbol "CallResult" needs to be exported by the entry point index.d.ts
+// dist/index.d.ts:21327:5 - (ae-forgotten-export) The symbol "paginate" needs to be exported by the entry point index.d.ts
+// dist/index.d.ts:21328:5 - (ae-forgotten-export) The symbol "waitForTask" needs to be exported by the entry point index.d.ts
 
 // (No @packageDocumentation comment for this package)
 

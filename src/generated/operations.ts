@@ -636,6 +636,266 @@ export const operations = {
     ],
     "queryParams": []
   },
+  "listPhpProfiles": {
+    "method": "GET",
+    "path": "/system/php/profiles",
+    "tag": "Server",
+    "namespace": "server",
+    "mutating": false,
+    "async": false,
+    "dryRun": false,
+    "kind": "json",
+    "pathParams": [],
+    "queryParams": [
+      "limit",
+      "offset"
+    ],
+    "itemSchema": "PhpProfile"
+  },
+  "createPhpProfile": {
+    "method": "POST",
+    "path": "/system/php/profiles",
+    "tag": "Server",
+    "namespace": "server",
+    "mutating": true,
+    "async": false,
+    "dryRun": true,
+    "kind": "json",
+    "pathParams": [],
+    "queryParams": []
+  },
+  "getPhpProfile": {
+    "method": "GET",
+    "path": "/system/php/profiles/{profile}",
+    "tag": "Server",
+    "namespace": "server",
+    "mutating": false,
+    "async": false,
+    "dryRun": false,
+    "kind": "json",
+    "pathParams": [
+      "profile"
+    ],
+    "queryParams": []
+  },
+  "updatePhpProfile": {
+    "method": "PUT",
+    "path": "/system/php/profiles/{profile}",
+    "tag": "Server",
+    "namespace": "server",
+    "mutating": true,
+    "async": false,
+    "dryRun": true,
+    "kind": "json",
+    "pathParams": [
+      "profile"
+    ],
+    "queryParams": []
+  },
+  "deletePhpProfile": {
+    "method": "DELETE",
+    "path": "/system/php/profiles/{profile}",
+    "tag": "Server",
+    "namespace": "server",
+    "mutating": true,
+    "async": false,
+    "dryRun": true,
+    "kind": "json",
+    "pathParams": [
+      "profile"
+    ],
+    "queryParams": [
+      "force"
+    ]
+  },
+  "listPhpVersions": {
+    "method": "GET",
+    "path": "/system/php/versions",
+    "tag": "Server",
+    "namespace": "server",
+    "mutating": false,
+    "async": false,
+    "dryRun": false,
+    "kind": "json",
+    "pathParams": [],
+    "queryParams": [
+      "limit",
+      "offset"
+    ],
+    "itemSchema": "PhpVersion"
+  },
+  "getPhpVersion": {
+    "method": "GET",
+    "path": "/system/php/versions/{php}",
+    "tag": "Server",
+    "namespace": "server",
+    "mutating": false,
+    "async": false,
+    "dryRun": false,
+    "kind": "json",
+    "pathParams": [
+      "php"
+    ],
+    "queryParams": []
+  },
+  "installPhpVersion": {
+    "method": "POST",
+    "path": "/system/php/versions/{php}",
+    "tag": "Server",
+    "namespace": "server",
+    "mutating": true,
+    "async": true,
+    "dryRun": true,
+    "kind": "json",
+    "pathParams": [
+      "php"
+    ],
+    "queryParams": []
+  },
+  "removePhpVersion": {
+    "method": "DELETE",
+    "path": "/system/php/versions/{php}",
+    "tag": "Server",
+    "namespace": "server",
+    "mutating": true,
+    "async": true,
+    "dryRun": true,
+    "kind": "json",
+    "pathParams": [
+      "php"
+    ],
+    "queryParams": []
+  },
+  "listPhpExtensions": {
+    "method": "GET",
+    "path": "/system/php/versions/{php}/extensions",
+    "tag": "Server",
+    "namespace": "server",
+    "mutating": false,
+    "async": false,
+    "dryRun": false,
+    "kind": "json",
+    "pathParams": [
+      "php"
+    ],
+    "queryParams": [
+      "limit",
+      "offset"
+    ],
+    "itemSchema": "PhpExtension"
+  },
+  "setPhpExtension": {
+    "method": "PUT",
+    "path": "/system/php/versions/{php}/extensions/{name}",
+    "tag": "Server",
+    "namespace": "server",
+    "mutating": true,
+    "async": false,
+    "dryRun": true,
+    "kind": "json",
+    "pathParams": [
+      "php",
+      "name"
+    ],
+    "queryParams": []
+  },
+  "removePhpExtension": {
+    "method": "DELETE",
+    "path": "/system/php/versions/{php}/extensions/{name}",
+    "tag": "Server",
+    "namespace": "server",
+    "mutating": true,
+    "async": true,
+    "dryRun": true,
+    "kind": "json",
+    "pathParams": [
+      "php",
+      "name"
+    ],
+    "queryParams": []
+  },
+  "getPhpIni": {
+    "method": "GET",
+    "path": "/system/php/versions/{php}/ini/{sapi}",
+    "tag": "Server",
+    "namespace": "server",
+    "mutating": false,
+    "async": false,
+    "dryRun": false,
+    "kind": "json",
+    "pathParams": [
+      "php",
+      "sapi"
+    ],
+    "queryParams": [
+      "raw"
+    ]
+  },
+  "replacePhpIni": {
+    "method": "PUT",
+    "path": "/system/php/versions/{php}/ini/{sapi}",
+    "tag": "Server",
+    "namespace": "server",
+    "mutating": true,
+    "async": false,
+    "dryRun": true,
+    "kind": "json",
+    "pathParams": [
+      "php",
+      "sapi"
+    ],
+    "queryParams": []
+  },
+  "updatePhpIniValues": {
+    "method": "PATCH",
+    "path": "/system/php/versions/{php}/ini/{sapi}",
+    "tag": "Server",
+    "namespace": "server",
+    "mutating": true,
+    "async": false,
+    "dryRun": true,
+    "kind": "json",
+    "pathParams": [
+      "php",
+      "sapi"
+    ],
+    "queryParams": []
+  },
+  "listPhpIniBackups": {
+    "method": "GET",
+    "path": "/system/php/versions/{php}/ini/{sapi}/backups",
+    "tag": "Server",
+    "namespace": "server",
+    "mutating": false,
+    "async": false,
+    "dryRun": false,
+    "kind": "json",
+    "pathParams": [
+      "php",
+      "sapi"
+    ],
+    "queryParams": [
+      "limit",
+      "offset"
+    ],
+    "itemSchema": "PhpIniBackup"
+  },
+  "restorePhpIniBackup": {
+    "method": "POST",
+    "path": "/system/php/versions/{php}/ini/{sapi}/backups/{backup}/restore",
+    "tag": "Server",
+    "namespace": "server",
+    "mutating": true,
+    "async": false,
+    "dryRun": true,
+    "kind": "json",
+    "pathParams": [
+      "php",
+      "sapi",
+      "backup"
+    ],
+    "queryParams": []
+  },
   "getPortRegistry": {
     "method": "GET",
     "path": "/system/ports",
@@ -3724,6 +3984,36 @@ export const operations = {
       "type",
       "lines"
     ]
+  },
+  "getWebDomainPhp": {
+    "method": "GET",
+    "path": "/users/{user}/web-domains/{domain}/php",
+    "tag": "Web domains",
+    "namespace": "webDomains",
+    "mutating": false,
+    "async": false,
+    "dryRun": false,
+    "kind": "json",
+    "pathParams": [
+      "user",
+      "domain"
+    ],
+    "queryParams": []
+  },
+  "setWebDomainPhp": {
+    "method": "PUT",
+    "path": "/users/{user}/web-domains/{domain}/php",
+    "tag": "Web domains",
+    "namespace": "webDomains",
+    "mutating": true,
+    "async": false,
+    "dryRun": true,
+    "kind": "json",
+    "pathParams": [
+      "user",
+      "domain"
+    ],
+    "queryParams": []
   },
   "purgeWebDomainCache": {
     "method": "POST",

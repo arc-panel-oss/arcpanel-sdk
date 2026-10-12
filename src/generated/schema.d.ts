@@ -588,6 +588,181 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/system/php/profiles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List the PHP-FPM profiles */
+        get: operations["listPhpProfiles"];
+        put?: never;
+        /** Create a PHP-FPM profile description: A name in use answers `409 E_EXISTS`; relations the command checks     (spare servers, upload limits) answer `422 E_INVALID`.
+         */
+        post: operations["createPhpProfile"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/system/php/profiles/{profile}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get a PHP-FPM profile */
+        get: operations["getPhpProfile"];
+        /** Change a PHP-FPM profile description: Rewrites the pool of every web domain on the profile and reloads PHP-FPM;     when a version does not run afterwards, the previous profile comes back     (`500 E_RESTART`).
+         */
+        put: operations["updatePhpProfile"];
+        post?: never;
+        /** Delete a PHP-FPM profile description: The `default` profile cannot be deleted (`403`). A profile that web     domains use or packages name answers `409 E_INUSE` unless `force=1`,     which moves the domains to `default` and removes it from the packages.
+         */
+        delete: operations["deletePhpProfile"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/system/php/versions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List the PHP versions description: Every version of the panel's catalog and every installed one, oldest     first, with its support status, end of life, whether it may be     installed and the web domains that use it.
+         */
+        get: operations["listPhpVersions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/system/php/versions/{php}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get a PHP version */
+        get: operations["getPhpVersion"];
+        put?: never;
+        /** Install a PHP version description: Installs the version from the PHP repository of the server as the     system task. An installed version answers `409 E_EXISTS`, one at its     end of life `422`, one the repository does not have `404`; another     running system task answers `409 E_INUSE` with `existing`.
+         */
+        post: operations["installPhpVersion"];
+        /** Remove a PHP version description: Removes an installed version with its extensions, as the system task.     The default version and a version that web domains use answer `403`.
+         */
+        delete: operations["removePhpVersion"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/system/php/versions/{php}/extensions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List the extensions of a PHP version description: The extension catalog entries that apply to the version with their     state for PHP-FPM and the command line, then the modules enabled on     the server that the catalog does not list (`catalog` false).
+         */
+        get: operations["listPhpExtensions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/system/php/versions/{php}/extensions/{name}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Install or turn on and off a PHP extension description: `installed: true` installs a catalog extension as the system task     (`202`). `fpm` and `cli` turn the module of an installed extension on     or off for that SAPI; the answer is the extension. Required modules     cannot be turned off (`403`), conflicting ones not on together     (`409 E_INUSE`). A change that stops PHP-FPM is undone.
+         */
+        put: operations["setPhpExtension"];
+        post?: never;
+        /** Remove a PHP extension description: Purges the package of a catalog extension as the system task. Required     extensions, modules that ship with PHP and packages that others need     answer `403` or `409`.
+         */
+        delete: operations["removePhpExtension"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/system/php/versions/{php}/ini/{sapi}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get the php.ini of a PHP version description: The directives of the php.ini form of PHP-FPM (`fpm`) or of the command     line (`cli`) with their value and source; `?raw=1` adds the file.
+         */
+        get: operations["getPhpIni"];
+        /** Replace the php.ini of a PHP version description: The file is validated with the version's PHP first: syntax, the values     of known directives, unknown directives (warnings), a start of PHP and,     for PHP-FPM, `php-fpm -t`. Errors answer `422 E_VALIDATION` with     `fields` keyed by `line:<n>`; warnings are saved and returned as     `findings`. The previous file is kept as a backup and comes back when     PHP-FPM does not run afterwards (`500 E_RESTART`).
+         */
+        put: operations["replacePhpIni"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Change directives of the php.ini of a PHP version description: Directives of the php.ini form are changed in place (or added to the     `[PHP]` section) and the result is validated and saved as for     `replacePhpIni`.
+         */
+        patch: operations["updatePhpIniValues"];
+        trace?: never;
+    };
+    "/system/php/versions/{php}/ini/{sapi}/backups": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List the php.ini backups description: The ten newest earlier versions of the file, newest first.
+         */
+        get: operations["listPhpIniBackups"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/system/php/versions/{php}/ini/{sapi}/backups/{backup}/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Restore a php.ini backup description: The backup is validated and saved as for `replacePhpIni`; the current     file becomes a backup itself.
+         */
+        post: operations["restorePhpIniBackup"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/system/ports": {
         parameters: {
             query?: never;
@@ -3341,6 +3516,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/users/{user}/web-domains/{domain}/php": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get the PHP of a web domain description: Its version and profile, the versions and profiles the package allows,     and the effective PHP limits with their source.
+         */
+        get: operations["getWebDomainPhp"];
+        /** Set the PHP of a web domain description: A new version changes the backend template to `PHP-X_Y`; the pool is     written with the profile. Both must be allowed by the package of the     owner unless the domain already has them (`403`).
+         */
+        put: operations["setWebDomainPhp"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/users/{user}/web-domains/{domain}/purge-cache": {
         parameters: {
             query?: never;
@@ -4459,6 +4654,14 @@ export interface components {
                 /** description: memory per app (512M, 2G) */
                 memory: string | null;
             };
+            php: {
+                /** description: `*` (every installed version that has not reached its end of life) or a comma list of versions (E41) */
+                versions: string;
+                /** description: `*` or a comma list of PHP-FPM profiles */
+                profiles: string;
+                /** description: the profile of new web domains */
+                default_profile: string;
+            };
             /** description: creation time in the server's time zone, YYYY-MM-DDTHH:MM:SS */
             created_at: string | null;
         };
@@ -4475,6 +4678,138 @@ export interface components {
             /** description: when the installed version was built */
             built_at: string | null;
         };
+        /** PhpExtension */
+        PhpExtension: {
+            /** description: the name the paths take, for example `redis` */
+            name: string;
+            /** description: the module name of phpenmod */
+            module: string;
+            /** description: the Debian package; null for a module that ships with PHP (on and off only) */
+            package: string | null;
+            /** description: `cache`, `database`, `image`, `format`, `network`, `security`, `async`, `debug` or `other` */
+            group: string;
+            /** description: required modules cannot be removed or turned off */
+            required: boolean;
+            /** description: extensions that cannot be enabled at the same time */
+            conflicts: string[];
+            /** description: a warning, for example for xdebug */
+            note: string | null;
+            /** description: false for a module of the server that the panel does not manage */
+            catalog: boolean;
+            installed: boolean;
+            /** description: whether it can be installed for this version */
+            available: boolean;
+            /** description: enabled for PHP-FPM */
+            fpm: boolean;
+            /** description: enabled for the command line */
+            cli: boolean;
+        };
+        /** PhpIni */
+        PhpIni: {
+            version: string;
+            /** description: `fpm` or `cli` */
+            sapi: string;
+            /** description: the path of the file */
+            file: string;
+            /** description: bytes */
+            size: number;
+            /** description: `YYYY-MM-DD HH:MM:SS` */
+            modified_at: string | null;
+            /** description: The directives of the form: value, source (`file` or `default`,     PHP's built-in value), line in the file, and the number of web     domains whose profile sets their own value (PHP-FPM only).
+             */
+            values: {
+                [key: string]: {
+                    value: string;
+                    source: string;
+                    line: number | null;
+                    profile_overrides: number;
+                };
+            };
+            /** description: the file itself, with `?raw=1` */
+            content?: string | null;
+            /** description: warnings of the saved file */
+            findings?: {
+                line: number;
+                level: string;
+                directive: string;
+                message: string;
+            }[];
+        };
+        /** PhpIniBackup */
+        PhpIniBackup: {
+            /** description: the id the restore path takes, `YYYYmmdd-HHMMSS` */
+            id: string;
+            /** description: `YYYY-MM-DD HH:MM:SS` */
+            created_at: string;
+            /** description: bytes */
+            size: number;
+        };
+        /** PhpProfile */
+        PhpProfile: {
+            name: string;
+            description: string | null;
+            /** description: `ondemand`, `dynamic` or `static` */
+            pm: string;
+            /** description: pm.max_children */
+            max_children: number;
+            /** description: pm.start_servers (dynamic) */
+            start_servers: number | null;
+            /** description: pm.min_spare_servers (dynamic) */
+            min_spare: number | null;
+            /** description: pm.max_spare_servers (dynamic) */
+            max_spare: number | null;
+            /** description: pm.max_requests; 0 never recycles a process */
+            max_requests: number;
+            /** description: pm.process_idle_timeout (ondemand), for example `10s` */
+            idle_timeout: string | null;
+            /** description: request_terminate_timeout, for example `300s` */
+            request_terminate_timeout: string | null;
+            /** description: PHP limits written as php_admin_value; null takes the value of php.ini. */
+            limits: {
+                memory_limit: string | null;
+                upload_max_filesize: string | null;
+                post_max_size: string | null;
+                max_execution_time: number | null;
+                max_input_vars: number | null;
+            };
+            /** description: one of the shipped profiles; `default` cannot be deleted */
+            builtin: boolean;
+            /** description: web domain pools that use it */
+            domains: number;
+            /** description: packages that allow it */
+            packages: string[];
+        };
+        /** PhpProfileRequest description: POST /system/php/profiles and PUT /system/php/profiles/\{name\} (E41 §7.1).     The shape is checked here; the command checks the relations (spare     servers, upload limits) and answers with the first error.
+         */
+        PhpProfileRequest: {
+            /** description: Lower-case letters, digits and `-`, up to 32 characters. Only when creating. */
+            name: string;
+            description?: string | null;
+            /** description: `ondemand`, `dynamic` or `static`. enum: \{string\}
+             */
+            pm: "ondemand" | "dynamic" | "static";
+            max_children: number;
+            /** description: Dynamic only: min_spare ≤ start_servers ≤ max_spare ≤ max_children. */
+            start_servers?: number | null;
+            min_spare?: number | null;
+            max_spare?: number | null;
+            /** description: 0 never recycles a process. */
+            max_requests: number;
+            /** description: Ondemand only, for example `10s`. */
+            idle_timeout?: string | null;
+            /** description: For example `300s`; null for none. */
+            request_terminate_timeout?: string | null;
+            /** description: PHP limits written as php_admin_value; null takes the value of php.ini. */
+            limits?: {
+                /** description: A size such as `256M`, or `-1` for no limit. */
+                memory_limit?: string | null;
+                upload_max_filesize?: string | null;
+                /** description: At least upload_max_filesize. */
+                post_max_size?: string | null;
+                max_execution_time?: number | null;
+                max_input_vars?: number | null;
+            } | null;
+        };
         /** PhpVersion */
         PhpVersion: {
             /** description: for example `8.4` */
@@ -4484,6 +4819,20 @@ export interface components {
             default: boolean;
             /** description: web domains that use it, as `user/domain` */
             used_by: string[];
+            /** description: `active`, `security` (security fixes only), `eol` (end of life) or `unknown` */
+            status?: string;
+            /** description: release date, `YYYY-MM-DD` */
+            released?: string | null;
+            /** description: end of active support, `YYYY-MM-DD` */
+            active_until?: string | null;
+            /** description: end of life, `YYYY-MM-DD` */
+            eol?: string | null;
+            /** description: whether the catalog allows new installs (7.4 and later) */
+            installable?: boolean;
+            /** description: whether the PHP repository of the server provides it */
+            available?: boolean;
+            /** description: modules enabled for PHP-FPM; 0 when not installed */
+            extensions?: number;
         };
         PlanStep: {
             /** description: What the step does. */
@@ -4640,6 +4989,12 @@ export interface components {
             path: string;
             /** description: New name in the same folder: no slash, not `.` or `..`. */
             name: string;
+        };
+        /** ReplacePhpIniRequest description: PUT /system/php/versions/\{php\}/ini/\{sapi\} (E41 §6, §9): the whole file.
+         */
+        ReplacePhpIniRequest: {
+            /** description: The new php.ini, at most 1 MiB. */
+            content: string | null;
         };
         /** RequestMailLetsEncryptRequest description: POST /users/\{user\}/mail-domains/\{domain\}/letsencrypt.
          */
@@ -4880,6 +5235,17 @@ export interface components {
         SetNodeEnabledRequest: {
             enabled: boolean;
         };
+        /** SetPhpExtensionRequest description: PUT /system/php/versions/\{php\}/extensions/\{name\} (E41 §9).
+         */
+        SetPhpExtensionRequest: {
+            /** description: `true` installs the extension as the system task (`202`); an installed one stays. Removing is `DELETE`. enum: \{unknown\}
+             */
+            installed?: "yes" | "on" | "1" | 1 | "true" | true;
+            /** description: Turn the module on or off for PHP-FPM. */
+            fpm?: boolean;
+            /** description: Turn the module on or off for the command line. */
+            cli?: boolean;
+        };
         /** SetPhpVersionsRequest description: PUT /system/settings/web/php (E34 batch 6 spec §5.7): the full list of     PHP versions the server should have.
          */
         SetPhpVersionsRequest: {
@@ -4914,6 +5280,14 @@ export interface components {
             send_email?: boolean;
             /** description: Attach the log of the update to that e-mail. */
             send_log?: boolean;
+        };
+        /** SetWebDomainPhpRequest description: PUT /users/\{user\}/web-domains/\{domain\}/php (E41 §7.2, §9).
+         */
+        SetWebDomainPhpRequest: {
+            /** description: An installed version the package allows, for example `8.4`; the current one when left out. */
+            version?: string;
+            /** description: A PHP-FPM profile the package allows; the current one when left out. */
+            profile?: string;
         };
         /** Snapshot */
         Snapshot: {
@@ -5246,6 +5620,11 @@ export interface components {
                 cpus?: string | null;
                 memory?: string | null;
             };
+            php?: {
+                versions?: string;
+                profiles?: string;
+                default_profile?: string;
+            };
         };
         /** StoreUserRequest description: POST /users: the account of the create wizard (E11 spec §7.3). Role,     owner and login_disabled are an administrator's choices; for a reseller     the new user is always its own customer.
          */
@@ -5493,6 +5872,20 @@ export interface components {
                 apps?: number | null;
                 cpus?: string | null;
                 memory?: string | null;
+            };
+            php?: {
+                versions?: string;
+                profiles?: string;
+                default_profile?: string;
+            };
+        };
+        /** UpdatePhpIniValuesRequest description: PATCH /system/php/versions/\{php\}/ini/\{sapi\} (E41 §6.2, §9): directives of     the php.ini form.
+         */
+        UpdatePhpIniValuesRequest: {
+            /** description: Directives of the form and their new values, for example     `\{"memory_limit": "256M", "display_errors": false\}`. Switches take     booleans, `disable_functions` a list of function names.
+             */
+            values: {
+                [key: string]: string | boolean | string[];
             };
         };
         /** UpdateServerSettingsRequest description: PATCH /system/settings/\{tab\} (E34 batch 6 spec §5.7, D58): the fields of     one tab, each optional; fields left out keep their value. Before any     validation, in this order: administrators only (`403`), a tab whose system     is not installed `404`, the read-only `dns` tab `403`, a field the API     never changes (the API switches and the protection group of D58,     phpMyAdmin single sign-on and the logo of D23) `403` naming it, a field     the tab does not take `422`.
@@ -5808,6 +6201,43 @@ export interface components {
             /** enum: \{string\} */
             type: "error" | "access";
             lines: number;
+        };
+        /** WebDomainPhp */
+        WebDomainPhp: {
+            /** description: the PHP version; null for a domain without PHP (`no-php`) */
+            version: string | null;
+            /** description: the backend template */
+            backend_template: string;
+            /** description: the PHP-FPM profile of the pool */
+            profile: string;
+            /** description: false when the backend template has no profile line, so the pool keeps its own settings */
+            profile_applied: boolean;
+            /** description: Whether the package allows the domain's version and profile; a     value the package no longer allows stays but cannot be chosen again.
+             */
+            allowed: {
+                version: boolean;
+                profile: boolean;
+            };
+            /** description: the package of the owner */
+            package: string;
+            /** description: the profile of new web domains of the package */
+            default_profile: string;
+            /** description: installed versions the package allows */
+            versions: {
+                version: string;
+                status: string;
+                eol: string | null;
+            }[];
+            /** description: profiles the package allows */
+            profiles: string[];
+            /** description: memory_limit, upload_max_filesize, post_max_size, max_execution_time and max_input_vars     with their source: `profile` or `php.ini`.
+             */
+            effective: {
+                [key: string]: {
+                    value: string | null;
+                    source: string;
+                };
+            };
         };
         /** WebDomainSslRequest description: PUT /users/\{user\}/web-domains/\{domain\}/ssl: an uploaded certificate, or     forced HTTPS and HSTS alone for the certificate the domain has.
          */
@@ -7752,6 +8182,699 @@ export interface operations {
                     "application/json": {
                         data: components["schemas"]["Task"];
                     };
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["ValidationFailed"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+            503: components["responses"]["Unavailable"];
+        };
+    };
+    listPhpProfiles: {
+        parameters: {
+            query?: {
+                /** description: Page size, from 1 to 1000. Without it the list is complete. */
+                limit?: number;
+                /** description: Items to skip. Used when `limit` is set; 0 when omitted. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** description: Array of `PhpProfile` */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PhpProfile"][];
+                        meta: components["schemas"]["ListMeta"];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            422: components["responses"]["ValidationFailed"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    createPhpProfile: {
+        parameters: {
+            query?: {
+                /** description: Validate, authorize and plan the change, and answer with its steps instead of running them. */
+                dry_run?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PhpProfileRequest"];
+            };
+        };
+        responses: {
+            /** description: With `dry_run`: the planned steps; nothing ran. */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DryRun"];
+                };
+            };
+            /** description: `PhpProfile` */
+            201: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    Location: components["headers"]["Location"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PhpProfile"];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["ValidationFailed"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+            503: components["responses"]["Unavailable"];
+        };
+    };
+    getPhpProfile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                profile: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** description: `PhpProfile` */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PhpProfile"];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    updatePhpProfile: {
+        parameters: {
+            query?: {
+                /** description: Validate, authorize and plan the change, and answer with its steps instead of running them. */
+                dry_run?: boolean;
+            };
+            header?: never;
+            path: {
+                profile: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PhpProfileRequest"];
+            };
+        };
+        responses: {
+            /** description: `PhpProfile`; with `dry_run`, the planned steps. */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PhpProfile"];
+                    } | components["schemas"]["DryRun"];
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["ValidationFailed"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+            503: components["responses"]["Unavailable"];
+        };
+    };
+    deletePhpProfile: {
+        parameters: {
+            query?: {
+                force?: boolean;
+                /** description: Validate, authorize and plan the change, and answer with its steps instead of running them. */
+                dry_run?: boolean;
+            };
+            header?: never;
+            path: {
+                profile: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** description: With `dry_run`: the planned steps; nothing ran. */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DryRun"];
+                };
+            };
+            /** description: No content */
+            204: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["ValidationFailed"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+            503: components["responses"]["Unavailable"];
+        };
+    };
+    listPhpVersions: {
+        parameters: {
+            query?: {
+                /** description: Page size, from 1 to 1000. Without it the list is complete. */
+                limit?: number;
+                /** description: Items to skip. Used when `limit` is set; 0 when omitted. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** description: Array of `PhpVersion` */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PhpVersion"][];
+                        meta: components["schemas"]["ListMeta"];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            422: components["responses"]["ValidationFailed"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    getPhpVersion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                php: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** description: `PhpVersion` */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PhpVersion"];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    installPhpVersion: {
+        parameters: {
+            query?: {
+                /** description: Validate, authorize and plan the change, and answer with its steps instead of running them. */
+                dry_run?: boolean;
+            };
+            header?: never;
+            path: {
+                php: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** description: With `dry_run`: the planned steps; nothing ran. */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DryRun"];
+                };
+            };
+            /** description: `Task` */
+            202: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    Location: components["headers"]["Location"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["Task"];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["ValidationFailed"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+            503: components["responses"]["Unavailable"];
+        };
+    };
+    removePhpVersion: {
+        parameters: {
+            query?: {
+                /** description: Validate, authorize and plan the change, and answer with its steps instead of running them. */
+                dry_run?: boolean;
+            };
+            header?: never;
+            path: {
+                php: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** description: With `dry_run`: the planned steps; nothing ran. */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DryRun"];
+                };
+            };
+            /** description: `Task` */
+            202: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    Location: components["headers"]["Location"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["Task"];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["ValidationFailed"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+            503: components["responses"]["Unavailable"];
+        };
+    };
+    listPhpExtensions: {
+        parameters: {
+            query?: {
+                /** description: Page size, from 1 to 1000. Without it the list is complete. */
+                limit?: number;
+                /** description: Items to skip. Used when `limit` is set; 0 when omitted. */
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                php: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** description: Array of `PhpExtension` */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PhpExtension"][];
+                        meta: components["schemas"]["ListMeta"];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            422: components["responses"]["ValidationFailed"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    setPhpExtension: {
+        parameters: {
+            query?: {
+                /** description: Validate, authorize and plan the change, and answer with its steps instead of running them. */
+                dry_run?: boolean;
+            };
+            header?: never;
+            path: {
+                php: string;
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["SetPhpExtensionRequest"];
+            };
+        };
+        responses: {
+            /** description: `PhpExtension`; with `dry_run`, the planned steps. */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PhpExtension"];
+                    } | components["schemas"]["DryRun"];
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["ValidationFailed"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+            503: components["responses"]["Unavailable"];
+        };
+    };
+    removePhpExtension: {
+        parameters: {
+            query?: {
+                /** description: Validate, authorize and plan the change, and answer with its steps instead of running them. */
+                dry_run?: boolean;
+            };
+            header?: never;
+            path: {
+                php: string;
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** description: With `dry_run`: the planned steps; nothing ran. */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DryRun"];
+                };
+            };
+            /** description: `Task` */
+            202: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    Location: components["headers"]["Location"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["Task"];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["ValidationFailed"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+            503: components["responses"]["Unavailable"];
+        };
+    };
+    getPhpIni: {
+        parameters: {
+            query?: {
+                raw?: boolean;
+            };
+            header?: never;
+            path: {
+                php: string;
+                sapi: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** description: `PhpIni` */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PhpIni"];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            422: components["responses"]["ValidationFailed"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    replacePhpIni: {
+        parameters: {
+            query?: {
+                /** description: Validate, authorize and plan the change, and answer with its steps instead of running them. */
+                dry_run?: boolean;
+            };
+            header?: never;
+            path: {
+                php: string;
+                sapi: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReplacePhpIniRequest"];
+            };
+        };
+        responses: {
+            /** description: `PhpIni`; with `dry_run`, the planned steps. */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PhpIni"];
+                    } | components["schemas"]["DryRun"];
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["ValidationFailed"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+            503: components["responses"]["Unavailable"];
+        };
+    };
+    updatePhpIniValues: {
+        parameters: {
+            query?: {
+                /** description: Validate, authorize and plan the change, and answer with its steps instead of running them. */
+                dry_run?: boolean;
+            };
+            header?: never;
+            path: {
+                php: string;
+                sapi: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdatePhpIniValuesRequest"];
+            };
+        };
+        responses: {
+            /** description: `PhpIni`; with `dry_run`, the planned steps. */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PhpIni"];
+                    } | components["schemas"]["DryRun"];
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["ValidationFailed"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+            503: components["responses"]["Unavailable"];
+        };
+    };
+    listPhpIniBackups: {
+        parameters: {
+            query?: {
+                /** description: Page size, from 1 to 1000. Without it the list is complete. */
+                limit?: number;
+                /** description: Items to skip. Used when `limit` is set; 0 when omitted. */
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                php: string;
+                sapi: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** description: Array of `PhpIniBackup` */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PhpIniBackup"][];
+                        meta: components["schemas"]["ListMeta"];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            422: components["responses"]["ValidationFailed"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    restorePhpIniBackup: {
+        parameters: {
+            query?: {
+                /** description: Validate, authorize and plan the change, and answer with its steps instead of running them. */
+                dry_run?: boolean;
+            };
+            header?: never;
+            path: {
+                php: string;
+                sapi: string;
+                backup: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** description: `PhpIni`; with `dry_run`, the planned steps. */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PhpIni"];
+                    } | components["schemas"]["DryRun"];
                 };
             };
             401: components["responses"]["Unauthenticated"];
@@ -16327,6 +17450,80 @@ export interface operations {
             422: components["responses"]["ValidationFailed"];
             429: components["responses"]["TooManyRequests"];
             500: components["responses"]["ServerError"];
+        };
+    };
+    getWebDomainPhp: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user: string;
+                domain: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** description: `WebDomainPhp` */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["WebDomainPhp"];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    setWebDomainPhp: {
+        parameters: {
+            query?: {
+                /** description: Validate, authorize and plan the change, and answer with its steps instead of running them. */
+                dry_run?: boolean;
+            };
+            header?: never;
+            path: {
+                user: string;
+                domain: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["SetWebDomainPhpRequest"];
+            };
+        };
+        responses: {
+            /** description: `WebDomainPhp`; with `dry_run`, the planned steps. */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["WebDomainPhp"];
+                    } | components["schemas"]["DryRun"];
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["ValidationFailed"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+            503: components["responses"]["Unavailable"];
         };
     };
     purgeWebDomainCache: {

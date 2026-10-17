@@ -7,6 +7,48 @@ export const groups = {
     "getAccessKey",
     "deleteAccessKey"
   ],
+  "backups": [
+    "listAllBackups",
+    "setBackupExclusions",
+    "getBackupExclusions",
+    "listBackups",
+    "createBackup",
+    "getBackup",
+    "deleteBackup",
+    "downloadBackup",
+    "restoreBackup",
+    "createSnapshot",
+    "listSnapshots",
+    "deleteSnapshot",
+    "getSnapshot",
+    "listSnapshotFiles",
+    "restoreSnapshot"
+  ],
+  "cron": [
+    "listAllCronJobs",
+    "listCronJobs",
+    "createCronJob",
+    "getCronJob",
+    "updateCronJob",
+    "deleteCronJob",
+    "suspendCronJob",
+    "unsuspendCronJob",
+    "getCronReports",
+    "setCronReports"
+  ],
+  "databases": [
+    "listAllDatabases",
+    "listDatabases",
+    "createDatabase",
+    "getDatabase",
+    "updateDatabase",
+    "deleteDatabase",
+    "dumpDatabase",
+    "changeDatabasePassword",
+    "rebuildDatabase",
+    "suspendDatabase",
+    "unsuspendDatabase"
+  ],
   "dockerCatalog": [
     "listDockerCatalog",
     "getDockerCatalogApp"
@@ -27,6 +69,24 @@ export const groups = {
   "account": [
     "getMe"
   ],
+  "nodejsApps": [
+    "listAllNodeApps",
+    "listNodeApps",
+    "createNodeApp",
+    "detectNodeApp",
+    "getNodeApp",
+    "updateNodeApp",
+    "deleteNodeApp",
+    "buildNodeApp",
+    "getNodeAppEnv",
+    "setNodeAppEnv",
+    "installNodeApp",
+    "getNodeAppLogs",
+    "reloadNodeApp",
+    "restartNodeApp",
+    "startNodeApp",
+    "stopNodeApp"
+  ],
   "notifications": [
     "listNotifications",
     "deleteAllNotifications",
@@ -41,6 +101,9 @@ export const groups = {
     "updatePackage",
     "deletePackage",
     "copyPackage"
+  ],
+  "requests": [
+    "getRequest"
   ],
   "search": [
     "search"
@@ -107,6 +170,7 @@ export const groups = {
     "restartServer",
     "listServices",
     "getServiceStatus",
+    "getServiceLogs",
     "restartService",
     "startService",
     "stopService",
@@ -158,45 +222,6 @@ export const groups = {
     "clearUserAuthLogs",
     "listUserLogs",
     "clearUserLogs"
-  ],
-  "backups": [
-    "setBackupExclusions",
-    "getBackupExclusions",
-    "listBackups",
-    "createBackup",
-    "getBackup",
-    "deleteBackup",
-    "downloadBackup",
-    "restoreBackup",
-    "createSnapshot",
-    "listSnapshots",
-    "deleteSnapshot",
-    "getSnapshot",
-    "listSnapshotFiles",
-    "restoreSnapshot"
-  ],
-  "cron": [
-    "listCronJobs",
-    "createCronJob",
-    "getCronJob",
-    "updateCronJob",
-    "deleteCronJob",
-    "suspendCronJob",
-    "unsuspendCronJob",
-    "getCronReports",
-    "setCronReports"
-  ],
-  "databases": [
-    "listDatabases",
-    "createDatabase",
-    "getDatabase",
-    "updateDatabase",
-    "deleteDatabase",
-    "dumpDatabase",
-    "changeDatabasePassword",
-    "rebuildDatabase",
-    "suspendDatabase",
-    "unsuspendDatabase"
   ],
   "dns": [
     "listDnsZones",
@@ -291,23 +316,6 @@ export const groups = {
     "updateNodePackages",
     "deleteNodePackage"
   ],
-  "nodejsApps": [
-    "listNodeApps",
-    "createNodeApp",
-    "detectNodeApp",
-    "getNodeApp",
-    "updateNodeApp",
-    "deleteNodeApp",
-    "buildNodeApp",
-    "getNodeAppEnv",
-    "setNodeAppEnv",
-    "installNodeApp",
-    "getNodeAppLogs",
-    "reloadNodeApp",
-    "restartNodeApp",
-    "startNodeApp",
-    "stopNodeApp"
-  ],
   "ports": [
     "listPorts",
     "givePorts",
@@ -350,6 +358,7 @@ export const groups = {
     "setWebDomainSsl",
     "deleteWebDomainSsl",
     "suspendWebDomain",
-    "unsuspendWebDomain"
+    "unsuspendWebDomain",
+    "listAllWebDomains"
   ]
 } as const;

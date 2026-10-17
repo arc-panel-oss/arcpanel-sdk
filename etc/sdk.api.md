@@ -237,6 +237,8 @@ export interface components {
             permissions: string[];
             comment: string;
             created_at: string | null;
+            allowed_ips: string[];
+            expires_at: string | null;
         };
         AccessKeySet: {
             name: string;
@@ -260,6 +262,19 @@ export interface components {
             count?: number | null;
             public_ok?: boolean | null;
             comment?: string | null;
+        };
+        ApiRequest: {
+            id: string;
+            operation: string;
+            method: string;
+            path: string;
+            state: "running" | "finished" | "unknown";
+            status: number | null;
+            error_code: string | null;
+            task_id: string | null;
+            location: string | null;
+            started_at: string;
+            finished_at: string | null;
         };
         ApiRole: "admin" | "reseller" | "user";
         AppProcess: {
@@ -312,6 +327,7 @@ export interface components {
         };
         Backup: {
             name: string;
+            user: string;
             type: string;
             size_mb: number;
             created_at: string | null;
@@ -383,6 +399,8 @@ export interface components {
         CreateAccessKeyRequest: {
             permissions: string[];
             comment?: string | null;
+            allowed_ips?: string[] | null;
+            expires_at?: string | null;
         };
         CreateFileRequest: {
             path?: string | null;
@@ -395,10 +413,20 @@ export interface components {
         };
         CronJob: {
             id: number;
+            user: string;
             schedule: string;
             command: string;
             suspended: boolean;
             created_at: string | null;
+        };
+        CrossUserListMeta: {
+            total: number;
+            limit?: number;
+            offset?: number;
+            as_of: string | null;
+            users: string[];
+            changed_users: string[];
+            timezone?: string;
         };
         Database: {
             name: string;
@@ -917,6 +945,9 @@ export interface components {
             commands: string[];
             panel_version: string;
             api_version: string;
+            server_id: string;
+            key_expires_at: string | null;
+            key_allowed_ips: string[];
         };
         MoveFirewallRuleRequest: {
             direction: "up" | "down";
@@ -929,6 +960,8 @@ export interface components {
             permissions: string[];
             comment: string;
             created_at: string | null;
+            allowed_ips: string[];
+            expires_at: string | null;
             secret: string;
         };
         NodeAccount: {
@@ -941,25 +974,26 @@ export interface components {
         };
         NodeApp: {
             domain: string;
+            user: string;
             name: string;
             start: string;
             script: string;
             cwd: string;
             node_version: string;
-            runtime: string;
+            runtime: string | null;
             port: string;
             instances: string;
             max_memory_mb: string;
             template: string;
             state: string;
-            status: string;
-            online: string;
+            status: string | null;
+            online: boolean | null;
             reason: string | null;
             pid: string | null;
-            cpu: string;
-            memory_mb: string;
-            restarts: string;
-            uptime_seconds: string;
+            cpu: number | null;
+            memory_mb: number | null;
+            restarts: number | null;
+            uptime_seconds: number | null;
             url: string;
             ssl: string;
             suspended: string;
@@ -1302,6 +1336,9 @@ export interface components {
         RequestMailLetsEncryptRequest: {
             key_algorithm?: "ecdsa-256" | "ecdsa-384" | "rsa";
         };
+        RequestMeta: {
+            duplicates: number;
+        };
         RequestPortsRequest: {
             count: number;
             reason?: string | null;
@@ -1405,6 +1442,10 @@ export interface components {
             release: string;
             uptime_minutes: number;
             load: number[];
+        };
+        ServiceLog: {
+            service: string;
+            lines: string[];
         };
         ServiceStatus: {
             kind: "cpu" | "mem" | "disk" | "net" | "web" | "dns" | "mail" | "db";
@@ -2231,31 +2272,32 @@ export const errorCodes: readonly ["E_UNAUTHENTICATED", "E_API_DISABLED", "E_FOR
 // @public (undocumented)
 export const groups: {
     readonly accessKeys: readonly ["listAccessKeySets", "listAccessKeys", "createAccessKey", "getAccessKey", "deleteAccessKey"];
+    readonly backups: readonly ["listAllBackups", "setBackupExclusions", "getBackupExclusions", "listBackups", "createBackup", "getBackup", "deleteBackup", "downloadBackup", "restoreBackup", "createSnapshot", "listSnapshots", "deleteSnapshot", "getSnapshot", "listSnapshotFiles", "restoreSnapshot"];
+    readonly cron: readonly ["listAllCronJobs", "listCronJobs", "createCronJob", "getCronJob", "updateCronJob", "deleteCronJob", "suspendCronJob", "unsuspendCronJob", "getCronReports", "setCronReports"];
+    readonly databases: readonly ["listAllDatabases", "listDatabases", "createDatabase", "getDatabase", "updateDatabase", "deleteDatabase", "dumpDatabase", "changeDatabasePassword", "rebuildDatabase", "suspendDatabase", "unsuspendDatabase"];
     readonly dockerCatalog: readonly ["listDockerCatalog", "getDockerCatalogApp"];
     readonly malwareScan: readonly ["getMalwareSummary", "listMalwareFindings", "ignoreMalwareFinding", "quarantineMalwareFinding", "listMalwareIgnores", "deleteMalwareIgnore", "listMalwareQuarantine", "deleteMalwareQuarantine", "restoreMalwareQuarantine", "listMalwareScans", "startMalwareScan"];
     readonly account: readonly ["getMe"];
+    readonly nodejsApps: readonly ["listAllNodeApps", "listNodeApps", "createNodeApp", "detectNodeApp", "getNodeApp", "updateNodeApp", "deleteNodeApp", "buildNodeApp", "getNodeAppEnv", "setNodeAppEnv", "installNodeApp", "getNodeAppLogs", "reloadNodeApp", "restartNodeApp", "startNodeApp", "stopNodeApp"];
     readonly notifications: readonly ["listNotifications", "deleteAllNotifications", "acknowledgeAllNotifications", "deleteNotification", "acknowledgeNotification"];
     readonly packages: readonly ["listPackages", "createPackage", "getPackage", "updatePackage", "deletePackage", "copyPackage"];
+    readonly requests: readonly ["getRequest"];
     readonly search: readonly ["search"];
     readonly statistics: readonly ["listStats", "listUserStats"];
-    readonly server: readonly ["getDockerEngine", "installDockerEngine", "listFirewallBans", "createFirewallBan", "deleteFirewallBan", "listFirewallIpsets", "createFirewallIpset", "deleteFirewallIpset", "listFirewallRules", "createFirewallRule", "getFirewallRule", "updateFirewallRule", "deleteFirewallRule", "moveFirewallRule", "suspendFirewallRule", "unsuspendFirewallRule", "listGraphs", "getGraph", "listInterfaces", "listIps", "createIp", "refreshIps", "getIp", "updateIp", "deleteIp", "listSystemPackages", "installSystemPackage", "removeSystemPackage", "listPhpProfiles", "createPhpProfile", "getPhpProfile", "updatePhpProfile", "deletePhpProfile", "listPhpVersions", "getPhpVersion", "installPhpVersion", "removePhpVersion", "listPhpExtensions", "setPhpExtension", "removePhpExtension", "getPhpIni", "replacePhpIni", "updatePhpIniValues", "listPhpIniBackups", "restorePhpIniBackup", "getPortRegistry", "adoptPortRule", "allocatePorts", "closePortRule", "setPortRange", "registerPort", "repairPorts", "addReservedPorts", "deleteReservedPorts", "restartServer", "listServices", "getServiceStatus", "restartService", "startService", "stopService", "getServerSettings", "setDatabaseHostPassword", "setPlugin", "setPhpVersions", "updateServerSettings", "listUpdates", "runUpdates", "setUpdateSettings"];
+    readonly server: readonly ["getDockerEngine", "installDockerEngine", "listFirewallBans", "createFirewallBan", "deleteFirewallBan", "listFirewallIpsets", "createFirewallIpset", "deleteFirewallIpset", "listFirewallRules", "createFirewallRule", "getFirewallRule", "updateFirewallRule", "deleteFirewallRule", "moveFirewallRule", "suspendFirewallRule", "unsuspendFirewallRule", "listGraphs", "getGraph", "listInterfaces", "listIps", "createIp", "refreshIps", "getIp", "updateIp", "deleteIp", "listSystemPackages", "installSystemPackage", "removeSystemPackage", "listPhpProfiles", "createPhpProfile", "getPhpProfile", "updatePhpProfile", "deletePhpProfile", "listPhpVersions", "getPhpVersion", "installPhpVersion", "removePhpVersion", "listPhpExtensions", "setPhpExtension", "removePhpExtension", "getPhpIni", "replacePhpIni", "updatePhpIniValues", "listPhpIniBackups", "restorePhpIniBackup", "getPortRegistry", "adoptPortRule", "allocatePorts", "closePortRule", "setPortRange", "registerPort", "repairPorts", "addReservedPorts", "deleteReservedPorts", "restartServer", "listServices", "getServiceStatus", "getServiceLogs", "restartService", "startService", "stopService", "getServerSettings", "setDatabaseHostPassword", "setPlugin", "setPhpVersions", "updateServerSettings", "listUpdates", "runUpdates", "setUpdateSettings"];
     readonly tasks: readonly ["listSystemTasks", "getTask", "listUserTasks"];
     readonly users: readonly ["listUsers", "createUser", "getUser", "updateUser", "deleteUser", "changeUserPackage", "changeUserPassword", "suspendUser", "disableUserTwoFactor", "unsuspendUser"];
     readonly appProcesses: readonly ["getAppProcessPresets", "getAppProcessTask", "listAppProcesses", "createAppProcess", "getAppProcess", "updateAppProcess", "deleteAppProcess", "getAppProcessEnv", "setAppProcessEnv", "getAppProcessLogs", "reloadAppProcess", "restartAppProcess", "startAppProcess", "stopAppProcess", "startAppProcessTask"];
     readonly logs: readonly ["listUserAuthLogs", "clearUserAuthLogs", "listUserLogs", "clearUserLogs"];
-    readonly backups: readonly ["setBackupExclusions", "getBackupExclusions", "listBackups", "createBackup", "getBackup", "deleteBackup", "downloadBackup", "restoreBackup", "createSnapshot", "listSnapshots", "deleteSnapshot", "getSnapshot", "listSnapshotFiles", "restoreSnapshot"];
-    readonly cron: readonly ["listCronJobs", "createCronJob", "getCronJob", "updateCronJob", "deleteCronJob", "suspendCronJob", "unsuspendCronJob", "getCronReports", "setCronReports"];
-    readonly databases: readonly ["listDatabases", "createDatabase", "getDatabase", "updateDatabase", "deleteDatabase", "dumpDatabase", "changeDatabasePassword", "rebuildDatabase", "suspendDatabase", "unsuspendDatabase"];
     readonly dns: readonly ["listDnsZones", "createDnsZone", "getDnsZone", "updateDnsZone", "deleteDnsZone", "getDnsZoneDnssec", "rebuildDnsZone", "listDnsRecords", "createDnsRecord", "getDnsRecord", "updateDnsRecord", "deleteDnsRecord", "suspendDnsRecord", "unsuspendDnsRecord", "suspendDnsZone", "unsuspendDnsZone"];
     readonly dockerApps: readonly ["listDockerApps", "createDockerApp", "getDockerApp", "deleteDockerApp", "setDockerAppDomain", "getDockerAppEnv", "setDockerAppEnv", "setDockerAppLimits", "getDockerAppLogs", "restartDockerApp", "startDockerApp", "stopDockerApp", "startDockerAppTask"];
     readonly files: readonly ["listFiles", "changeFileMode", "compressFiles", "readFile", "saveFile", "copyFiles", "deleteFiles", "createDirectory", "downloadFiles", "extractArchive", "getFileInfo", "moveFiles", "renameFile", "searchFiles", "getFolderSize", "createFile", "startUpload", "cancelUpload", "finishUpload", "uploadChunk"];
     readonly mail: readonly ["listMailDomains", "createMailDomain", "getMailDomain", "updateMailDomain", "deleteMailDomain", "listMailAccounts", "createMailAccount", "getMailAccount", "updateMailAccount", "deleteMailAccount", "changeMailAccountPassword", "suspendMailAccount", "unsuspendMailAccount", "getMailDomainDnsRecords", "requestMailDomainLetsEncrypt", "rebuildMailDomain", "setMailDomainSmtpRelay", "deleteMailDomainSmtpRelay", "setMailDomainSsl", "deleteMailDomainSsl", "suspendMailDomain", "unsuspendMailDomain"];
     readonly nodejs: readonly ["getNodeAccount", "setNodeEnabled", "listNodeReleases", "listNodeVersions", "installNodeVersion", "deleteNodeVersion", "setNodeDefaultVersion", "listNodePackages", "installNodePackage", "checkNodePackages", "updateNodePackages", "deleteNodePackage"];
-    readonly nodejsApps: readonly ["listNodeApps", "createNodeApp", "detectNodeApp", "getNodeApp", "updateNodeApp", "deleteNodeApp", "buildNodeApp", "getNodeAppEnv", "setNodeAppEnv", "installNodeApp", "getNodeAppLogs", "reloadNodeApp", "restartNodeApp", "startNodeApp", "stopNodeApp"];
     readonly ports: readonly ["listPorts", "givePorts", "requestPorts", "reservePort", "deletePorts", "setPortPublic", "setPortPublicOk", "reclaimPorts", "releasePort"];
     readonly secrets: readonly ["listSecrets", "createSecret", "getSecret", "updateSecret", "deleteSecret", "rollbackSecret", "putSecretValue"];
     readonly sshKeys: readonly ["listSshKeys", "addSshKey", "deleteSshKey"];
-    readonly webDomains: readonly ["listWebDomains", "createWebDomain", "getWebDomain", "updateWebDomain", "deleteWebDomain", "addWebDomainAlias", "deleteWebDomainAlias", "requestWebDomainLetsEncrypt", "getWebDomainLogs", "getWebDomainPhp", "setWebDomainPhp", "purgeWebDomainCache", "rebuildWebDomain", "setWebDomainSsl", "deleteWebDomainSsl", "suspendWebDomain", "unsuspendWebDomain"];
+    readonly webDomains: readonly ["listWebDomains", "createWebDomain", "getWebDomain", "updateWebDomain", "deleteWebDomain", "addWebDomainAlias", "deleteWebDomainAlias", "requestWebDomainLetsEncrypt", "getWebDomainLogs", "getWebDomainPhp", "setWebDomainPhp", "purgeWebDomainCache", "rebuildWebDomain", "setWebDomainSsl", "deleteWebDomainSsl", "suspendWebDomain", "unsuspendWebDomain", "listAllWebDomains"];
 };
 
 // Warning: (ae-forgotten-export) The symbol "PanelError" needs to be exported by the entry point index.d.ts
@@ -2450,6 +2492,45 @@ export const operations: {
         readonly queryParams: readonly ["user", "limit", "offset"];
         readonly itemSchema: "AccessKeySet";
     };
+    readonly listAllBackups: {
+        readonly method: "GET";
+        readonly path: "/backups";
+        readonly tag: "Backups";
+        readonly namespace: "backups";
+        readonly mutating: false;
+        readonly async: false;
+        readonly dryRun: false;
+        readonly kind: "json";
+        readonly pathParams: readonly [];
+        readonly queryParams: readonly ["user", "updated_since", "limit", "offset"];
+        readonly itemSchema: "Backup";
+    };
+    readonly listAllCronJobs: {
+        readonly method: "GET";
+        readonly path: "/cron-jobs";
+        readonly tag: "Cron";
+        readonly namespace: "cron";
+        readonly mutating: false;
+        readonly async: false;
+        readonly dryRun: false;
+        readonly kind: "json";
+        readonly pathParams: readonly [];
+        readonly queryParams: readonly ["user", "updated_since", "limit", "offset"];
+        readonly itemSchema: "CronJob";
+    };
+    readonly listAllDatabases: {
+        readonly method: "GET";
+        readonly path: "/databases";
+        readonly tag: "Databases";
+        readonly namespace: "databases";
+        readonly mutating: false;
+        readonly async: false;
+        readonly dryRun: false;
+        readonly kind: "json";
+        readonly pathParams: readonly [];
+        readonly queryParams: readonly ["user", "updated_since", "limit", "offset"];
+        readonly itemSchema: "Database";
+    };
     readonly listDockerCatalog: {
         readonly method: "GET";
         readonly path: "/docker-catalog";
@@ -2499,6 +2580,19 @@ export const operations: {
         readonly kind: "json";
         readonly pathParams: readonly [];
         readonly queryParams: readonly [];
+    };
+    readonly listAllNodeApps: {
+        readonly method: "GET";
+        readonly path: "/node-apps";
+        readonly tag: "Node.js apps";
+        readonly namespace: "nodejsApps";
+        readonly mutating: false;
+        readonly async: false;
+        readonly dryRun: false;
+        readonly kind: "json";
+        readonly pathParams: readonly [];
+        readonly queryParams: readonly ["user", "updated_since", "limit", "offset"];
+        readonly itemSchema: "NodeApp";
     };
     readonly listNotifications: {
         readonly method: "GET";
@@ -2632,6 +2726,18 @@ export const operations: {
         readonly dryRun: true;
         readonly kind: "json";
         readonly pathParams: readonly ["package"];
+        readonly queryParams: readonly [];
+    };
+    readonly getRequest: {
+        readonly method: "GET";
+        readonly path: "/requests/{id}";
+        readonly tag: "Requests";
+        readonly namespace: "requests";
+        readonly mutating: false;
+        readonly async: false;
+        readonly dryRun: false;
+        readonly kind: "json";
+        readonly pathParams: readonly ["id"];
         readonly queryParams: readonly [];
     };
     readonly search: {
@@ -3355,6 +3461,18 @@ export const operations: {
         readonly kind: "json";
         readonly pathParams: readonly ["kind"];
         readonly queryParams: readonly [];
+    };
+    readonly getServiceLogs: {
+        readonly method: "GET";
+        readonly path: "/system/services/{service}/logs";
+        readonly tag: "Server";
+        readonly namespace: "server";
+        readonly mutating: false;
+        readonly async: false;
+        readonly dryRun: false;
+        readonly kind: "json";
+        readonly pathParams: readonly ["service"];
+        readonly queryParams: readonly ["lines"];
     };
     readonly restartService: {
         readonly method: "POST";
@@ -6093,6 +6211,19 @@ export const operations: {
         readonly pathParams: readonly ["user", "domain"];
         readonly queryParams: readonly [];
     };
+    readonly listAllWebDomains: {
+        readonly method: "GET";
+        readonly path: "/web-domains";
+        readonly tag: "Web domains";
+        readonly namespace: "webDomains";
+        readonly mutating: false;
+        readonly async: false;
+        readonly dryRun: false;
+        readonly kind: "json";
+        readonly pathParams: readonly [];
+        readonly queryParams: readonly ["user", "updated_since", "limit", "offset"];
+        readonly itemSchema: "WebDomain";
+    };
 };
 
 // @public
@@ -6119,6 +6250,57 @@ export interface paths {
             cookie?: never;
         };
         get: operations$1["listAccessKeySets"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    // (undocumented)
+    "/backups": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations$1["listAllBackups"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    // (undocumented)
+    "/cron-jobs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations$1["listAllCronJobs"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    // (undocumented)
+    "/databases": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations$1["listAllDatabases"];
         put?: never;
         post?: never;
         delete?: never;
@@ -6187,6 +6369,23 @@ export interface paths {
             cookie?: never;
         };
         get: operations$1["getMe"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    // (undocumented)
+    "/node-apps": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations$1["listAllNodeApps"];
         put?: never;
         post?: never;
         delete?: never;
@@ -6308,6 +6507,23 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations$1["copyPackage"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    // (undocumented)
+    "/requests/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations$1["getRequest"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -7020,6 +7236,23 @@ export interface paths {
             cookie?: never;
         };
         get: operations$1["getServiceStatus"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    // (undocumented)
+    "/system/services/{service}/logs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations$1["getServiceLogs"];
         put?: never;
         post?: never;
         delete?: never;
@@ -9850,6 +10083,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    // (undocumented)
+    "/web-domains": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations$1["listAllWebDomains"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 
 // @public
@@ -9948,11 +10198,11 @@ export interface WaitOptions {
 // Warnings were encountered during analysis:
 //
 // dist/index.d.ts:62:9 - (ae-forgotten-export) The symbol "operations$1" needs to be exported by the entry point index.d.ts
-// dist/index.d.ts:23247:5 - (ae-forgotten-export) The symbol "Arguments" needs to be exported by the entry point index.d.ts
-// dist/index.d.ts:23247:5 - (ae-forgotten-export) The symbol "NormalOptions" needs to be exported by the entry point index.d.ts
-// dist/index.d.ts:23247:5 - (ae-forgotten-export) The symbol "CallResult" needs to be exported by the entry point index.d.ts
-// dist/index.d.ts:23328:5 - (ae-forgotten-export) The symbol "paginate" needs to be exported by the entry point index.d.ts
-// dist/index.d.ts:23329:5 - (ae-forgotten-export) The symbol "waitForTask" needs to be exported by the entry point index.d.ts
+// dist/index.d.ts:23804:5 - (ae-forgotten-export) The symbol "Arguments" needs to be exported by the entry point index.d.ts
+// dist/index.d.ts:23804:5 - (ae-forgotten-export) The symbol "NormalOptions" needs to be exported by the entry point index.d.ts
+// dist/index.d.ts:23804:5 - (ae-forgotten-export) The symbol "CallResult" needs to be exported by the entry point index.d.ts
+// dist/index.d.ts:23885:5 - (ae-forgotten-export) The symbol "paginate" needs to be exported by the entry point index.d.ts
+// dist/index.d.ts:23886:5 - (ae-forgotten-export) The symbol "waitForTask" needs to be exported by the entry point index.d.ts
 
 // (No @packageDocumentation comment for this package)
 

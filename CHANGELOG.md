@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.6.0 — 2026-10-17
+
+- Add the REST API v2 additions for ArcPanel Fleet (E43, panel 2.2.0 or later):
+  the cross-user lists `webDomains.listAllWebDomains`,
+  `databases.listAllDatabases`, `cron.listAllCronJobs`,
+  `nodejsApps.listAllNodeApps` and `backups.listAllBackups` (with `user`,
+  `updated_since`, `limit` and `offset`, and `meta.as_of`, `meta.users` and
+  `meta.changed_users`), the `requests` namespace with `getRequest` for the
+  request journal, and `server.getServiceLogs`. `getMe` answers `server_id`,
+  `key_expires_at` and `key_allowed_ips`; `createAccessKey` takes
+  `allowed_ips` and `expires_at`. `GET /access-key-sets` offers the
+  `v2-observe` monitoring set on such a panel.
+- `CronJob`, `Backup` and `NodeApp` carry `user`.
+- **Type change:** the live fields of `NodeApp` (`runtime`, `status`, `online`,
+  `reason`, `pid`, `cpu`, `memory_mb`, `restarts`, `uptime_seconds`) are now
+  typed `… | null`, because `listAllNodeApps` reads the app records without
+  asking pm2. `getNodeApp` and `listNodeApps` answer them as before; code that
+  uses them under `strictNullChecks` needs a null check.
+- Panel document: commit `4b0abe7649a7d61bfc9876c59fd663f64e051918` of
+  `develop`, the 2.2.0 release candidate (SHA-256
+  `508d5a195a484bd3548e3cca946e520243020d5bc9e007124fb3892e682bf1fe`), 307
+  operations; nothing is removed or renamed. It is pinned again to the tag
+  `v2.2.0` once the panel release is tagged. Against an older panel the new
+  operations answer `404`.
+- Minimum ArcPanel version: `2.0.0`. No hand-written code changes.
+
 ## 0.5.0 — 2026-10-17
 
 - Add the `malwareScan` namespace for the malware scan of the panel (E25 batch 1,

@@ -17,6 +17,60 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/backups": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List the backup archives of every user description: Every user's backup archives for an administrator's key, those of the reseller     and its customers for a reseller's key; a user's key answers 403     (`listBackups` covers it). Sorted by user, then name. With     `updated_since`, only the users whose backup archives changed at or after that     time are returned, each with all its backup archives: `meta.as_of` is the next     `updated_since`, `meta.users` every user in scope and     `meta.changed_users` the users returned (E43 B2).
+         */
+        get: operations["listAllBackups"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cron-jobs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List the cron jobs of every user description: Every user's cron jobs for an administrator's key, those of the reseller     and its customers for a reseller's key; a user's key answers 403     (`listCronJobs` covers it). Sorted by user, then id. With     `updated_since`, only the users whose cron jobs changed at or after that     time are returned, each with all its cron jobs: `meta.as_of` is the next     `updated_since`, `meta.users` every user in scope and     `meta.changed_users` the users returned (E43 B2). `meta.timezone` is the     server's time zone.
+         */
+        get: operations["listAllCronJobs"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/databases": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List the databases of every user description: Every user's databases for an administrator's key, those of the reseller     and its customers for a reseller's key; a user's key answers 403     (`listDatabases` covers it). Sorted by user, then name. With     `updated_since`, only the users whose databases changed at or after that     time are returned, each with all its databases: `meta.as_of` is the next     `updated_since`, `meta.users` every user in scope and     `meta.changed_users` the users returned (E43 B2).
+         */
+        get: operations["listAllDatabases"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/docker-catalog": {
         parameters: {
             query?: never;
@@ -76,9 +130,27 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Who am I description: The access key of the request: its owner and role, its permission     sets and the commands they allow (`*` when unrestricted), and the     versions of the panel and of the API. Clients use it to check a     profile (E34 spec D12).
+        /** Who am I description: The access key of the request: its owner and role, its permission     sets and the commands they allow (`*` when unrestricted), and the     versions of the panel and of the API. Clients use it to check a     profile (E34 spec D12). `server_id` identifies the server: it stays     the same for every key of the server and changes when the machine is     cloned with a new identity (E43 B1). `key_expires_at` and     `key_allowed_ips` are the restrictions of the calling key.
          */
         get: operations["getMe"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/node-apps": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List the Node.js apps of every user description: Every user's Node.js apps for an administrator's key, those of the reseller     and its customers for a reseller's key; a user's key answers 403     (`listNodeApps` covers it). Sorted by user, then domain. With     `updated_since`, only the users whose Node.js apps changed at or after that     time are returned, each with all its Node.js apps: `meta.as_of` is the next     `updated_since`, `meta.users` every user in scope and     `meta.changed_users` the users returned (E43 B2). The apps come from     their records: the live state of pm2 (`runtime`, `status`, `online`,     `reason`, `pid`, `cpu`, `memory_mb`, `restarts`, `uptime_seconds`) is     null; getNodeApp and listNodeApps answer it.
+         */
+        get: operations["listAllNodeApps"];
         put?: never;
         post?: never;
         delete?: never;
@@ -210,6 +282,24 @@ export interface paths {
         /** Copy a package description: Administrators only; the copy has the reseller, port, Node.js and     Docker settings of the original.
          */
         post: operations["copyPackage"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/requests/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Look up a request description: What became of a write, found by its request id: the `X-Request-Id`     of its answer, which is the client's own id when it is valid. A client     whose answer was lost asks here before it tries again (E43 B4). Writes     of access keys are journaled for 7 days without their bodies; reads     and dry runs are not. `state` is `running` for 15 minutes after the     start of a request without an end and `unknown` after that. A key sees     the requests of the keys of its own user, an administrator's key every     request; any other id answers 404. When several requests share the id,     the latest is returned and `meta.duplicates` counts them. Every key may     call it, whatever its permission sets.
+         */
+        get: operations["getRequest"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -996,6 +1086,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/system/services/{service}/logs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read the last lines of a service's journal description: The last `lines` lines (default 100, at most 500) of the systemd     journal of a service that listServices shows, the newest last, for     diagnosis (E43 B5). A service the server does not list answers 404.     The lines may contain addresses and paths: a client that shows them to     others redacts them.
+         */
+        get: operations["getServiceLogs"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/system/services/{service}/restart": {
         parameters: {
             query?: never;
@@ -1264,7 +1372,7 @@ export interface paths {
          */
         get: operations["listAccessKeys"];
         put?: never;
-        /** Create an access key description: `permissions` are sets of `GET /access-key-sets`: a key gives only     sets it holds itself, and only sets the owner may have (sets of role     `user`, every set for the root administrator). An empty list makes a     key that may run every command: only for an administrator's own     account, and only by a key without sets. The answer carries the     secret, once, with `Cache-Control: no-store`; no other answer, log or     dry run shows it.
+        /** Create an access key description: `permissions` are sets of `GET /access-key-sets`: a key gives only     sets it holds itself, and only sets the owner may have (sets of role     `user`, every set for the root administrator). An empty list makes a     key that may run every command: only for an administrator's own     account, and only by a key without sets. The answer carries the     secret, once, with `Cache-Control: no-store`; no other answer, log or     dry run shows it. `allowed_ips` and `expires_at` restrict the key for     API v1 and v2 and cannot be changed later: a different restriction     means a new key and the deletion of the old one.
          */
         post: operations["createAccessKey"];
         delete?: never;
@@ -4003,6 +4111,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/web-domains": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List the web domains of every user description: Every user's web domains for an administrator's key, those of the reseller     and its customers for a reseller's key; a user's key answers 403     (`listWebDomains` covers it). Sorted by user, then domain. With     `updated_since`, only the users whose web domains changed at or after that     time are returned, each with all its web domains: `meta.as_of` is the next     `updated_since`, `meta.users` every user in scope and     `meta.changed_users` the users returned (E43 B2).
+         */
+        get: operations["listAllWebDomains"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -4016,6 +4142,10 @@ export interface components {
             comment: string;
             /** description: in the server's time zone, YYYY-MM-DDTHH:MM:SS */
             created_at: string | null;
+            /** description: addresses and networks the key is limited to; empty when unrestricted (E43 B6) */
+            allowed_ips: string[];
+            /** description: ISO 8601 time in UTC after which the key is refused; null without an expiry */
+            expires_at: string | null;
         };
         /** AccessKeySet */
         AccessKeySet: {
@@ -4048,6 +4178,31 @@ export interface components {
             count?: number | null;
             public_ok?: boolean | null;
             comment?: string | null;
+        };
+        /** ApiRequest */
+        ApiRequest: {
+            /** description: the request id (`X-Request-Id`) */
+            id: string;
+            /** description: the operationId */
+            operation: string;
+            method: string;
+            /** description: the path as called, without the query */
+            path: string;
+            /** description: `running` less than 15 minutes after the start without an end, `unknown` after that enum: \{string\}
+             */
+            state: "running" | "finished" | "unknown";
+            /** description: HTTP status of the answer, null unless finished */
+            status: number | null;
+            /** description: error code of a failed answer */
+            error_code: string | null;
+            /** description: the task of a 202 answer (`GET /tasks/\{id\}`) */
+            task_id: string | null;
+            /** description: the Location of a 201 or 202 answer */
+            location: string | null;
+            /** description: ISO 8601 (UTC) */
+            started_at: string;
+            /** description: ISO 8601 (UTC), null unless finished */
+            finished_at: string | null;
         };
         /** ApiRole description: Role of a user in API v2 answers and requests. enum: \{string\}
          */
@@ -4118,6 +4273,8 @@ export interface components {
         /** Backup */
         Backup: {
             name: string;
+            /** description: the owner */
+            user: string;
             type: string;
             size_mb: number;
             /** description: creation time in the server's time zone, YYYY-MM-DDTHH:MM:SS */
@@ -4209,13 +4366,17 @@ export interface components {
             /** description: The name of the copy. */
             name: string;
         };
-        /** CreateAccessKeyRequest description: POST /users/\{user\}/access-keys (E34 batch 6 §4.6, D62).
+        /** CreateAccessKeyRequest description: POST /users/\{user\}/access-keys (E34 batch 6 §4.6, D62), with the address     list and expiry of E43 B6.
          */
         CreateAccessKeyRequest: {
             /** description: Permission sets (see GET /access-key-sets). At least one, except for the own key of an administrator, made with a key without sets: no set gives every command. */
             permissions: string[];
             /** description: A note for the key, at most 255 characters. */
             comment?: string | null;
+            /** description: IPv4 or IPv6 addresses or CIDR networks the key is limited to, at most 20; empty or absent means any address. Set once: a different list means a new key. */
+            allowed_ips?: string[] | null;
+            /** description: ISO 8601 time after which the key is refused, at least an hour and at most three years ahead; absent or null means no expiry. Set once. */
+            expires_at?: string | null;
         };
         /** CreateFileRequest description: Body of `createDirectory` and `createFile` (E34 batch 5 spec §4.2).
          */
@@ -4238,12 +4399,30 @@ export interface components {
         /** CronJob */
         CronJob: {
             id: number;
+            /** description: the owner */
+            user: string;
             /** description: five crontab fields */
             schedule: string;
             command: string;
             suspended: boolean;
             /** description: creation time in the server's time zone, YYYY-MM-DDTHH:MM:SS */
             created_at: string | null;
+        };
+        /** description: A page of a cross-user list (E43 B2): `total`, `limit` and `offset` as in `ListMeta`, with the change filter. */
+        CrossUserListMeta: {
+            /** description: Items before limit and offset. */
+            total: number;
+            limit?: number;
+            offset?: number;
+            /** Format: date-time description: Server time (UTC) when the listing started: the next `updated_since`.
+             */
+            as_of: string | null;
+            /** description: Every user in scope; a client drops the users that are no longer listed. */
+            users: string[];
+            /** description: The users whose objects are returned: every user in scope without `updated_since`. */
+            changed_users: string[];
+            /** description: The server time zone. Present on listAllCronJobs. */
+            timezone?: string;
         };
         /** Database */
         Database: {
@@ -4992,6 +5171,12 @@ export interface components {
             commands: string[];
             panel_version: string;
             api_version: string;
+            /** description: the server's identifier (SERVER_ID), the same for every key of the server (E43 B1) */
+            server_id: string;
+            /** description: ISO 8601 expiry of the calling key, null without one */
+            key_expires_at: string | null;
+            /** description: addresses and networks the calling key is limited to; empty when unrestricted */
+            key_allowed_ips: string[];
         };
         /** MoveFirewallRuleRequest description: POST /system/firewall/rules/\{rule\}/move (E34 batch 6 spec D59).
          */
@@ -5013,6 +5198,10 @@ export interface components {
             comment: string;
             /** description: in the server's time zone, YYYY-MM-DDTHH:MM:SS */
             created_at: string | null;
+            /** description: addresses and networks the key is limited to; empty when unrestricted (E43 B6) */
+            allowed_ips: string[];
+            /** description: ISO 8601 time in UTC after which the key is refused; null without an expiry */
+            expires_at: string | null;
             /** description: the secret access key; shown only here. Authenticate with `Authorization: Bearer ID:SECRET`. */
             secret: string;
         };
@@ -5028,25 +5217,29 @@ export interface components {
         /** NodeApp */
         NodeApp: {
             domain: string;
+            /** description: the owner */
+            user: string;
             name: string;
             start: string;
             script: string;
             cwd: string;
             node_version: string;
-            runtime: string;
+            /** description: the installed version the app runs with; null in listAllNodeApps */
+            runtime: string | null;
             port: string;
             instances: string;
             max_memory_mb: string;
             template: string;
             state: string;
-            status: string;
-            online: string;
+            /** description: the live state of pm2; null in listAllNodeApps, which reads only the records */
+            status: string | null;
+            online: boolean | null;
             reason: string | null;
             pid: string | null;
-            cpu: string;
-            memory_mb: string;
-            restarts: string;
-            uptime_seconds: string;
+            cpu: number | null;
+            memory_mb: number | null;
+            restarts: number | null;
+            uptime_seconds: number | null;
             url: string;
             ssl: string;
             suspended: string;
@@ -5553,6 +5746,11 @@ export interface components {
              */
             key_algorithm?: "ecdsa-256" | "ecdsa-384" | "rsa";
         };
+        /** description: The requests of the journal that share the id and that the key may see (E43 B4); the latest is returned. */
+        RequestMeta: {
+            /** description: How many requests carry the id: 1 unless a client reused it. */
+            duplicates: number;
+        };
         /** RequestPortsRequest */
         RequestPortsRequest: {
             count: number;
@@ -5710,6 +5908,13 @@ export interface components {
             uptime_minutes: number;
             /** description: The load averages of 1, 5 and 15 minutes. */
             load: number[];
+        };
+        /** ServiceLog */
+        ServiceLog: {
+            /** description: the service, as listServices names it */
+            service: string;
+            /** description: journal lines in `short-iso` form, the newest last */
+            lines: string[];
         };
         /** ServiceStatus */
         ServiceStatus: {
@@ -7061,6 +7266,123 @@ export interface operations {
             500: components["responses"]["ServerError"];
         };
     };
+    listAllBackups: {
+        parameters: {
+            query?: {
+                /** description: One user in the scope of the key; the list then holds only that user. A user outside the scope answers 404. */
+                user?: string;
+                /** description: ISO 8601 time, UTC without an offset: only the users whose objects of this kind changed at or after it, each with all its objects. Use the `meta.as_of` of the previous first page. */
+                updated_since?: string;
+                /** description: Page size, from 1 to 1000. Without it the list is complete. */
+                limit?: number;
+                /** description: Items to skip. Used when `limit` is set; 0 when omitted. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** description: Array of `Backup` */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["Backup"][];
+                        meta: components["schemas"]["CrossUserListMeta"];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            422: components["responses"]["ValidationFailed"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    listAllCronJobs: {
+        parameters: {
+            query?: {
+                /** description: One user in the scope of the key; the list then holds only that user. A user outside the scope answers 404. */
+                user?: string;
+                /** description: ISO 8601 time, UTC without an offset: only the users whose objects of this kind changed at or after it, each with all its objects. Use the `meta.as_of` of the previous first page. */
+                updated_since?: string;
+                /** description: Page size, from 1 to 1000. Without it the list is complete. */
+                limit?: number;
+                /** description: Items to skip. Used when `limit` is set; 0 when omitted. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** description: Array of `CronJob` */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CronJob"][];
+                        meta: components["schemas"]["CrossUserListMeta"];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            422: components["responses"]["ValidationFailed"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    listAllDatabases: {
+        parameters: {
+            query?: {
+                /** description: One user in the scope of the key; the list then holds only that user. A user outside the scope answers 404. */
+                user?: string;
+                /** description: ISO 8601 time, UTC without an offset: only the users whose objects of this kind changed at or after it, each with all its objects. Use the `meta.as_of` of the previous first page. */
+                updated_since?: string;
+                /** description: Page size, from 1 to 1000. Without it the list is complete. */
+                limit?: number;
+                /** description: Items to skip. Used when `limit` is set; 0 when omitted. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** description: Array of `Database` */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["Database"][];
+                        meta: components["schemas"]["CrossUserListMeta"];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            422: components["responses"]["ValidationFailed"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+        };
+    };
     listDockerCatalog: {
         parameters: {
             query?: never;
@@ -7176,6 +7498,45 @@ export interface operations {
             };
             401: components["responses"]["Unauthenticated"];
             403: components["responses"]["Forbidden"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    listAllNodeApps: {
+        parameters: {
+            query?: {
+                /** description: One user in the scope of the key; the list then holds only that user. A user outside the scope answers 404. */
+                user?: string;
+                /** description: ISO 8601 time, UTC without an offset: only the users whose objects of this kind changed at or after it, each with all its objects. Use the `meta.as_of` of the previous first page. */
+                updated_since?: string;
+                /** description: Page size, from 1 to 1000. Without it the list is complete. */
+                limit?: number;
+                /** description: Items to skip. Used when `limit` is set; 0 when omitted. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** description: Array of `NodeApp` */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["NodeApp"][];
+                        meta: components["schemas"]["CrossUserListMeta"];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            422: components["responses"]["ValidationFailed"];
             429: components["responses"]["TooManyRequests"];
             500: components["responses"]["ServerError"];
         };
@@ -7637,6 +7998,38 @@ export interface operations {
             429: components["responses"]["TooManyRequests"];
             500: components["responses"]["ServerError"];
             503: components["responses"]["Unavailable"];
+        };
+    };
+    getRequest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** description: `ApiRequest` */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ApiRequest"];
+                        meta: components["schemas"]["RequestMeta"];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
         };
     };
     search: {
@@ -9968,6 +10361,41 @@ export interface operations {
             401: components["responses"]["Unauthenticated"];
             403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    getServiceLogs: {
+        parameters: {
+            query?: {
+                /** description: Number of lines to return (1–500). Defaults to 100. */
+                lines?: number;
+            };
+            header?: never;
+            path: {
+                service: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** description: `ServiceLog` */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ServiceLog"];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            422: components["responses"]["ValidationFailed"];
             429: components["responses"]["TooManyRequests"];
             500: components["responses"]["ServerError"];
         };
@@ -19443,6 +19871,45 @@ export interface operations {
             429: components["responses"]["TooManyRequests"];
             500: components["responses"]["ServerError"];
             503: components["responses"]["Unavailable"];
+        };
+    };
+    listAllWebDomains: {
+        parameters: {
+            query?: {
+                /** description: One user in the scope of the key; the list then holds only that user. A user outside the scope answers 404. */
+                user?: string;
+                /** description: ISO 8601 time, UTC without an offset: only the users whose objects of this kind changed at or after it, each with all its objects. Use the `meta.as_of` of the previous first page. */
+                updated_since?: string;
+                /** description: Page size, from 1 to 1000. Without it the list is complete. */
+                limit?: number;
+                /** description: Items to skip. Used when `limit` is set; 0 when omitted. */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** description: Array of `WebDomain` */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["WebDomain"][];
+                        meta: components["schemas"]["CrossUserListMeta"];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            422: components["responses"]["ValidationFailed"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
         };
     };
 }

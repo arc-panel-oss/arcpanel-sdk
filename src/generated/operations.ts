@@ -17,6 +17,60 @@ export const operations = {
     ],
     "itemSchema": "AccessKeySet"
   },
+  "listAllBackups": {
+    "method": "GET",
+    "path": "/backups",
+    "tag": "Backups",
+    "namespace": "backups",
+    "mutating": false,
+    "async": false,
+    "dryRun": false,
+    "kind": "json",
+    "pathParams": [],
+    "queryParams": [
+      "user",
+      "updated_since",
+      "limit",
+      "offset"
+    ],
+    "itemSchema": "Backup"
+  },
+  "listAllCronJobs": {
+    "method": "GET",
+    "path": "/cron-jobs",
+    "tag": "Cron",
+    "namespace": "cron",
+    "mutating": false,
+    "async": false,
+    "dryRun": false,
+    "kind": "json",
+    "pathParams": [],
+    "queryParams": [
+      "user",
+      "updated_since",
+      "limit",
+      "offset"
+    ],
+    "itemSchema": "CronJob"
+  },
+  "listAllDatabases": {
+    "method": "GET",
+    "path": "/databases",
+    "tag": "Databases",
+    "namespace": "databases",
+    "mutating": false,
+    "async": false,
+    "dryRun": false,
+    "kind": "json",
+    "pathParams": [],
+    "queryParams": [
+      "user",
+      "updated_since",
+      "limit",
+      "offset"
+    ],
+    "itemSchema": "Database"
+  },
   "listDockerCatalog": {
     "method": "GET",
     "path": "/docker-catalog",
@@ -70,6 +124,24 @@ export const operations = {
     "kind": "json",
     "pathParams": [],
     "queryParams": []
+  },
+  "listAllNodeApps": {
+    "method": "GET",
+    "path": "/node-apps",
+    "tag": "Node.js apps",
+    "namespace": "nodejsApps",
+    "mutating": false,
+    "async": false,
+    "dryRun": false,
+    "kind": "json",
+    "pathParams": [],
+    "queryParams": [
+      "user",
+      "updated_since",
+      "limit",
+      "offset"
+    ],
+    "itemSchema": "NodeApp"
   },
   "listNotifications": {
     "method": "GET",
@@ -220,6 +292,20 @@ export const operations = {
     "kind": "json",
     "pathParams": [
       "package"
+    ],
+    "queryParams": []
+  },
+  "getRequest": {
+    "method": "GET",
+    "path": "/requests/{id}",
+    "tag": "Requests",
+    "namespace": "requests",
+    "mutating": false,
+    "async": false,
+    "dryRun": false,
+    "kind": "json",
+    "pathParams": [
+      "id"
     ],
     "queryParams": []
   },
@@ -1057,6 +1143,22 @@ export const operations = {
       "kind"
     ],
     "queryParams": []
+  },
+  "getServiceLogs": {
+    "method": "GET",
+    "path": "/system/services/{service}/logs",
+    "tag": "Server",
+    "namespace": "server",
+    "mutating": false,
+    "async": false,
+    "dryRun": false,
+    "kind": "json",
+    "pathParams": [
+      "service"
+    ],
+    "queryParams": [
+      "lines"
+    ]
   },
   "restartService": {
     "method": "POST",
@@ -4521,6 +4623,24 @@ export const operations = {
       "domain"
     ],
     "queryParams": []
+  },
+  "listAllWebDomains": {
+    "method": "GET",
+    "path": "/web-domains",
+    "tag": "Web domains",
+    "namespace": "webDomains",
+    "mutating": false,
+    "async": false,
+    "dryRun": false,
+    "kind": "json",
+    "pathParams": [],
+    "queryParams": [
+      "user",
+      "updated_since",
+      "limit",
+      "offset"
+    ],
+    "itemSchema": "WebDomain"
   }
 } as const;
 export type OperationId = keyof typeof operations;

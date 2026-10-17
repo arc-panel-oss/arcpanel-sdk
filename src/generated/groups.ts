@@ -11,6 +11,19 @@ export const groups = {
     "listDockerCatalog",
     "getDockerCatalogApp"
   ],
+  "malwareScan": [
+    "getMalwareSummary",
+    "listMalwareFindings",
+    "ignoreMalwareFinding",
+    "quarantineMalwareFinding",
+    "listMalwareIgnores",
+    "deleteMalwareIgnore",
+    "listMalwareQuarantine",
+    "deleteMalwareQuarantine",
+    "restoreMalwareQuarantine",
+    "listMalwareScans",
+    "startMalwareScan"
+  ],
   "account": [
     "getMe"
   ],
@@ -122,6 +135,23 @@ export const groups = {
     "suspendUser",
     "disableUserTwoFactor",
     "unsuspendUser"
+  ],
+  "appProcesses": [
+    "getAppProcessPresets",
+    "getAppProcessTask",
+    "listAppProcesses",
+    "createAppProcess",
+    "getAppProcess",
+    "updateAppProcess",
+    "deleteAppProcess",
+    "getAppProcessEnv",
+    "setAppProcessEnv",
+    "getAppProcessLogs",
+    "reloadAppProcess",
+    "restartAppProcess",
+    "startAppProcess",
+    "stopAppProcess",
+    "startAppProcessTask"
   ],
   "logs": [
     "listUserAuthLogs",

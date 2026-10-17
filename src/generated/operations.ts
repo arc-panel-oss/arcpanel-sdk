@@ -46,6 +46,19 @@ export const operations = {
       "version"
     ]
   },
+  "getMalwareSummary": {
+    "method": "GET",
+    "path": "/malware",
+    "tag": "Malware scan",
+    "namespace": "malwareScan",
+    "mutating": false,
+    "async": false,
+    "dryRun": false,
+    "kind": "json",
+    "pathParams": [],
+    "queryParams": [],
+    "itemSchema": "MalwareSummary"
+  },
   "getMe": {
     "method": "GET",
     "path": "/me",
@@ -1351,6 +1364,249 @@ export const operations = {
     "pathParams": [
       "user",
       "key"
+    ],
+    "queryParams": []
+  },
+  "getAppProcessPresets": {
+    "method": "GET",
+    "path": "/users/{user}/app-process-presets",
+    "tag": "App processes",
+    "namespace": "appProcesses",
+    "mutating": false,
+    "async": false,
+    "dryRun": false,
+    "kind": "json",
+    "pathParams": [
+      "user"
+    ],
+    "queryParams": [
+      "domain",
+      "cwd"
+    ]
+  },
+  "getAppProcessTask": {
+    "method": "GET",
+    "path": "/users/{user}/app-process-task",
+    "tag": "App processes",
+    "namespace": "appProcesses",
+    "mutating": false,
+    "async": false,
+    "dryRun": false,
+    "kind": "json",
+    "pathParams": [
+      "user"
+    ],
+    "queryParams": []
+  },
+  "listAppProcesses": {
+    "method": "GET",
+    "path": "/users/{user}/app-processes",
+    "tag": "App processes",
+    "namespace": "appProcesses",
+    "mutating": false,
+    "async": false,
+    "dryRun": false,
+    "kind": "json",
+    "pathParams": [
+      "user"
+    ],
+    "queryParams": [],
+    "itemSchema": "AppProcess"
+  },
+  "createAppProcess": {
+    "method": "POST",
+    "path": "/users/{user}/app-processes",
+    "tag": "App processes",
+    "namespace": "appProcesses",
+    "mutating": true,
+    "async": false,
+    "dryRun": true,
+    "kind": "json",
+    "pathParams": [
+      "user"
+    ],
+    "queryParams": []
+  },
+  "getAppProcess": {
+    "method": "GET",
+    "path": "/users/{user}/app-processes/{domain}/{name}",
+    "tag": "App processes",
+    "namespace": "appProcesses",
+    "mutating": false,
+    "async": false,
+    "dryRun": false,
+    "kind": "json",
+    "pathParams": [
+      "user",
+      "domain",
+      "name"
+    ],
+    "queryParams": []
+  },
+  "updateAppProcess": {
+    "method": "PATCH",
+    "path": "/users/{user}/app-processes/{domain}/{name}",
+    "tag": "App processes",
+    "namespace": "appProcesses",
+    "mutating": true,
+    "async": false,
+    "dryRun": true,
+    "kind": "json",
+    "pathParams": [
+      "user",
+      "domain",
+      "name"
+    ],
+    "queryParams": []
+  },
+  "deleteAppProcess": {
+    "method": "DELETE",
+    "path": "/users/{user}/app-processes/{domain}/{name}",
+    "tag": "App processes",
+    "namespace": "appProcesses",
+    "mutating": true,
+    "async": false,
+    "dryRun": true,
+    "kind": "json",
+    "pathParams": [
+      "user",
+      "domain",
+      "name"
+    ],
+    "queryParams": []
+  },
+  "getAppProcessEnv": {
+    "method": "GET",
+    "path": "/users/{user}/app-processes/{domain}/{name}/env",
+    "tag": "App processes",
+    "namespace": "appProcesses",
+    "mutating": false,
+    "async": false,
+    "dryRun": false,
+    "kind": "json",
+    "pathParams": [
+      "user",
+      "domain",
+      "name"
+    ],
+    "queryParams": [
+      "reveal"
+    ],
+    "itemSchema": "NodeAppEnvEntry"
+  },
+  "setAppProcessEnv": {
+    "method": "PUT",
+    "path": "/users/{user}/app-processes/{domain}/{name}/env",
+    "tag": "App processes",
+    "namespace": "appProcesses",
+    "mutating": true,
+    "async": false,
+    "dryRun": true,
+    "kind": "json",
+    "pathParams": [
+      "user",
+      "domain",
+      "name"
+    ],
+    "queryParams": []
+  },
+  "getAppProcessLogs": {
+    "method": "GET",
+    "path": "/users/{user}/app-processes/{domain}/{name}/logs",
+    "tag": "App processes",
+    "namespace": "appProcesses",
+    "mutating": false,
+    "async": false,
+    "dryRun": false,
+    "kind": "json",
+    "pathParams": [
+      "user",
+      "domain",
+      "name"
+    ],
+    "queryParams": [
+      "lines",
+      "after",
+      "stream"
+    ]
+  },
+  "reloadAppProcess": {
+    "method": "POST",
+    "path": "/users/{user}/app-processes/{domain}/{name}/reload",
+    "tag": "App processes",
+    "namespace": "appProcesses",
+    "mutating": true,
+    "async": false,
+    "dryRun": true,
+    "kind": "json",
+    "pathParams": [
+      "user",
+      "domain",
+      "name"
+    ],
+    "queryParams": []
+  },
+  "restartAppProcess": {
+    "method": "POST",
+    "path": "/users/{user}/app-processes/{domain}/{name}/restart",
+    "tag": "App processes",
+    "namespace": "appProcesses",
+    "mutating": true,
+    "async": false,
+    "dryRun": true,
+    "kind": "json",
+    "pathParams": [
+      "user",
+      "domain",
+      "name"
+    ],
+    "queryParams": []
+  },
+  "startAppProcess": {
+    "method": "POST",
+    "path": "/users/{user}/app-processes/{domain}/{name}/start",
+    "tag": "App processes",
+    "namespace": "appProcesses",
+    "mutating": true,
+    "async": false,
+    "dryRun": true,
+    "kind": "json",
+    "pathParams": [
+      "user",
+      "domain",
+      "name"
+    ],
+    "queryParams": []
+  },
+  "stopAppProcess": {
+    "method": "POST",
+    "path": "/users/{user}/app-processes/{domain}/{name}/stop",
+    "tag": "App processes",
+    "namespace": "appProcesses",
+    "mutating": true,
+    "async": false,
+    "dryRun": true,
+    "kind": "json",
+    "pathParams": [
+      "user",
+      "domain",
+      "name"
+    ],
+    "queryParams": []
+  },
+  "startAppProcessTask": {
+    "method": "POST",
+    "path": "/users/{user}/app-processes/{domain}/{name}/tasks",
+    "tag": "App processes",
+    "namespace": "appProcesses",
+    "mutating": true,
+    "async": true,
+    "dryRun": true,
+    "kind": "json",
+    "pathParams": [
+      "user",
+      "domain",
+      "name"
     ],
     "queryParams": []
   },
@@ -2921,6 +3177,167 @@ export const operations = {
     "pathParams": [
       "user",
       "domain"
+    ],
+    "queryParams": []
+  },
+  "listMalwareFindings": {
+    "method": "GET",
+    "path": "/users/{user}/malware/findings",
+    "tag": "Malware scan",
+    "namespace": "malwareScan",
+    "mutating": false,
+    "async": false,
+    "dryRun": false,
+    "kind": "json",
+    "pathParams": [
+      "user"
+    ],
+    "queryParams": [
+      "limit",
+      "offset"
+    ],
+    "itemSchema": "MalwareFinding"
+  },
+  "ignoreMalwareFinding": {
+    "method": "POST",
+    "path": "/users/{user}/malware/findings/{finding}/ignore",
+    "tag": "Malware scan",
+    "namespace": "malwareScan",
+    "mutating": true,
+    "async": false,
+    "dryRun": true,
+    "kind": "json",
+    "pathParams": [
+      "user",
+      "finding"
+    ],
+    "queryParams": []
+  },
+  "quarantineMalwareFinding": {
+    "method": "POST",
+    "path": "/users/{user}/malware/findings/{finding}/quarantine",
+    "tag": "Malware scan",
+    "namespace": "malwareScan",
+    "mutating": true,
+    "async": false,
+    "dryRun": true,
+    "kind": "json",
+    "pathParams": [
+      "user",
+      "finding"
+    ],
+    "queryParams": []
+  },
+  "listMalwareIgnores": {
+    "method": "GET",
+    "path": "/users/{user}/malware/ignores",
+    "tag": "Malware scan",
+    "namespace": "malwareScan",
+    "mutating": false,
+    "async": false,
+    "dryRun": false,
+    "kind": "json",
+    "pathParams": [
+      "user"
+    ],
+    "queryParams": [
+      "limit",
+      "offset"
+    ],
+    "itemSchema": "MalwareIgnore"
+  },
+  "deleteMalwareIgnore": {
+    "method": "DELETE",
+    "path": "/users/{user}/malware/ignores/{sha256}",
+    "tag": "Malware scan",
+    "namespace": "malwareScan",
+    "mutating": true,
+    "async": false,
+    "dryRun": true,
+    "kind": "json",
+    "pathParams": [
+      "user",
+      "sha256"
+    ],
+    "queryParams": []
+  },
+  "listMalwareQuarantine": {
+    "method": "GET",
+    "path": "/users/{user}/malware/quarantine",
+    "tag": "Malware scan",
+    "namespace": "malwareScan",
+    "mutating": false,
+    "async": false,
+    "dryRun": false,
+    "kind": "json",
+    "pathParams": [
+      "user"
+    ],
+    "queryParams": [
+      "limit",
+      "offset"
+    ],
+    "itemSchema": "MalwareQuarantine"
+  },
+  "deleteMalwareQuarantine": {
+    "method": "DELETE",
+    "path": "/users/{user}/malware/quarantine/{id}",
+    "tag": "Malware scan",
+    "namespace": "malwareScan",
+    "mutating": true,
+    "async": false,
+    "dryRun": true,
+    "kind": "json",
+    "pathParams": [
+      "user",
+      "id"
+    ],
+    "queryParams": []
+  },
+  "restoreMalwareQuarantine": {
+    "method": "POST",
+    "path": "/users/{user}/malware/quarantine/{id}/restore",
+    "tag": "Malware scan",
+    "namespace": "malwareScan",
+    "mutating": true,
+    "async": false,
+    "dryRun": true,
+    "kind": "json",
+    "pathParams": [
+      "user",
+      "id"
+    ],
+    "queryParams": []
+  },
+  "listMalwareScans": {
+    "method": "GET",
+    "path": "/users/{user}/malware/scans",
+    "tag": "Malware scan",
+    "namespace": "malwareScan",
+    "mutating": false,
+    "async": false,
+    "dryRun": false,
+    "kind": "json",
+    "pathParams": [
+      "user"
+    ],
+    "queryParams": [
+      "limit",
+      "offset"
+    ],
+    "itemSchema": "MalwareScan"
+  },
+  "startMalwareScan": {
+    "method": "POST",
+    "path": "/users/{user}/malware/scans",
+    "tag": "Malware scan",
+    "namespace": "malwareScan",
+    "mutating": true,
+    "async": true,
+    "dryRun": true,
+    "kind": "json",
+    "pathParams": [
+      "user"
     ],
     "queryParams": []
   },

@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.5.0 — 2026-10-17
+
+- Add the `malwareScan` namespace for the malware scan of the panel (E25 batch 1,
+  panel 2.1.1 or later): `getMalwareSummary`, `listMalwareFindings`,
+  `ignoreMalwareFinding`, `quarantineMalwareFinding`, `listMalwareIgnores`,
+  `deleteMalwareIgnore`, `listMalwareQuarantine`, `deleteMalwareQuarantine`,
+  `restoreMalwareQuarantine`, `listMalwareScans` and `startMalwareScan`.
+- Add the `appProcesses` namespace for app processes on systemd units (E42,
+  panel 2.1.3 or later): `getAppProcessPresets`, `listAppProcesses`,
+  `createAppProcess`, `getAppProcess`, `updateAppProcess`, `deleteAppProcess`,
+  `getAppProcessEnv`, `setAppProcessEnv`, `getAppProcessLogs`,
+  `reloadAppProcess`, `restartAppProcess`, `startAppProcess`, `stopAppProcess`,
+  `startAppProcessTask` and `getAppProcessTask`.
+- Panel document: release tag `v2.1.3` (commit
+  `2545e86336ce482868fb308babf10713b931561d`, SHA-256
+  `5c93574fcfbaf681a9f70d80a4396da553302d23262fc711636e42509bdcf001`), 300
+  operations; the change is additive, nothing is removed or renamed. Against an
+  older panel the new operations answer `404`.
+- Minimum ArcPanel version: `2.0.0`. No hand-written code changes; nothing to migrate.
+
 ## 0.4.0 — 2026-10-12
 
 - Add the PHP Manager of the panel (E41) to the `server` namespace: versions

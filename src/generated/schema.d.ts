@@ -51,6 +51,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/malware": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Summarise the malware scan of the users description: One row per user of the principal's tree: open findings by severity,     quarantined files and the newest scan. Administrators and resellers.
+         */
+        get: operations["getMalwareSummary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/me": {
         parameters: {
             query?: never;
@@ -1269,6 +1287,203 @@ export interface paths {
         /** Delete an access key description: A key may always delete itself, whatever its permission sets: to     rotate a key, create the new one, then delete the old one with it.     Deleting another key needs a set that allows it.
          */
         delete: operations["deleteAccessKey"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/users/{user}/app-process-presets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List the presets of app processes description: With `domain`, each preset says whether its files were found in `cwd`     of that domain and why its runtime is missing.
+         */
+        get: operations["getAppProcessPresets"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/users/{user}/app-process-task": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get the last one-off task of a user's app processes */
+        get: operations["getAppProcessTask"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/users/{user}/app-processes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List the app processes of a user */
+        get: operations["listAppProcesses"];
+        put?: never;
+        /** Create an app process */
+        post: operations["createAppProcess"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/users/{user}/app-processes/{domain}/{name}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get an app process */
+        get: operations["getAppProcess"];
+        put?: never;
+        post?: never;
+        /** Delete an app process */
+        delete: operations["deleteAppProcess"];
+        options?: never;
+        head?: never;
+        /** Update an app process description: Changes the command (with `cwd`) and the limits (`memory_mb` with     `cpus`); a running process is restarted.
+         */
+        patch: operations["updateAppProcess"];
+        trace?: never;
+    };
+    "/users/{user}/app-processes/{domain}/{name}/env": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List the environment of an app process */
+        get: operations["getAppProcessEnv"];
+        /** Replace the environment of an app process description: An entry without `value` keeps its stored value. Values may reference     secrets as `\{\{secret:NAME\}\}`; a running process is restarted.
+         */
+        put: operations["setAppProcessEnv"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/users/{user}/app-processes/{domain}/{name}/logs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read a snapshot of an app process log description: `stream` is `process` (the output of the process and its reloads) or     `task` (the last one-off task of the domain's processes).
+         */
+        get: operations["getAppProcessLogs"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/users/{user}/app-processes/{domain}/{name}/reload": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reload an app process description: Runs the reload action of the preset: a command such as     `php artisan octane:reload`, a signal, or a restart.
+         */
+        post: operations["reloadAppProcess"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/users/{user}/app-processes/{domain}/{name}/restart": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Restart an app process */
+        post: operations["restartAppProcess"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/users/{user}/app-processes/{domain}/{name}/start": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Start an app process */
+        post: operations["startAppProcess"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/users/{user}/app-processes/{domain}/{name}/stop": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Stop an app process */
+        post: operations["stopAppProcess"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/users/{user}/app-processes/{domain}/{name}/tasks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Start a one-off task of an app process description: Runs `composer-install`, `migrate`, `pip-install`, `bundle-install` or a     `custom` command as the user in the working directory of the process.     One task runs at a time per user; follow it with     `getAppProcessTask` and the `task` log stream.
+         */
+        post: operations["startAppProcessTask"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -2582,6 +2797,167 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/users/{user}/malware/findings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List the open malware findings of a user description: Most severe first. Quarantined and ignored files are not listed.
+         */
+        get: operations["listMalwareFindings"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/users/{user}/malware/findings/{finding}/ignore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Mark a finding as not malware description: Adds the SHA-256 of the file to the ignore list of the user: files     with this content are not reported again.
+         */
+        post: operations["ignoreMalwareFinding"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/users/{user}/malware/findings/{finding}/quarantine": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Move the file of a finding to quarantine description: The file is read and removed as the user and kept in a root-only     store. A file that changed since the scan answers 422 `E_INVALID`:     scan again first.
+         */
+        post: operations["quarantineMalwareFinding"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/users/{user}/malware/ignores": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List the files a user marked as not malware */
+        get: operations["listMalwareIgnores"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/users/{user}/malware/ignores/{sha256}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Report a file content again description: Removes a SHA-256 from the ignore list of the user.
+         */
+        delete: operations["deleteMalwareIgnore"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/users/{user}/malware/quarantine": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List the quarantined files of a user */
+        get: operations["listMalwareQuarantine"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/users/{user}/malware/quarantine/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete a quarantined file */
+        delete: operations["deleteMalwareQuarantine"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/users/{user}/malware/quarantine/{id}/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Restore a quarantined file description: Writes the file back to its path as the user, with its permissions.     A file at that path answers 409 `E_EXISTS`, a missing folder 404     `E_NOTEXIST`. The next scan reports the file again unless it is     ignored.
+         */
+        post: operations["restoreMalwareQuarantine"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/users/{user}/malware/scans": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List the malware scans of a user description: The 30 newest scan records, newest first.
+         */
+        get: operations["listMalwareScans"];
+        put?: never;
+        /** Start a malware scan description: A full scan of one web domain, or of every web domain of the user, in     the background; follow the task. A scan of the user that is already     running answers 409 `E_INUSE` with the running task in `existing`.
+         */
+        post: operations["startMalwareScan"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/users/{user}/node": {
         parameters: {
             query?: never;
@@ -3062,7 +3438,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** Open or close a port to the internet description: Only an assigned single port; opening needs `public_ok`.
+        /** Open or close a port to the internet description: Only an assigned single port; opening needs `public_ok`. Administrators     may pass `rule` to link an existing firewall rule on the port.
          */
         put: operations["setPortPublic"];
         post?: never;
@@ -3676,6 +4052,59 @@ export interface components {
         /** ApiRole description: Role of a user in API v2 answers and requests. enum: \{string\}
          */
         ApiRole: "admin" | "reseller" | "user";
+        /** AppProcess */
+        AppProcess: {
+            domain: string;
+            name: string;
+            kind: string;
+            preset: string;
+            start: string;
+            cwd: string;
+            port: number | null;
+            memory_mb: string;
+            cpus: string;
+            template: string | null;
+            state: string;
+            status: string;
+            running: string;
+            suspended: string;
+            pid: string | null;
+            memory_used_mb: string;
+            cpu_seconds: string;
+            restarts: string;
+            uptime_seconds: string;
+            reload: string | null;
+            runtime_missing: string | null;
+            created_at: string | null;
+        };
+        /** description: APP_PROCESSES limits of the user's package; the list is not paginated (E42). */
+        AppProcessListMeta: {
+            /** description: Whether the package allows app processes. */
+            allowed: boolean;
+            totals: {
+                running: number;
+                stopped: number;
+                failed: number;
+                suspended: number;
+            };
+            /** description: APP_PROCESSES_MAX: a number or `unlimited`. */
+            limit: string;
+            /** description: Whether another process fits. */
+            room: boolean;
+            /** description: Highest memory of one process. */
+            max_memory_mb: number;
+            /** description: Memory of a new process when none is given. */
+            default_memory_mb: number;
+            /** description: APP_PROCESSES_CPUS: CPUs of one process, or `unlimited`. */
+            max_cpus: string;
+        };
+        /** description: Cursor metadata for log snapshots. */
+        AppProcessLogMeta: {
+            /** enum: \{string\} */
+            stream: "process" | "task";
+            /** description: Cursor for the next snapshot; pass as `after`. */
+            next: string | null;
+        };
         /** AuthLogEntry */
         AuthLogEntry: {
             /** description: in the server's time zone, YYYY-MM-DDTHH:MM:SS */
@@ -4439,6 +4868,116 @@ export interface components {
             relay_user: string | null;
             relay_password: components["schemas"]["SecretFlag"];
         };
+        /** MalwareFinding */
+        MalwareFinding: {
+            /** description: 16 hex characters, stable across scans of the same file */
+            id: string;
+            domain: string;
+            /** description: relative to the domain's public_html */
+            path: string;
+            sha256: string;
+            /** description: bytes */
+            size: number;
+            /** description: modification time of the file when it was scanned, server time */
+            modified_at: string | null;
+            /** description: critical, high or medium: the most severe of the rules */
+            severity: string;
+            /** description: ids of the rules that matched */
+            rules: string[];
+            /** description: what each rule detects, in the order of `rules` */
+            descriptions: string[];
+            /** description: the line of the most severe match */
+            line: number;
+            /** description: that line, at most 200 characters, control characters replaced */
+            snippet: string;
+            /** description: first reported, server time */
+            detected_at: string | null;
+            /** description: the scan that reported the current content */
+            scan_id: string;
+        };
+        /** MalwareIgnore */
+        MalwareIgnore: {
+            sha256: string;
+            /** description: the domain of the finding that was marked */
+            domain: string;
+            /** description: the path of the finding that was marked */
+            path: string;
+            rules: string[];
+            /** description: server time */
+            added_at: string | null;
+        };
+        /** MalwareQuarantine */
+        MalwareQuarantine: {
+            /** description: 14 digits */
+            id: string;
+            domain: string;
+            /** description: where the file goes back on restore, relative to public_html */
+            path: string;
+            sha256: string;
+            /** description: bytes */
+            size: number;
+            /** description: octal permissions it gets back on restore, for example `644` */
+            mode: string;
+            /** description: critical, high or medium */
+            severity: string;
+            rules: string[];
+            /** description: server time */
+            quarantined_at: string | null;
+        };
+        /** MalwareScan */
+        MalwareScan: {
+            /** description: 14 digits */
+            id: string;
+            /** description: null when every web domain of the user was scanned */
+            domain: string | null;
+            /** description: full or incremental (only new and changed files) */
+            mode: string;
+            /** description: manual or nightly */
+            trigger: string;
+            /** description: running, done or failed */
+            status: string;
+            /** description: server time */
+            started_at: string | null;
+            /** description: server time */
+            finished_at: string | null;
+            /** description: candidate files */
+            files: number;
+            /** description: files read (the others were unchanged since the last scan) */
+            changed: number;
+            /** description: files above 2 MiB, not read */
+            skipped: number;
+            /** description: files the user cannot read */
+            errors: number;
+            /** description: open findings of the scanned domains after the scan */
+            findings: number;
+            /** description: findings not reported before */
+            new: number;
+            /** description: new findings per domain */
+            new_summary: {
+                domain: string;
+                critical: number;
+                high: number;
+                medium: number;
+            }[];
+            /** description: version of the rules */
+            rules_version: string;
+            /** description: domains that could not be scanned, and why */
+            error: string | null;
+        };
+        /** MalwareSummary */
+        MalwareSummary: {
+            user: string;
+            /** description: open findings */
+            findings: number;
+            critical: number;
+            high: number;
+            medium: number;
+            quarantined: number;
+            /** description: start of the newest scan, server time; null when never scanned */
+            last_scan_at: string | null;
+            /** description: running, done or failed */
+            last_status: string | null;
+        };
         /** Me */
         Me: {
             /** description: the access key id */
@@ -4654,6 +5193,16 @@ export interface components {
                 /** description: memory per app (512M, 2G) */
                 memory: string | null;
             };
+            app_processes: {
+                /** description: app processes allowed (E42) */
+                enabled: boolean;
+                /** description: processes per user */
+                max: number | null;
+                /** description: memory per process (512M, 1G) */
+                memory: string | null;
+                /** description: CPUs per process */
+                cpus: string | null;
+            };
             php: {
                 /** description: `*` (every installed version that has not reached its end of life) or a comma list of versions (E41) */
                 versions: string;
@@ -4856,6 +5405,7 @@ export interface components {
                 cgroups: boolean;
                 quota: boolean;
                 firewall: boolean;
+                "malware-scan": boolean;
             };
         };
         /** PortEntry description: One entry of the port registry: a single port or a free range of a user.
@@ -5092,6 +5642,8 @@ export interface components {
             /** description: Read-only through the API (403 on a change). */
             API: string;
             /** description: Read-only through the API (403 on a change). */
+            API_V1: string;
+            /** description: Read-only through the API (403 on a change). */
             API_ALLOWED_IP: string;
             LOGIN_STYLE: string;
             INACTIVE_SESSION_TIMEOUT: string;
@@ -5113,6 +5665,7 @@ export interface components {
             POLICY_SYNC_ERROR_DOCUMENTS: string;
             POLICY_SYNC_SKELETON: string;
             ENFORCE_SUBDOMAIN_OWNERSHIP: string;
+            POLICY_RESELLER_PACKAGE_SHELLS: string;
         };
         /** description: The server settings by tab (E34 batch 6 D58); `dns`, `mail` and `databases` are left out when the server does not run that system. */
         ServerSettings: {
@@ -5164,6 +5717,13 @@ export interface components {
             kind: "cpu" | "mem" | "disk" | "net" | "web" | "dns" | "mail" | "db";
             /** description: the report as the command prints it */
             text: string;
+        };
+        /** SetAppProcessEnvRequest */
+        SetAppProcessEnvRequest: {
+            entries: {
+                name: string;
+                value?: string | null;
+            }[];
         };
         /** SetBackupExclusionsRequest description: PUT /users/\{user\}/backup-exclusions.
          */
@@ -5265,6 +5825,8 @@ export interface components {
         /** SetPortPublicRequest */
         SetPortPublicRequest: {
             public: boolean;
+            /** description: Administrators only: link this existing firewall rule on the port instead of adding one (403 for anyone else). */
+            rule?: number;
         };
         /** SetPortRangeRequest */
         SetPortRangeRequest: {
@@ -5358,11 +5920,23 @@ export interface components {
             /** description: Read-only. */
             public_key: string;
         };
+        /** StartAppProcessTaskRequest */
+        StartAppProcessTaskRequest: {
+            /** enum: \{string\} */
+            task: "composer-install" | "migrate" | "pip-install" | "bundle-install" | "custom";
+            command?: string | null;
+        };
         /** StartDockerAppTaskRequest */
         StartDockerAppTaskRequest: {
             /** enum: \{string\} */
             action: "install" | "update" | "rollback" | "snapshot";
             version?: string | null;
+        };
+        /** StartMalwareScanRequest description: POST /users/\{user\}/malware/scans (E25 batch 1 spec §9).
+         */
+        StartMalwareScanRequest: {
+            /** description: A web domain of the user; every web domain when left out. */
+            domain?: string | null;
         };
         /** StartUploadRequest description: Body of `startUpload` (E34 batch 5 spec §4.3).
          */
@@ -5412,6 +5986,19 @@ export interface components {
             databases: number;
             cron_jobs: number;
             backups: number;
+        };
+        /** StoreAppProcessRequest */
+        StoreAppProcessRequest: {
+            domain: string;
+            name: string;
+            preset: string;
+            start?: string | null;
+            cwd?: string | null;
+            memory_mb?: number | null;
+            cpus?: string | null;
+            /** enum: \{string|null\} */
+            kind?: "web" | "worker" | null;
+            template?: string | null;
         };
         /** StoreCronJobRequest description: POST /users/\{user\}/cron-jobs.
          */
@@ -5620,6 +6207,12 @@ export interface components {
                 cpus?: string | null;
                 memory?: string | null;
             };
+            app_processes?: {
+                enabled?: boolean;
+                max?: number | null;
+                memory?: string | null;
+                cpus?: string | null;
+            };
             php?: {
                 versions?: string;
                 profiles?: string;
@@ -5734,6 +6327,13 @@ export interface components {
             /** description: A name that exists in the destination: `fail` (default; `409` with `conflicts`), `skip`, `overwrite` or `rename` (first free "name (n).ext"). enum: \{string\}
              */
             on_conflict?: "fail" | "skip" | "overwrite" | "rename";
+        };
+        /** UpdateAppProcessRequest */
+        UpdateAppProcessRequest: {
+            start?: string;
+            cwd?: string;
+            memory_mb?: number;
+            cpus?: string;
         };
         /** UpdateCronJobRequest description: PATCH /users/\{user\}/cron-jobs/\{id\}. Fields left out keep their value.
          */
@@ -5873,6 +6473,12 @@ export interface components {
                 cpus?: string | null;
                 memory?: string | null;
             };
+            app_processes?: {
+                enabled?: boolean;
+                max?: number | null;
+                memory?: string | null;
+                cpus?: string | null;
+            };
             php?: {
                 versions?: string;
                 profiles?: string;
@@ -5958,6 +6564,7 @@ export interface components {
             POLICY_SYNC_SKELETON?: "yes" | "no";
             /** enum: \{string\} */
             ENFORCE_SUBDOMAIN_OWNERSHIP?: "yes" | "no";
+            POLICY_RESELLER_PACKAGE_SHELLS?: string;
             app_installer?: boolean;
             APP_NAME?: string;
             TITLE?: string;
@@ -6512,6 +7119,35 @@ export interface operations {
             403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
             422: components["responses"]["ValidationFailed"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    getMalwareSummary: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** description: Array of `MalwareSummary` */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MalwareSummary"][];
+                        meta: components["schemas"]["ListMeta"];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
             429: components["responses"]["TooManyRequests"];
             500: components["responses"]["ServerError"];
         };
@@ -10216,6 +10852,627 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["ValidationFailed"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+            503: components["responses"]["Unavailable"];
+        };
+    };
+    getAppProcessPresets: {
+        parameters: {
+            query?: {
+                domain?: string | null;
+                cwd?: string | null;
+            };
+            header?: never;
+            path: {
+                user: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: unknown[];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            422: components["responses"]["ValidationFailed"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    getAppProcessTask: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: string;
+                            domain: string;
+                            name: string;
+                            task: string;
+                            status: string;
+                            exit_code: number | null;
+                            started_at: string | null;
+                            finished_at: string | null;
+                        } | null;
+                    };
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    listAppProcesses: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** description: Array of `AppProcess` */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AppProcess"][];
+                        meta: components["schemas"]["AppProcessListMeta"];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    createAppProcess: {
+        parameters: {
+            query?: {
+                /** description: Validate, authorize and plan the change, and answer with its steps instead of running them. */
+                dry_run?: boolean;
+            };
+            header?: never;
+            path: {
+                user: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StoreAppProcessRequest"];
+            };
+        };
+        responses: {
+            /** description: With `dry_run`: the planned steps; nothing ran. */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DryRun"];
+                };
+            };
+            /** description: `AppProcess` */
+            201: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    Location: components["headers"]["Location"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AppProcess"];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["ValidationFailed"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+            503: components["responses"]["Unavailable"];
+        };
+    };
+    getAppProcess: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user: string;
+                domain: string;
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** description: `AppProcess` */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AppProcess"];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    deleteAppProcess: {
+        parameters: {
+            query?: {
+                /** description: Validate, authorize and plan the change, and answer with its steps instead of running them. */
+                dry_run?: boolean;
+            };
+            header?: never;
+            path: {
+                user: string;
+                domain: string;
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** description: With `dry_run`: the planned steps; nothing ran. */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DryRun"];
+                };
+            };
+            /** description: No content. */
+            204: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["ValidationFailed"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+            503: components["responses"]["Unavailable"];
+        };
+    };
+    updateAppProcess: {
+        parameters: {
+            query?: {
+                /** description: Validate, authorize and plan the change, and answer with its steps instead of running them. */
+                dry_run?: boolean;
+            };
+            header?: never;
+            path: {
+                user: string;
+                domain: string;
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["UpdateAppProcessRequest"];
+            };
+        };
+        responses: {
+            /** description: `AppProcess`; with `dry_run`, the planned steps. */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AppProcess"];
+                    } | components["schemas"]["DryRun"];
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["ValidationFailed"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+            503: components["responses"]["Unavailable"];
+        };
+    };
+    getAppProcessEnv: {
+        parameters: {
+            query?: {
+                reveal?: boolean;
+            };
+            header?: never;
+            path: {
+                user: string;
+                domain: string;
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** description: Environment names and set flags; values only with `reveal=1`. */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["NodeAppEnvEntry"][];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            422: components["responses"]["ValidationFailed"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    setAppProcessEnv: {
+        parameters: {
+            query?: {
+                /** description: Validate, authorize and plan the change, and answer with its steps instead of running them. */
+                dry_run?: boolean;
+            };
+            header?: never;
+            path: {
+                user: string;
+                domain: string;
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetAppProcessEnvRequest"];
+            };
+        };
+        responses: {
+            /** description: The saved environment (names and set flags; values only when the key may reveal them); with `dry_run`, the planned steps. */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["NodeAppEnvEntry"][];
+                    } | components["schemas"]["DryRun"];
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["ValidationFailed"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+            503: components["responses"]["Unavailable"];
+        };
+    };
+    getAppProcessLogs: {
+        parameters: {
+            query?: {
+                /** description: Number of lines to return (1–1000). Defaults to 200. */
+                lines?: number;
+                /** description: Opaque cursor from `meta.next` of a previous snapshot; returns lines that appeared since. */
+                after?: string;
+                /** description: `process` (the output of the process and its reloads) or `task` (the last one-off task). */
+                stream?: "process" | "task";
+            };
+            header?: never;
+            path: {
+                user: string;
+                domain: string;
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** description: Log lines and a cursor for the next snapshot. */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            lines: unknown[];
+                        };
+                        meta: components["schemas"]["AppProcessLogMeta"];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    reloadAppProcess: {
+        parameters: {
+            query?: {
+                /** description: Validate, authorize and plan the change, and answer with its steps instead of running them. */
+                dry_run?: boolean;
+            };
+            header?: never;
+            path: {
+                user: string;
+                domain: string;
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** description: `AppProcess`; with `dry_run`, the planned steps. */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AppProcess"];
+                    } | components["schemas"]["DryRun"];
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["ValidationFailed"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+            503: components["responses"]["Unavailable"];
+        };
+    };
+    restartAppProcess: {
+        parameters: {
+            query?: {
+                /** description: Validate, authorize and plan the change, and answer with its steps instead of running them. */
+                dry_run?: boolean;
+            };
+            header?: never;
+            path: {
+                user: string;
+                domain: string;
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** description: `AppProcess`; with `dry_run`, the planned steps. */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AppProcess"];
+                    } | components["schemas"]["DryRun"];
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["ValidationFailed"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+            503: components["responses"]["Unavailable"];
+        };
+    };
+    startAppProcess: {
+        parameters: {
+            query?: {
+                /** description: Validate, authorize and plan the change, and answer with its steps instead of running them. */
+                dry_run?: boolean;
+            };
+            header?: never;
+            path: {
+                user: string;
+                domain: string;
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** description: `AppProcess`; with `dry_run`, the planned steps. */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AppProcess"];
+                    } | components["schemas"]["DryRun"];
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["ValidationFailed"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+            503: components["responses"]["Unavailable"];
+        };
+    };
+    stopAppProcess: {
+        parameters: {
+            query?: {
+                /** description: Validate, authorize and plan the change, and answer with its steps instead of running them. */
+                dry_run?: boolean;
+            };
+            header?: never;
+            path: {
+                user: string;
+                domain: string;
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** description: `AppProcess`; with `dry_run`, the planned steps. */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AppProcess"];
+                    } | components["schemas"]["DryRun"];
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["ValidationFailed"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+            503: components["responses"]["Unavailable"];
+        };
+    };
+    startAppProcessTask: {
+        parameters: {
+            query?: {
+                /** description: Validate, authorize and plan the change, and answer with its steps instead of running them. */
+                dry_run?: boolean;
+            };
+            header?: never;
+            path: {
+                user: string;
+                domain: string;
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StartAppProcessTaskRequest"];
+            };
+        };
+        responses: {
+            /** description: With `dry_run`: the planned steps; nothing ran. */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DryRun"];
+                };
+            };
+            202: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    Location: components["headers"]["Location"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: string;
+                            domain: string;
+                            name: string;
+                            task: string;
+                            status: string;
+                            exit_code: number | null;
+                            started_at: string | null;
+                            finished_at: string | null;
+                        } | null;
+                    };
+                };
             };
             401: components["responses"]["Unauthenticated"];
             403: components["responses"]["Forbidden"];
@@ -14522,6 +15779,429 @@ export interface operations {
                     "application/json": {
                         data: components["schemas"]["MailDomain"];
                     } | components["schemas"]["DryRun"];
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["ValidationFailed"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+            503: components["responses"]["Unavailable"];
+        };
+    };
+    listMalwareFindings: {
+        parameters: {
+            query?: {
+                /** description: Page size, from 1 to 1000. Without it the list is complete. */
+                limit?: number;
+                /** description: Items to skip. Used when `limit` is set; 0 when omitted. */
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                user: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** description: Array of `MalwareFinding` */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MalwareFinding"][];
+                        meta: components["schemas"]["ListMeta"];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            422: components["responses"]["ValidationFailed"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    ignoreMalwareFinding: {
+        parameters: {
+            query?: {
+                /** description: Validate, authorize and plan the change, and answer with its steps instead of running them. */
+                dry_run?: boolean;
+            };
+            header?: never;
+            path: {
+                user: string;
+                finding: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** description: With `dry_run`: the planned steps; nothing ran. */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DryRun"];
+                };
+            };
+            /** description: No content. */
+            204: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["ValidationFailed"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+            503: components["responses"]["Unavailable"];
+        };
+    };
+    quarantineMalwareFinding: {
+        parameters: {
+            query?: {
+                /** description: Validate, authorize and plan the change, and answer with its steps instead of running them. */
+                dry_run?: boolean;
+            };
+            header?: never;
+            path: {
+                user: string;
+                finding: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** description: `MalwareQuarantine`; with `dry_run`, the planned steps. */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MalwareQuarantine"];
+                    } | components["schemas"]["DryRun"];
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["ValidationFailed"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+            503: components["responses"]["Unavailable"];
+        };
+    };
+    listMalwareIgnores: {
+        parameters: {
+            query?: {
+                /** description: Page size, from 1 to 1000. Without it the list is complete. */
+                limit?: number;
+                /** description: Items to skip. Used when `limit` is set; 0 when omitted. */
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                user: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** description: Array of `MalwareIgnore` */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MalwareIgnore"][];
+                        meta: components["schemas"]["ListMeta"];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            422: components["responses"]["ValidationFailed"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    deleteMalwareIgnore: {
+        parameters: {
+            query?: {
+                /** description: Validate, authorize and plan the change, and answer with its steps instead of running them. */
+                dry_run?: boolean;
+            };
+            header?: never;
+            path: {
+                user: string;
+                sha256: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** description: With `dry_run`: the planned steps; nothing ran. */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DryRun"];
+                };
+            };
+            /** description: No content. */
+            204: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["ValidationFailed"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+            503: components["responses"]["Unavailable"];
+        };
+    };
+    listMalwareQuarantine: {
+        parameters: {
+            query?: {
+                /** description: Page size, from 1 to 1000. Without it the list is complete. */
+                limit?: number;
+                /** description: Items to skip. Used when `limit` is set; 0 when omitted. */
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                user: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** description: Array of `MalwareQuarantine` */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MalwareQuarantine"][];
+                        meta: components["schemas"]["ListMeta"];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            422: components["responses"]["ValidationFailed"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    deleteMalwareQuarantine: {
+        parameters: {
+            query?: {
+                /** description: Validate, authorize and plan the change, and answer with its steps instead of running them. */
+                dry_run?: boolean;
+            };
+            header?: never;
+            path: {
+                user: string;
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** description: With `dry_run`: the planned steps; nothing ran. */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DryRun"];
+                };
+            };
+            /** description: No content. */
+            204: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["ValidationFailed"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+            503: components["responses"]["Unavailable"];
+        };
+    };
+    restoreMalwareQuarantine: {
+        parameters: {
+            query?: {
+                /** description: Validate, authorize and plan the change, and answer with its steps instead of running them. */
+                dry_run?: boolean;
+            };
+            header?: never;
+            path: {
+                user: string;
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** description: With `dry_run`: the planned steps; nothing ran. */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DryRun"];
+                };
+            };
+            /** description: No content. */
+            204: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["ValidationFailed"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+            503: components["responses"]["Unavailable"];
+        };
+    };
+    listMalwareScans: {
+        parameters: {
+            query?: {
+                /** description: Page size, from 1 to 1000. Without it the list is complete. */
+                limit?: number;
+                /** description: Items to skip. Used when `limit` is set; 0 when omitted. */
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                user: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** description: Array of `MalwareScan` */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["MalwareScan"][];
+                        meta: components["schemas"]["ListMeta"];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthenticated"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            422: components["responses"]["ValidationFailed"];
+            429: components["responses"]["TooManyRequests"];
+            500: components["responses"]["ServerError"];
+        };
+    };
+    startMalwareScan: {
+        parameters: {
+            query?: {
+                /** description: Validate, authorize and plan the change, and answer with its steps instead of running them. */
+                dry_run?: boolean;
+            };
+            header?: never;
+            path: {
+                user: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["StartMalwareScanRequest"];
+            };
+        };
+        responses: {
+            /** description: With `dry_run`: the planned steps; nothing ran. */
+            200: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DryRun"];
+                };
+            };
+            /** description: `Task` */
+            202: {
+                headers: {
+                    "X-Request-Id": components["headers"]["RequestId"];
+                    "ArcPanel-Version": components["headers"]["Version"];
+                    Location: components["headers"]["Location"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["Task"];
+                    };
                 };
             };
             401: components["responses"]["Unauthenticated"];

@@ -262,6 +262,48 @@ export interface components {
             comment?: string | null;
         };
         ApiRole: "admin" | "reseller" | "user";
+        AppProcess: {
+            domain: string;
+            name: string;
+            kind: string;
+            preset: string;
+            start: string;
+            cwd: string;
+            port: number | null;
+            memory_mb: string;
+            cpus: string;
+            template: string | null;
+            state: string;
+            status: string;
+            running: string;
+            suspended: string;
+            pid: string | null;
+            memory_used_mb: string;
+            cpu_seconds: string;
+            restarts: string;
+            uptime_seconds: string;
+            reload: string | null;
+            runtime_missing: string | null;
+            created_at: string | null;
+        };
+        AppProcessListMeta: {
+            allowed: boolean;
+            totals: {
+                running: number;
+                stopped: number;
+                failed: number;
+                suspended: number;
+            };
+            limit: string;
+            room: boolean;
+            max_memory_mb: number;
+            default_memory_mb: number;
+            max_cpus: string;
+        };
+        AppProcessLogMeta: {
+            stream: "process" | "task";
+            next: string | null;
+        };
         AuthLogEntry: {
             time: string | null;
             ip: string;
@@ -800,6 +842,72 @@ export interface components {
             relay_user: string | null;
             relay_password: components["schemas"]["SecretFlag"];
         };
+        MalwareFinding: {
+            id: string;
+            domain: string;
+            path: string;
+            sha256: string;
+            size: number;
+            modified_at: string | null;
+            severity: string;
+            rules: string[];
+            descriptions: string[];
+            line: number;
+            snippet: string;
+            detected_at: string | null;
+            scan_id: string;
+        };
+        MalwareIgnore: {
+            sha256: string;
+            domain: string;
+            path: string;
+            rules: string[];
+            added_at: string | null;
+        };
+        MalwareQuarantine: {
+            id: string;
+            domain: string;
+            path: string;
+            sha256: string;
+            size: number;
+            mode: string;
+            severity: string;
+            rules: string[];
+            quarantined_at: string | null;
+        };
+        MalwareScan: {
+            id: string;
+            domain: string | null;
+            mode: string;
+            trigger: string;
+            status: string;
+            started_at: string | null;
+            finished_at: string | null;
+            files: number;
+            changed: number;
+            skipped: number;
+            errors: number;
+            findings: number;
+            new: number;
+            new_summary: {
+                domain: string;
+                critical: number;
+                high: number;
+                medium: number;
+            }[];
+            rules_version: string;
+            error: string | null;
+        };
+        MalwareSummary: {
+            user: string;
+            findings: number;
+            critical: number;
+            high: number;
+            medium: number;
+            quarantined: number;
+            last_scan_at: string | null;
+            last_status: string | null;
+        };
         Me: {
             access_key_id: string;
             user: string;
@@ -962,6 +1070,12 @@ export interface components {
                 cpus: string | null;
                 memory: string | null;
             };
+            app_processes: {
+                enabled: boolean;
+                max: number | null;
+                memory: string | null;
+                cpus: string | null;
+            };
             php: {
                 versions: string;
                 profiles: string;
@@ -1088,6 +1202,7 @@ export interface components {
                 cgroups: boolean;
                 quota: boolean;
                 firewall: boolean;
+                "malware-scan": boolean;
             };
         };
         PortEntry: {
@@ -1240,6 +1355,7 @@ export interface components {
         SecuritySettings: {
             API_SYSTEM: string;
             API: string;
+            API_V1: string;
             API_ALLOWED_IP: string;
             LOGIN_STYLE: string;
             INACTIVE_SESSION_TIMEOUT: string;
@@ -1258,6 +1374,7 @@ export interface components {
             POLICY_SYNC_ERROR_DOCUMENTS: string;
             POLICY_SYNC_SKELETON: string;
             ENFORCE_SUBDOMAIN_OWNERSHIP: string;
+            POLICY_RESELLER_PACKAGE_SHELLS: string;
         };
         ServerSettings: {
             general: components["schemas"]["GeneralSettings"];
@@ -1292,6 +1409,12 @@ export interface components {
         ServiceStatus: {
             kind: "cpu" | "mem" | "disk" | "net" | "web" | "dns" | "mail" | "db";
             text: string;
+        };
+        SetAppProcessEnvRequest: {
+            entries: {
+                name: string;
+                value?: string | null;
+            }[];
         };
         SetBackupExclusionsRequest: {
             web?: string[];
@@ -1354,6 +1477,7 @@ export interface components {
         };
         SetPortPublicRequest: {
             public: boolean;
+            rule?: number;
         };
         SetPortRangeRequest: {
             start: number;
@@ -1414,9 +1538,16 @@ export interface components {
             signature: string;
             public_key: string;
         };
+        StartAppProcessTaskRequest: {
+            task: "composer-install" | "migrate" | "pip-install" | "bundle-install" | "custom";
+            command?: string | null;
+        };
         StartDockerAppTaskRequest: {
             action: "install" | "update" | "rollback" | "snapshot";
             version?: string | null;
+        };
+        StartMalwareScanRequest: {
+            domain?: string | null;
         };
         StartUploadRequest: {
             path?: string | null;
@@ -1452,6 +1583,17 @@ export interface components {
             databases: number;
             cron_jobs: number;
             backups: number;
+        };
+        StoreAppProcessRequest: {
+            domain: string;
+            name: string;
+            preset: string;
+            start?: string | null;
+            cwd?: string | null;
+            memory_mb?: number | null;
+            cpus?: string | null;
+            kind?: "web" | "worker" | null;
+            template?: string | null;
         };
         StoreCronJobRequest: {
             schedule: string;
@@ -1590,6 +1732,12 @@ export interface components {
                 cpus?: string | null;
                 memory?: string | null;
             };
+            app_processes?: {
+                enabled?: boolean;
+                max?: number | null;
+                memory?: string | null;
+                cpus?: string | null;
+            };
             php?: {
                 versions?: string;
                 profiles?: string;
@@ -1658,6 +1806,12 @@ export interface components {
             paths: string[];
             destination: string | null;
             on_conflict?: "fail" | "skip" | "overwrite" | "rename";
+        };
+        UpdateAppProcessRequest: {
+            start?: string;
+            cwd?: string;
+            memory_mb?: number;
+            cpus?: string;
         };
         UpdateCronJobRequest: {
             schedule?: string;
@@ -1768,6 +1922,12 @@ export interface components {
                 cpus?: string | null;
                 memory?: string | null;
             };
+            app_processes?: {
+                enabled?: boolean;
+                max?: number | null;
+                memory?: string | null;
+                cpus?: string | null;
+            };
             php?: {
                 versions?: string;
                 profiles?: string;
@@ -1832,6 +1992,7 @@ export interface components {
             POLICY_SYNC_ERROR_DOCUMENTS?: "yes" | "no";
             POLICY_SYNC_SKELETON?: "yes" | "no";
             ENFORCE_SUBDOMAIN_OWNERSHIP?: "yes" | "no";
+            POLICY_RESELLER_PACKAGE_SHELLS?: string;
             app_installer?: boolean;
             APP_NAME?: string;
             TITLE?: string;
@@ -2071,6 +2232,7 @@ export const errorCodes: readonly ["E_UNAUTHENTICATED", "E_API_DISABLED", "E_FOR
 export const groups: {
     readonly accessKeys: readonly ["listAccessKeySets", "listAccessKeys", "createAccessKey", "getAccessKey", "deleteAccessKey"];
     readonly dockerCatalog: readonly ["listDockerCatalog", "getDockerCatalogApp"];
+    readonly malwareScan: readonly ["getMalwareSummary", "listMalwareFindings", "ignoreMalwareFinding", "quarantineMalwareFinding", "listMalwareIgnores", "deleteMalwareIgnore", "listMalwareQuarantine", "deleteMalwareQuarantine", "restoreMalwareQuarantine", "listMalwareScans", "startMalwareScan"];
     readonly account: readonly ["getMe"];
     readonly notifications: readonly ["listNotifications", "deleteAllNotifications", "acknowledgeAllNotifications", "deleteNotification", "acknowledgeNotification"];
     readonly packages: readonly ["listPackages", "createPackage", "getPackage", "updatePackage", "deletePackage", "copyPackage"];
@@ -2079,6 +2241,7 @@ export const groups: {
     readonly server: readonly ["getDockerEngine", "installDockerEngine", "listFirewallBans", "createFirewallBan", "deleteFirewallBan", "listFirewallIpsets", "createFirewallIpset", "deleteFirewallIpset", "listFirewallRules", "createFirewallRule", "getFirewallRule", "updateFirewallRule", "deleteFirewallRule", "moveFirewallRule", "suspendFirewallRule", "unsuspendFirewallRule", "listGraphs", "getGraph", "listInterfaces", "listIps", "createIp", "refreshIps", "getIp", "updateIp", "deleteIp", "listSystemPackages", "installSystemPackage", "removeSystemPackage", "listPhpProfiles", "createPhpProfile", "getPhpProfile", "updatePhpProfile", "deletePhpProfile", "listPhpVersions", "getPhpVersion", "installPhpVersion", "removePhpVersion", "listPhpExtensions", "setPhpExtension", "removePhpExtension", "getPhpIni", "replacePhpIni", "updatePhpIniValues", "listPhpIniBackups", "restorePhpIniBackup", "getPortRegistry", "adoptPortRule", "allocatePorts", "closePortRule", "setPortRange", "registerPort", "repairPorts", "addReservedPorts", "deleteReservedPorts", "restartServer", "listServices", "getServiceStatus", "restartService", "startService", "stopService", "getServerSettings", "setDatabaseHostPassword", "setPlugin", "setPhpVersions", "updateServerSettings", "listUpdates", "runUpdates", "setUpdateSettings"];
     readonly tasks: readonly ["listSystemTasks", "getTask", "listUserTasks"];
     readonly users: readonly ["listUsers", "createUser", "getUser", "updateUser", "deleteUser", "changeUserPackage", "changeUserPassword", "suspendUser", "disableUserTwoFactor", "unsuspendUser"];
+    readonly appProcesses: readonly ["getAppProcessPresets", "getAppProcessTask", "listAppProcesses", "createAppProcess", "getAppProcess", "updateAppProcess", "deleteAppProcess", "getAppProcessEnv", "setAppProcessEnv", "getAppProcessLogs", "reloadAppProcess", "restartAppProcess", "startAppProcess", "stopAppProcess", "startAppProcessTask"];
     readonly logs: readonly ["listUserAuthLogs", "clearUserAuthLogs", "listUserLogs", "clearUserLogs"];
     readonly backups: readonly ["setBackupExclusions", "getBackupExclusions", "listBackups", "createBackup", "getBackup", "deleteBackup", "downloadBackup", "restoreBackup", "createSnapshot", "listSnapshots", "deleteSnapshot", "getSnapshot", "listSnapshotFiles", "restoreSnapshot"];
     readonly cron: readonly ["listCronJobs", "createCronJob", "getCronJob", "updateCronJob", "deleteCronJob", "suspendCronJob", "unsuspendCronJob", "getCronReports", "setCronReports"];
@@ -2311,6 +2474,19 @@ export const operations: {
         readonly kind: "json";
         readonly pathParams: readonly ["slug"];
         readonly queryParams: readonly ["version"];
+    };
+    readonly getMalwareSummary: {
+        readonly method: "GET";
+        readonly path: "/malware";
+        readonly tag: "Malware scan";
+        readonly namespace: "malwareScan";
+        readonly mutating: false;
+        readonly async: false;
+        readonly dryRun: false;
+        readonly kind: "json";
+        readonly pathParams: readonly [];
+        readonly queryParams: readonly [];
+        readonly itemSchema: "MalwareSummary";
     };
     readonly getMe: {
         readonly method: "GET";
@@ -3446,6 +3622,188 @@ export const operations: {
         readonly dryRun: true;
         readonly kind: "json";
         readonly pathParams: readonly ["user", "key"];
+        readonly queryParams: readonly [];
+    };
+    readonly getAppProcessPresets: {
+        readonly method: "GET";
+        readonly path: "/users/{user}/app-process-presets";
+        readonly tag: "App processes";
+        readonly namespace: "appProcesses";
+        readonly mutating: false;
+        readonly async: false;
+        readonly dryRun: false;
+        readonly kind: "json";
+        readonly pathParams: readonly ["user"];
+        readonly queryParams: readonly ["domain", "cwd"];
+    };
+    readonly getAppProcessTask: {
+        readonly method: "GET";
+        readonly path: "/users/{user}/app-process-task";
+        readonly tag: "App processes";
+        readonly namespace: "appProcesses";
+        readonly mutating: false;
+        readonly async: false;
+        readonly dryRun: false;
+        readonly kind: "json";
+        readonly pathParams: readonly ["user"];
+        readonly queryParams: readonly [];
+    };
+    readonly listAppProcesses: {
+        readonly method: "GET";
+        readonly path: "/users/{user}/app-processes";
+        readonly tag: "App processes";
+        readonly namespace: "appProcesses";
+        readonly mutating: false;
+        readonly async: false;
+        readonly dryRun: false;
+        readonly kind: "json";
+        readonly pathParams: readonly ["user"];
+        readonly queryParams: readonly [];
+        readonly itemSchema: "AppProcess";
+    };
+    readonly createAppProcess: {
+        readonly method: "POST";
+        readonly path: "/users/{user}/app-processes";
+        readonly tag: "App processes";
+        readonly namespace: "appProcesses";
+        readonly mutating: true;
+        readonly async: false;
+        readonly dryRun: true;
+        readonly kind: "json";
+        readonly pathParams: readonly ["user"];
+        readonly queryParams: readonly [];
+    };
+    readonly getAppProcess: {
+        readonly method: "GET";
+        readonly path: "/users/{user}/app-processes/{domain}/{name}";
+        readonly tag: "App processes";
+        readonly namespace: "appProcesses";
+        readonly mutating: false;
+        readonly async: false;
+        readonly dryRun: false;
+        readonly kind: "json";
+        readonly pathParams: readonly ["user", "domain", "name"];
+        readonly queryParams: readonly [];
+    };
+    readonly updateAppProcess: {
+        readonly method: "PATCH";
+        readonly path: "/users/{user}/app-processes/{domain}/{name}";
+        readonly tag: "App processes";
+        readonly namespace: "appProcesses";
+        readonly mutating: true;
+        readonly async: false;
+        readonly dryRun: true;
+        readonly kind: "json";
+        readonly pathParams: readonly ["user", "domain", "name"];
+        readonly queryParams: readonly [];
+    };
+    readonly deleteAppProcess: {
+        readonly method: "DELETE";
+        readonly path: "/users/{user}/app-processes/{domain}/{name}";
+        readonly tag: "App processes";
+        readonly namespace: "appProcesses";
+        readonly mutating: true;
+        readonly async: false;
+        readonly dryRun: true;
+        readonly kind: "json";
+        readonly pathParams: readonly ["user", "domain", "name"];
+        readonly queryParams: readonly [];
+    };
+    readonly getAppProcessEnv: {
+        readonly method: "GET";
+        readonly path: "/users/{user}/app-processes/{domain}/{name}/env";
+        readonly tag: "App processes";
+        readonly namespace: "appProcesses";
+        readonly mutating: false;
+        readonly async: false;
+        readonly dryRun: false;
+        readonly kind: "json";
+        readonly pathParams: readonly ["user", "domain", "name"];
+        readonly queryParams: readonly ["reveal"];
+        readonly itemSchema: "NodeAppEnvEntry";
+    };
+    readonly setAppProcessEnv: {
+        readonly method: "PUT";
+        readonly path: "/users/{user}/app-processes/{domain}/{name}/env";
+        readonly tag: "App processes";
+        readonly namespace: "appProcesses";
+        readonly mutating: true;
+        readonly async: false;
+        readonly dryRun: true;
+        readonly kind: "json";
+        readonly pathParams: readonly ["user", "domain", "name"];
+        readonly queryParams: readonly [];
+    };
+    readonly getAppProcessLogs: {
+        readonly method: "GET";
+        readonly path: "/users/{user}/app-processes/{domain}/{name}/logs";
+        readonly tag: "App processes";
+        readonly namespace: "appProcesses";
+        readonly mutating: false;
+        readonly async: false;
+        readonly dryRun: false;
+        readonly kind: "json";
+        readonly pathParams: readonly ["user", "domain", "name"];
+        readonly queryParams: readonly ["lines", "after", "stream"];
+    };
+    readonly reloadAppProcess: {
+        readonly method: "POST";
+        readonly path: "/users/{user}/app-processes/{domain}/{name}/reload";
+        readonly tag: "App processes";
+        readonly namespace: "appProcesses";
+        readonly mutating: true;
+        readonly async: false;
+        readonly dryRun: true;
+        readonly kind: "json";
+        readonly pathParams: readonly ["user", "domain", "name"];
+        readonly queryParams: readonly [];
+    };
+    readonly restartAppProcess: {
+        readonly method: "POST";
+        readonly path: "/users/{user}/app-processes/{domain}/{name}/restart";
+        readonly tag: "App processes";
+        readonly namespace: "appProcesses";
+        readonly mutating: true;
+        readonly async: false;
+        readonly dryRun: true;
+        readonly kind: "json";
+        readonly pathParams: readonly ["user", "domain", "name"];
+        readonly queryParams: readonly [];
+    };
+    readonly startAppProcess: {
+        readonly method: "POST";
+        readonly path: "/users/{user}/app-processes/{domain}/{name}/start";
+        readonly tag: "App processes";
+        readonly namespace: "appProcesses";
+        readonly mutating: true;
+        readonly async: false;
+        readonly dryRun: true;
+        readonly kind: "json";
+        readonly pathParams: readonly ["user", "domain", "name"];
+        readonly queryParams: readonly [];
+    };
+    readonly stopAppProcess: {
+        readonly method: "POST";
+        readonly path: "/users/{user}/app-processes/{domain}/{name}/stop";
+        readonly tag: "App processes";
+        readonly namespace: "appProcesses";
+        readonly mutating: true;
+        readonly async: false;
+        readonly dryRun: true;
+        readonly kind: "json";
+        readonly pathParams: readonly ["user", "domain", "name"];
+        readonly queryParams: readonly [];
+    };
+    readonly startAppProcessTask: {
+        readonly method: "POST";
+        readonly path: "/users/{user}/app-processes/{domain}/{name}/tasks";
+        readonly tag: "App processes";
+        readonly namespace: "appProcesses";
+        readonly mutating: true;
+        readonly async: true;
+        readonly dryRun: true;
+        readonly kind: "json";
+        readonly pathParams: readonly ["user", "domain", "name"];
         readonly queryParams: readonly [];
     };
     readonly listUserAuthLogs: {
@@ -4686,6 +5044,130 @@ export const operations: {
         readonly pathParams: readonly ["user", "domain"];
         readonly queryParams: readonly [];
     };
+    readonly listMalwareFindings: {
+        readonly method: "GET";
+        readonly path: "/users/{user}/malware/findings";
+        readonly tag: "Malware scan";
+        readonly namespace: "malwareScan";
+        readonly mutating: false;
+        readonly async: false;
+        readonly dryRun: false;
+        readonly kind: "json";
+        readonly pathParams: readonly ["user"];
+        readonly queryParams: readonly ["limit", "offset"];
+        readonly itemSchema: "MalwareFinding";
+    };
+    readonly ignoreMalwareFinding: {
+        readonly method: "POST";
+        readonly path: "/users/{user}/malware/findings/{finding}/ignore";
+        readonly tag: "Malware scan";
+        readonly namespace: "malwareScan";
+        readonly mutating: true;
+        readonly async: false;
+        readonly dryRun: true;
+        readonly kind: "json";
+        readonly pathParams: readonly ["user", "finding"];
+        readonly queryParams: readonly [];
+    };
+    readonly quarantineMalwareFinding: {
+        readonly method: "POST";
+        readonly path: "/users/{user}/malware/findings/{finding}/quarantine";
+        readonly tag: "Malware scan";
+        readonly namespace: "malwareScan";
+        readonly mutating: true;
+        readonly async: false;
+        readonly dryRun: true;
+        readonly kind: "json";
+        readonly pathParams: readonly ["user", "finding"];
+        readonly queryParams: readonly [];
+    };
+    readonly listMalwareIgnores: {
+        readonly method: "GET";
+        readonly path: "/users/{user}/malware/ignores";
+        readonly tag: "Malware scan";
+        readonly namespace: "malwareScan";
+        readonly mutating: false;
+        readonly async: false;
+        readonly dryRun: false;
+        readonly kind: "json";
+        readonly pathParams: readonly ["user"];
+        readonly queryParams: readonly ["limit", "offset"];
+        readonly itemSchema: "MalwareIgnore";
+    };
+    readonly deleteMalwareIgnore: {
+        readonly method: "DELETE";
+        readonly path: "/users/{user}/malware/ignores/{sha256}";
+        readonly tag: "Malware scan";
+        readonly namespace: "malwareScan";
+        readonly mutating: true;
+        readonly async: false;
+        readonly dryRun: true;
+        readonly kind: "json";
+        readonly pathParams: readonly ["user", "sha256"];
+        readonly queryParams: readonly [];
+    };
+    readonly listMalwareQuarantine: {
+        readonly method: "GET";
+        readonly path: "/users/{user}/malware/quarantine";
+        readonly tag: "Malware scan";
+        readonly namespace: "malwareScan";
+        readonly mutating: false;
+        readonly async: false;
+        readonly dryRun: false;
+        readonly kind: "json";
+        readonly pathParams: readonly ["user"];
+        readonly queryParams: readonly ["limit", "offset"];
+        readonly itemSchema: "MalwareQuarantine";
+    };
+    readonly deleteMalwareQuarantine: {
+        readonly method: "DELETE";
+        readonly path: "/users/{user}/malware/quarantine/{id}";
+        readonly tag: "Malware scan";
+        readonly namespace: "malwareScan";
+        readonly mutating: true;
+        readonly async: false;
+        readonly dryRun: true;
+        readonly kind: "json";
+        readonly pathParams: readonly ["user", "id"];
+        readonly queryParams: readonly [];
+    };
+    readonly restoreMalwareQuarantine: {
+        readonly method: "POST";
+        readonly path: "/users/{user}/malware/quarantine/{id}/restore";
+        readonly tag: "Malware scan";
+        readonly namespace: "malwareScan";
+        readonly mutating: true;
+        readonly async: false;
+        readonly dryRun: true;
+        readonly kind: "json";
+        readonly pathParams: readonly ["user", "id"];
+        readonly queryParams: readonly [];
+    };
+    readonly listMalwareScans: {
+        readonly method: "GET";
+        readonly path: "/users/{user}/malware/scans";
+        readonly tag: "Malware scan";
+        readonly namespace: "malwareScan";
+        readonly mutating: false;
+        readonly async: false;
+        readonly dryRun: false;
+        readonly kind: "json";
+        readonly pathParams: readonly ["user"];
+        readonly queryParams: readonly ["limit", "offset"];
+        readonly itemSchema: "MalwareScan";
+    };
+    readonly startMalwareScan: {
+        readonly method: "POST";
+        readonly path: "/users/{user}/malware/scans";
+        readonly tag: "Malware scan";
+        readonly namespace: "malwareScan";
+        readonly mutating: true;
+        readonly async: true;
+        readonly dryRun: true;
+        readonly kind: "json";
+        readonly pathParams: readonly ["user"];
+        readonly queryParams: readonly [];
+    };
     readonly getNodeAccount: {
         readonly method: "GET";
         readonly path: "/users/{user}/node";
@@ -5671,6 +6153,23 @@ export interface paths {
             cookie?: never;
         };
         get: operations$1["getDockerCatalogApp"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    // (undocumented)
+    "/malware": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations$1["getMalwareSummary"];
         put?: never;
         post?: never;
         delete?: never;
@@ -6796,6 +7295,193 @@ export interface paths {
         put?: never;
         post?: never;
         delete: operations$1["deleteAccessKey"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    // (undocumented)
+    "/users/{user}/app-process-presets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations$1["getAppProcessPresets"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    // (undocumented)
+    "/users/{user}/app-process-task": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations$1["getAppProcessTask"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    // (undocumented)
+    "/users/{user}/app-processes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations$1["listAppProcesses"];
+        put?: never;
+        post: operations$1["createAppProcess"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    // (undocumented)
+    "/users/{user}/app-processes/{domain}/{name}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations$1["getAppProcess"];
+        put?: never;
+        post?: never;
+        delete: operations$1["deleteAppProcess"];
+        options?: never;
+        head?: never;
+        patch: operations$1["updateAppProcess"];
+        trace?: never;
+    };
+    // (undocumented)
+    "/users/{user}/app-processes/{domain}/{name}/env": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations$1["getAppProcessEnv"];
+        put: operations$1["setAppProcessEnv"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    // (undocumented)
+    "/users/{user}/app-processes/{domain}/{name}/logs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations$1["getAppProcessLogs"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    // (undocumented)
+    "/users/{user}/app-processes/{domain}/{name}/reload": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations$1["reloadAppProcess"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    // (undocumented)
+    "/users/{user}/app-processes/{domain}/{name}/restart": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations$1["restartAppProcess"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    // (undocumented)
+    "/users/{user}/app-processes/{domain}/{name}/start": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations$1["startAppProcess"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    // (undocumented)
+    "/users/{user}/app-processes/{domain}/{name}/stop": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations$1["stopAppProcess"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    // (undocumented)
+    "/users/{user}/app-processes/{domain}/{name}/tasks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations$1["startAppProcessTask"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -8026,6 +8712,159 @@ export interface paths {
         trace?: never;
     };
     // (undocumented)
+    "/users/{user}/malware/findings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations$1["listMalwareFindings"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    // (undocumented)
+    "/users/{user}/malware/findings/{finding}/ignore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations$1["ignoreMalwareFinding"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    // (undocumented)
+    "/users/{user}/malware/findings/{finding}/quarantine": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations$1["quarantineMalwareFinding"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    // (undocumented)
+    "/users/{user}/malware/ignores": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations$1["listMalwareIgnores"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    // (undocumented)
+    "/users/{user}/malware/ignores/{sha256}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations$1["deleteMalwareIgnore"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    // (undocumented)
+    "/users/{user}/malware/quarantine": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations$1["listMalwareQuarantine"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    // (undocumented)
+    "/users/{user}/malware/quarantine/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations$1["deleteMalwareQuarantine"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    // (undocumented)
+    "/users/{user}/malware/quarantine/{id}/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations$1["restoreMalwareQuarantine"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    // (undocumented)
+    "/users/{user}/malware/scans": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations$1["listMalwareScans"];
+        put?: never;
+        post: operations$1["startMalwareScan"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    // (undocumented)
     "/users/{user}/node": {
         parameters: {
             query?: never;
@@ -9109,11 +9948,11 @@ export interface WaitOptions {
 // Warnings were encountered during analysis:
 //
 // dist/index.d.ts:62:9 - (ae-forgotten-export) The symbol "operations$1" needs to be exported by the entry point index.d.ts
-// dist/index.d.ts:21246:5 - (ae-forgotten-export) The symbol "Arguments" needs to be exported by the entry point index.d.ts
-// dist/index.d.ts:21246:5 - (ae-forgotten-export) The symbol "NormalOptions" needs to be exported by the entry point index.d.ts
-// dist/index.d.ts:21246:5 - (ae-forgotten-export) The symbol "CallResult" needs to be exported by the entry point index.d.ts
-// dist/index.d.ts:21327:5 - (ae-forgotten-export) The symbol "paginate" needs to be exported by the entry point index.d.ts
-// dist/index.d.ts:21328:5 - (ae-forgotten-export) The symbol "waitForTask" needs to be exported by the entry point index.d.ts
+// dist/index.d.ts:23247:5 - (ae-forgotten-export) The symbol "Arguments" needs to be exported by the entry point index.d.ts
+// dist/index.d.ts:23247:5 - (ae-forgotten-export) The symbol "NormalOptions" needs to be exported by the entry point index.d.ts
+// dist/index.d.ts:23247:5 - (ae-forgotten-export) The symbol "CallResult" needs to be exported by the entry point index.d.ts
+// dist/index.d.ts:23328:5 - (ae-forgotten-export) The symbol "paginate" needs to be exported by the entry point index.d.ts
+// dist/index.d.ts:23329:5 - (ae-forgotten-export) The symbol "waitForTask" needs to be exported by the entry point index.d.ts
 
 // (No @packageDocumentation comment for this package)
 

@@ -18,11 +18,11 @@
   typed `… | null`, because `listAllNodeApps` reads the app records without
   asking pm2. `getNodeApp` and `listNodeApps` answer them as before; code that
   uses them under `strictNullChecks` needs a null check.
-- Panel document: commit `4b0abe7649a7d61bfc9876c59fd663f64e051918` of
-  `develop`, the 2.2.0 release candidate (SHA-256
+- Panel document: tag `v2.2.0` (commit
+  `cadd33f050e2965ab1611c80bc8ea4d9fef4cf8e`, the release merge of the
+  `develop` commit `4b0abe7`; SHA-256
   `508d5a195a484bd3548e3cca946e520243020d5bc9e007124fb3892e682bf1fe`), 307
-  operations; nothing is removed or renamed. It is pinned again to the tag
-  `v2.2.0` once the panel release is tagged. Against an older panel the new
+  operations; nothing is removed or renamed. Against an older panel the new
   operations answer `404`.
 - Minimum ArcPanel version: `2.0.0`. No hand-written code changes.
 

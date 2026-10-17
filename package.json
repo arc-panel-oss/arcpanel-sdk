@@ -34,7 +34,7 @@
     "access": "public"
   },
   "arcpanel": {
-    "document": "4b0abe7649a7d61bfc9876c59fd663f64e051918",
+    "document": "v2.2.0",
     "minPanelVersion": "2.0.0"
   },
   "scripts": {

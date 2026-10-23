@@ -444,6 +444,7 @@ export interface components {
             db_system: string;
             pma_alias: string | null;
             pga_alias: string | null;
+            db_admin_port: number | null;
             pma_sso: boolean;
             pma_restrict: boolean;
             hosts: {
@@ -864,6 +865,8 @@ export interface components {
             antispam_system: string | null;
             webmail_system: string | null;
             webmail_alias: string | null;
+            webmail_port: number | null;
+            webmail_link: string | null;
             relay: boolean;
             relay_host: string | null;
             relay_port: number | null;
@@ -1991,6 +1994,8 @@ export interface components {
             experimental?: boolean;
             php_default?: string;
             webmail_alias?: string;
+            webmail_port?: number | null;
+            webmail_link?: "port" | "domain";
             relay?: boolean;
             relay_host?: string;
             relay_port?: number;
@@ -1998,6 +2003,7 @@ export interface components {
             relay_password?: string;
             pma_alias?: string;
             pga_alias?: string;
+            db_admin_port?: number | null;
             local?: boolean;
             mode?: "gzip" | "zstd";
             level?: number;
@@ -10198,11 +10204,11 @@ export interface WaitOptions {
 // Warnings were encountered during analysis:
 //
 // dist/index.d.ts:62:9 - (ae-forgotten-export) The symbol "operations$1" needs to be exported by the entry point index.d.ts
-// dist/index.d.ts:23804:5 - (ae-forgotten-export) The symbol "Arguments" needs to be exported by the entry point index.d.ts
-// dist/index.d.ts:23804:5 - (ae-forgotten-export) The symbol "NormalOptions" needs to be exported by the entry point index.d.ts
-// dist/index.d.ts:23804:5 - (ae-forgotten-export) The symbol "CallResult" needs to be exported by the entry point index.d.ts
-// dist/index.d.ts:23885:5 - (ae-forgotten-export) The symbol "paginate" needs to be exported by the entry point index.d.ts
-// dist/index.d.ts:23886:5 - (ae-forgotten-export) The symbol "waitForTask" needs to be exported by the entry point index.d.ts
+// dist/index.d.ts:23811:5 - (ae-forgotten-export) The symbol "Arguments" needs to be exported by the entry point index.d.ts
+// dist/index.d.ts:23811:5 - (ae-forgotten-export) The symbol "NormalOptions" needs to be exported by the entry point index.d.ts
+// dist/index.d.ts:23811:5 - (ae-forgotten-export) The symbol "CallResult" needs to be exported by the entry point index.d.ts
+// dist/index.d.ts:23892:5 - (ae-forgotten-export) The symbol "paginate" needs to be exported by the entry point index.d.ts
+// dist/index.d.ts:23893:5 - (ae-forgotten-export) The symbol "waitForTask" needs to be exported by the entry point index.d.ts
 
 // (No @packageDocumentation comment for this package)
 

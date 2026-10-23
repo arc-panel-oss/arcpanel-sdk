@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.6.1 — 2026-10-23
+
+- Pin the panel's release tag `v2.2.3` (commit
+  `28f4ccb13603eac5f670bb53fdbafaecdd64868c`, SHA-256
+  `b7c31042737f75c3985eab9d1db49738344f331efc5f0af48ec5312c649881f3`), 307
+  operations; nothing is added, removed or renamed since `v2.2.0`.
+- The server settings carry the tool ports of E46 (panel 2.2.1 or later):
+  `MailSettings` answers `webmail_port` and `webmail_link`, `DatabasesSettings`
+  answers `db_admin_port`, and `server.updateServerSettings` takes
+  `webmail_port`, `webmail_link` (`port` or `domain`) and `db_admin_port`.
+  An older panel leaves them out of its answer and refuses them in a change
+  (`422`).
+- The `comment` of `server.addReservedPorts`, `server.allocatePorts` and
+  `server.reservePort` allows plain spaces only, no tabs or line breaks
+  (panel 2.2.3); the TypeScript types do not change.
+- Minimum ArcPanel version: `2.0.0`. No hand-written code changes.
+
 ## 0.6.0 — 2026-10-17
 
 - Add the REST API v2 additions for ArcPanel Fleet (E43, panel 2.2.0 or later):

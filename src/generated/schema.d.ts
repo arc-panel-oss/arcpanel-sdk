@@ -4448,6 +4448,7 @@ export interface components {
             db_system: string;
             pma_alias: string | null;
             pga_alias: string | null;
+            db_admin_port: number | null;
             /** description: Read-only through the API (403 on a change). */
             pma_sso: boolean;
             /** description: Read-only through the API (403 on a change). */
@@ -5041,6 +5042,8 @@ export interface components {
             /** description: Read-only. */
             webmail_system: string | null;
             webmail_alias: string | null;
+            webmail_port: number | null;
+            webmail_link: string | null;
             relay: boolean;
             relay_host: string | null;
             relay_port: number | null;
@@ -6712,6 +6715,9 @@ export interface components {
             experimental?: boolean;
             php_default?: string;
             webmail_alias?: string;
+            webmail_port?: number | null;
+            /** enum: \{string\} */
+            webmail_link?: "port" | "domain";
             relay?: boolean;
             relay_host?: string;
             relay_port?: number;
@@ -6719,6 +6725,7 @@ export interface components {
             relay_password?: string;
             pma_alias?: string;
             pga_alias?: string;
+            db_admin_port?: number | null;
             local?: boolean;
             /** enum: \{string\} */
             mode?: "gzip" | "zstd";

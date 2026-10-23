@@ -2,6 +2,7 @@ import { expectType, expectError, expectAssignable } from 'tsd';
 import { createReadStream } from 'node:fs';
 import {
   createClient,
+  type components,
   type DryRunResult,
   type Operation,
   type Result,
@@ -68,5 +69,24 @@ expectError(
     user: 'alice',
     domain: 'example.test',
     type: 'debug',
+  }),
+);
+// Panel 2.2.1 (E46): the tool ports of webmail and phpMyAdmin in the settings
+type Schemas = components['schemas'];
+expectType<number | null>({} as Schemas['MailSettings']['webmail_port']);
+expectType<string | null>({} as Schemas['MailSettings']['webmail_link']);
+expectType<number | null>({} as Schemas['DatabasesSettings']['db_admin_port']);
+client.server.updateServerSettings({
+  tab: 'mail',
+  body: { webmail_port: 8086, webmail_link: 'port' },
+});
+client.server.updateServerSettings({
+  tab: 'databases',
+  body: { db_admin_port: null },
+});
+expectError(
+  client.server.updateServerSettings({
+    tab: 'mail',
+    body: { webmail_link: 'subdomain' },
   }),
 );

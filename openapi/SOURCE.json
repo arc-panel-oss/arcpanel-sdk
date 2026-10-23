@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/arc-panel-oss/arcpanel",
-  "tag": "v2.2.0",
-  "commit": "cadd33f050e2965ab1611c80bc8ea4d9fef4cf8e",
-  "sha256": "508d5a195a484bd3548e3cca946e520243020d5bc9e007124fb3892e682bf1fe"
+  "tag": "v2.2.3",
+  "commit": "28f4ccb13603eac5f670bb53fdbafaecdd64868c",
+  "sha256": "b7c31042737f75c3985eab9d1db49738344f331efc5f0af48ec5312c649881f3"
 }

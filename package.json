@@ -1,6 +1,6 @@
 {
   "name": "@arcpanel/sdk",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Typed Node.js client for ArcPanel REST API v2",
   "type": "module",
   "sideEffects": false,
@@ -34,7 +34,7 @@
     "access": "public"
   },
   "arcpanel": {
-    "document": "v2.2.0",
+    "document": "v2.2.3",
     "minPanelVersion": "2.0.0"
   },
   "scripts": {
@@ -54,7 +54,7 @@
     "changeset": "changeset"
   },
   "dependencies": {
-    "undici": "^7.30.0"
+    "undici": "^7.30.2"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",

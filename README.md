@@ -2,7 +2,7 @@
 
 Typed Node.js client for ArcPanel REST API v2, with all 307 operations grouped
 by the document's tags. Requires Node.js 22 or later and ArcPanel 2.0.0 or later.
-The API document is pinned to the panel's release tag `v2.2.0` (E43);
+The API document is pinned to the panel's release tag `v2.2.3`;
 operations added after 2.0.0 need a panel release that includes them (see the
 changelog).
 
